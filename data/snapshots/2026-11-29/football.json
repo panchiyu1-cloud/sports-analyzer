@@ -6043,24 +6043,24 @@
       "books": 23,
       "h2h": {
        "home": {
-        "fair": 0.3652,
-        "fair_odds": 2.74,
-        "best": 2.78,
+        "fair": 0.3676,
+        "fair_odds": 2.72,
+        "best": 2.72,
         "book": "betfair_ex_eu"
        },
        "draw": {
-        "fair": 0.2488,
-        "fair_odds": 4.02,
+        "fair": 0.2511,
+        "fair_odds": 3.98,
         "best": 3.95,
         "book": "unibet_se"
        },
        "away": {
-        "fair": 0.386,
-        "fair_odds": 2.59,
-        "best": 2.6,
+        "fair": 0.3814,
+        "fair_odds": 2.62,
+        "best": 2.66,
         "book": "betfair_ex_eu"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 3.5,
@@ -6076,7 +6076,8 @@
         "best": 1.74,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -6094,27 +6095,27 @@
       "home_zh": "弗萊堡",
       "away_zh": "RB萊比錫",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 2.4,
-        "fair_odds": 2.74,
-        "fair_prob": 0.3652,
-        "ev": -0.1235
+        "fair_odds": 2.72,
+        "fair_prob": 0.3676,
+        "ev": -0.1178
        },
        "draw": {
         "price": 3.2,
-        "fair_odds": 4.02,
-        "fair_prob": 0.2488,
-        "ev": -0.2038
+        "fair_odds": 3.98,
+        "fair_prob": 0.2511,
+        "ev": -0.1965
        },
        "away": {
         "price": 2.1,
-        "fair_odds": 2.59,
-        "fair_prob": 0.386,
-        "ev": -0.1894
+        "fair_odds": 2.62,
+        "fair_prob": 0.3814,
+        "ev": -0.1991
        }
       },
       "totals": {
@@ -6154,25 +6155,25 @@
       },
       "derived": [
        {
-        "market": "讓分 0:2",
-        "selection_key": "hcp3_home",
-        "selection": "讓分0:2 主（弗萊堡）",
-        "line": 2.0,
-        "tw_price": 1.16,
-        "fair_odds": 1.26,
-        "fair_prob": 0.7948,
-        "ev": -0.078,
-        "derived": true
-       },
-       {
         "market": "讓分 0:1",
         "selection_key": "hcp3_home",
         "selection": "讓分0:1 主（弗萊堡）",
         "line": 1.0,
         "tw_price": 1.5,
-        "fair_odds": 1.63,
-        "fair_prob": 0.614,
-        "ev": -0.079,
+        "fair_odds": 1.62,
+        "fair_prob": 0.6186,
+        "ev": -0.072,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:2",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:2 主（弗萊堡）",
+        "line": 2.0,
+        "tw_price": 1.16,
+        "fair_odds": 1.25,
+        "fair_prob": 0.7974,
+        "ev": -0.075,
         "derived": true
        },
        {
@@ -6187,25 +6188,25 @@
         "derived": true
        },
        {
+        "market": "弗萊堡 大小 1.5",
+        "selection_key": "team_home_over",
+        "selection": "弗萊堡 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.8,
+        "fair_odds": 1.99,
+        "fair_prob": 0.5013,
+        "ev": -0.0976,
+        "derived": true
+       },
+       {
         "market": "兩隊是否都進球",
         "selection_key": "btts_yes",
         "selection": "兩隊都進球：是",
         "line": null,
         "tw_price": 1.35,
         "fair_odds": 1.5,
-        "fair_prob": 0.6656,
-        "ev": -0.1014,
-        "derived": true
-       },
-       {
-        "market": "弗萊堡 大小 1.5",
-        "selection_key": "team_home_over",
-        "selection": "弗萊堡 大 1.5",
-        "line": 1.5,
-        "tw_price": 1.8,
-        "fair_odds": 2.01,
-        "fair_prob": 0.4987,
-        "ev": -0.1023,
+        "fair_prob": 0.6666,
+        "ev": -0.1001,
         "derived": true
        },
        {
@@ -6220,25 +6221,25 @@
         "derived": true
        },
        {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_home",
+        "selection": "上半場 主勝",
+        "line": null,
+        "tw_price": 2.8,
+        "fair_odds": 3.18,
+        "fair_prob": 0.3143,
+        "ev": -0.1201,
+        "derived": true
+       },
+       {
         "market": "[總分]單雙",
         "selection_key": "odd",
         "selection": "總進球：單",
         "line": null,
         "tw_price": 1.76,
         "fair_odds": 2.01,
-        "fair_prob": 0.4985,
-        "ev": -0.1227,
-        "derived": true
-       },
-       {
-        "market": "[上半場]不讓分",
-        "selection_key": "ht_home",
-        "selection": "上半場 主勝",
-        "line": null,
-        "tw_price": 2.8,
-        "fair_odds": 3.2,
-        "fair_prob": 0.3121,
-        "ev": -0.1262,
+        "fair_prob": 0.4972,
+        "ev": -0.1249,
         "derived": true
        },
        {
@@ -6253,25 +6254,25 @@
         "derived": true
        },
        {
+        "market": "RB萊比錫 大小 1.5",
+        "selection_key": "team_away_under",
+        "selection": "RB萊比錫 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.76,
+        "fair_odds": 2.05,
+        "fair_prob": 0.4884,
+        "ev": -0.1405,
+        "derived": true
+       },
+       {
         "market": "讓分 1:0",
         "selection_key": "hcp3_away",
         "selection": "讓分1:0 客（RB萊比錫）",
         "line": -1.0,
         "tw_price": 1.35,
         "fair_odds": 1.58,
-        "fair_prob": 0.6348,
-        "ev": -0.143,
-        "derived": true
-       },
-       {
-        "market": "RB萊比錫 大小 1.5",
-        "selection_key": "team_away_under",
-        "selection": "RB萊比錫 小 1.5",
-        "line": 1.5,
-        "tw_price": 1.76,
-        "fair_odds": 2.06,
-        "fair_prob": 0.4858,
-        "ev": -0.1451,
+        "fair_prob": 0.6324,
+        "ev": -0.1462,
         "derived": true
        },
        {
@@ -6280,9 +6281,9 @@
         "selection": "RB萊比錫 大 1.5",
         "line": 1.5,
         "tw_price": 1.66,
-        "fair_odds": 1.94,
-        "fair_prob": 0.5142,
-        "ev": -0.1464,
+        "fair_odds": 1.95,
+        "fair_prob": 0.5116,
+        "ev": -0.1507,
         "derived": true
        },
        {
@@ -6303,8 +6304,8 @@
         "line": null,
         "tw_price": 1.66,
         "fair_odds": 1.99,
-        "fair_prob": 0.5015,
-        "ev": -0.1675,
+        "fair_prob": 0.5028,
+        "ev": -0.1654,
         "derived": true
        },
        {
@@ -6314,19 +6315,8 @@
         "line": -1.0,
         "tw_price": 4.2,
         "fair_odds": 5.06,
-        "fair_prob": 0.1977,
-        "ev": -0.1696,
-        "derived": true
-       },
-       {
-        "market": "弗萊堡 大小 1.5",
-        "selection_key": "team_home_under",
-        "selection": "弗萊堡 小 1.5",
-        "line": 1.5,
-        "tw_price": 1.63,
-        "fair_odds": 1.99,
-        "fair_prob": 0.5013,
-        "ev": -0.1829,
+        "fair_prob": 0.1976,
+        "ev": -0.17,
         "derived": true
        },
        {
@@ -6337,7 +6327,18 @@
         "tw_price": 2.25,
         "fair_odds": 2.76,
         "fair_prob": 0.3628,
-        "ev": -0.1837,
+        "ev": -0.1836,
+        "derived": true
+       },
+       {
+        "market": "弗萊堡 大小 1.5",
+        "selection_key": "team_home_under",
+        "selection": "弗萊堡 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.63,
+        "fair_odds": 2.01,
+        "fair_prob": 0.4987,
+        "ev": -0.1872,
         "derived": true
        },
        {
@@ -6346,9 +6347,9 @@
         "selection": "上半場 客勝",
         "line": null,
         "tw_price": 2.5,
-        "fair_odds": 3.08,
-        "fair_prob": 0.3251,
-        "ev": -0.1872,
+        "fair_odds": 3.1,
+        "fair_prob": 0.3229,
+        "ev": -0.1927,
         "derived": true
        },
        {
@@ -6357,9 +6358,9 @@
         "selection": "兩隊都進球：否",
         "line": null,
         "tw_price": 2.3,
-        "fair_odds": 2.99,
-        "fair_prob": 0.3344,
-        "ev": -0.2309,
+        "fair_odds": 3.0,
+        "fair_prob": 0.3334,
+        "ev": -0.2331,
         "derived": true
        },
        {
@@ -6374,17 +6375,6 @@
         "derived": true
        },
        {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_draw",
-        "selection": "讓分0:1 和",
-        "line": 1.0,
-        "tw_price": 4.0,
-        "fair_odds": 5.27,
-        "fair_prob": 0.1897,
-        "ev": -0.241,
-        "derived": true
-       },
-       {
         "market": "[總分]大小 4.5",
         "selection_key": "over",
         "selection": "大 4.5",
@@ -6396,14 +6386,25 @@
         "derived": true
        },
        {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分0:1 和",
+        "line": 1.0,
+        "tw_price": 4.0,
+        "fair_odds": 5.33,
+        "fair_prob": 0.1875,
+        "ev": -0.25,
+        "derived": true
+       },
+       {
         "market": "讓分 1:0",
         "selection_key": "hcp3_home",
         "selection": "讓分1:0 主（弗萊堡）",
         "line": -1.0,
         "tw_price": 4.35,
-        "fair_odds": 5.97,
-        "fair_prob": 0.1675,
-        "ev": -0.2715,
+        "fair_odds": 5.88,
+        "fair_prob": 0.1699,
+        "ev": -0.2607,
         "derived": true
        },
        {
@@ -6412,9 +6413,9 @@
         "selection": "讓分0:1 客（RB萊比錫）",
         "line": 1.0,
         "tw_price": 3.65,
-        "fair_odds": 5.1,
-        "fair_prob": 0.1963,
-        "ev": -0.2837,
+        "fair_odds": 5.16,
+        "fair_prob": 0.1939,
+        "ev": -0.2924,
         "derived": true
        },
        {
@@ -6423,9 +6424,9 @@
         "selection": "讓分0:2 和",
         "line": 2.0,
         "tw_price": 5.25,
-        "fair_odds": 8.44,
-        "fair_prob": 0.1185,
-        "ev": -0.3779,
+        "fair_odds": 8.52,
+        "fair_prob": 0.1174,
+        "ev": -0.3839,
         "derived": true
        },
        {
@@ -6434,9 +6435,9 @@
         "selection": "讓分0:2 客（RB萊比錫）",
         "line": 2.0,
         "tw_price": 7.0,
-        "fair_odds": 11.54,
-        "fair_prob": 0.0867,
-        "ev": -0.3932,
+        "fair_odds": 11.73,
+        "fair_prob": 0.0852,
+        "ev": -0.4035,
         "derived": true
        }
       ]
@@ -6530,24 +6531,24 @@
       "books": 23,
       "h2h": {
        "home": {
-        "fair": 0.5559,
-        "fair_odds": 1.8,
-        "best": 1.85,
+        "fair": 0.536,
+        "fair_odds": 1.87,
+        "best": 1.87,
         "book": "betfair_ex_eu"
        },
        "draw": {
-        "fair": 0.203,
-        "fair_odds": 4.93,
-        "best": 4.75,
-        "book": "unibet_se"
+        "fair": 0.2092,
+        "fair_odds": 4.78,
+        "best": 4.67,
+        "book": "onexbet"
        },
        "away": {
-        "fair": 0.2411,
-        "fair_odds": 4.15,
-        "best": 4.3,
+        "fair": 0.2548,
+        "fair_odds": 3.93,
+        "best": 3.95,
         "book": "unibet_se"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 3.5,
@@ -6563,7 +6564,8 @@
         "best": 2.19,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -6581,27 +6583,27 @@
       "home_zh": "霍芬海姆",
       "away_zh": "奧格斯堡",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 1.6,
-        "fair_odds": 1.8,
-        "fair_prob": 0.5559,
-        "ev": -0.1106
+        "fair_odds": 1.87,
+        "fair_prob": 0.536,
+        "ev": -0.1424
        },
        "draw": {
         "price": 3.7,
-        "fair_odds": 4.93,
-        "fair_prob": 0.203,
-        "ev": -0.2489
+        "fair_odds": 4.78,
+        "fair_prob": 0.2092,
+        "ev": -0.226
        },
        "away": {
         "price": 3.4,
-        "fair_odds": 4.15,
-        "fair_prob": 0.2411,
-        "ev": -0.1803
+        "fair_odds": 3.93,
+        "fair_prob": 0.2548,
+        "ev": -0.1337
        }
       },
       "totals": {
@@ -6646,9 +6648,9 @@
         "selection": "讓分2:0 客（奧格斯堡）",
         "line": -2.0,
         "tw_price": 1.35,
-        "fair_odds": 1.46,
-        "fair_prob": 0.687,
-        "ev": -0.0726,
+        "fair_odds": 1.42,
+        "fair_prob": 0.7029,
+        "ev": -0.0511,
         "derived": true
        },
        {
@@ -6663,14 +6665,14 @@
         "derived": true
        },
        {
-        "market": "讓分 1:0",
-        "selection_key": "hcp3_draw",
-        "selection": "讓分1:0 和",
-        "line": -1.0,
-        "tw_price": 3.9,
-        "fair_odds": 4.3,
-        "fair_prob": 0.2325,
-        "ev": -0.0931,
+        "market": "奧格斯堡 大小 1.5",
+        "selection_key": "team_away_over",
+        "selection": "奧格斯堡 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.9,
+        "fair_odds": 2.1,
+        "fair_prob": 0.4763,
+        "ev": -0.095,
         "derived": true
        },
        {
@@ -6690,20 +6692,31 @@
         "selection": "兩隊都進球：是",
         "line": null,
         "tw_price": 1.28,
-        "fair_odds": 1.43,
-        "fair_prob": 0.7007,
-        "ev": -0.1031,
+        "fair_odds": 1.42,
+        "fair_prob": 0.7063,
+        "ev": -0.096,
         "derived": true
        },
        {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_home",
-        "selection": "讓分0:1 主（霍芬海姆）",
-        "line": 1.0,
-        "tw_price": 1.18,
-        "fair_odds": 1.32,
-        "fair_prob": 0.7589,
-        "ev": -0.1045,
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分1:0 和",
+        "line": -1.0,
+        "tw_price": 3.9,
+        "fair_odds": 4.38,
+        "fair_prob": 0.2285,
+        "ev": -0.1088,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_away",
+        "selection": "上半場 客勝",
+        "line": null,
+        "tw_price": 3.55,
+        "fair_odds": 4.01,
+        "fair_prob": 0.2495,
+        "ev": -0.1143,
         "derived": true
        },
        {
@@ -6713,41 +6726,41 @@
         "line": null,
         "tw_price": 1.75,
         "fair_odds": 1.98,
-        "fair_prob": 0.506,
-        "ev": -0.1144,
+        "fair_prob": 0.5043,
+        "ev": -0.1175,
         "derived": true
        },
        {
-        "market": "奧格斯堡 大小 1.5",
-        "selection_key": "team_away_over",
-        "selection": "奧格斯堡 大 1.5",
-        "line": 1.5,
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_away",
+        "selection": "讓分1:0 客（奧格斯堡）",
+        "line": -1.0,
         "tw_price": 1.9,
-        "fair_odds": 2.17,
-        "fair_prob": 0.4614,
-        "ev": -0.1234,
+        "fair_odds": 2.16,
+        "fair_prob": 0.464,
+        "ev": -0.1184,
         "derived": true
        },
        {
-        "market": "[上半場]不讓分",
-        "selection_key": "ht_home",
-        "selection": "上半場 主勝",
-        "line": null,
-        "tw_price": 1.95,
-        "fair_odds": 2.26,
-        "fair_prob": 0.4432,
-        "ev": -0.1357,
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:1 主（霍芬海姆）",
+        "line": 1.0,
+        "tw_price": 1.18,
+        "fair_odds": 1.34,
+        "fair_prob": 0.7452,
+        "ev": -0.1207,
         "derived": true
        },
        {
         "market": "霍芬海姆 大小 2.5",
-        "selection_key": "team_home_over",
-        "selection": "霍芬海姆 大 2.5",
+        "selection_key": "team_home_under",
+        "selection": "霍芬海姆 小 2.5",
         "line": 2.5,
-        "tw_price": 2.0,
-        "fair_odds": 2.34,
-        "fair_prob": 0.4269,
-        "ev": -0.1462,
+        "tw_price": 1.48,
+        "fair_odds": 1.71,
+        "fair_prob": 0.5852,
+        "ev": -0.1339,
         "derived": true
        },
        {
@@ -6762,28 +6775,6 @@
         "derived": true
        },
        {
-        "market": "[上半場]不讓分",
-        "selection_key": "ht_away",
-        "selection": "上半場 客勝",
-        "line": null,
-        "tw_price": 3.55,
-        "fair_odds": 4.18,
-        "fair_prob": 0.2393,
-        "ev": -0.1506,
-        "derived": true
-       },
-       {
-        "market": "霍芬海姆 大小 2.5",
-        "selection_key": "team_home_under",
-        "selection": "霍芬海姆 小 2.5",
-        "line": 2.5,
-        "tw_price": 1.48,
-        "fair_odds": 1.74,
-        "fair_prob": 0.5731,
-        "ev": -0.1518,
-        "derived": true
-       },
-       {
         "market": "[總分]大小 4.5",
         "selection_key": "over",
         "selection": "大 4.5",
@@ -6795,25 +6786,14 @@
         "derived": true
        },
        {
-        "market": "讓分 1:0",
-        "selection_key": "hcp3_away",
-        "selection": "讓分1:0 客（奧格斯堡）",
-        "line": -1.0,
-        "tw_price": 1.9,
-        "fair_odds": 2.25,
-        "fair_prob": 0.4441,
-        "ev": -0.1562,
-        "derived": true
-       },
-       {
-        "market": "奧格斯堡 大小 1.5",
-        "selection_key": "team_away_under",
-        "selection": "奧格斯堡 小 1.5",
-        "line": 1.5,
-        "tw_price": 1.55,
-        "fair_odds": 1.86,
-        "fair_prob": 0.5386,
-        "ev": -0.1652,
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_home",
+        "selection": "上半場 主勝",
+        "line": null,
+        "tw_price": 1.95,
+        "fair_odds": 2.32,
+        "fair_prob": 0.4311,
+        "ev": -0.1594,
         "derived": true
        },
        {
@@ -6823,8 +6803,30 @@
         "line": null,
         "tw_price": 1.68,
         "fair_odds": 2.02,
-        "fair_prob": 0.494,
-        "ev": -0.1701,
+        "fair_prob": 0.4957,
+        "ev": -0.1672,
+        "derived": true
+       },
+       {
+        "market": "霍芬海姆 大小 2.5",
+        "selection_key": "team_home_over",
+        "selection": "霍芬海姆 大 2.5",
+        "line": 2.5,
+        "tw_price": 2.0,
+        "fair_odds": 2.41,
+        "fair_prob": 0.4148,
+        "ev": -0.1704,
+        "derived": true
+       },
+       {
+        "market": "奧格斯堡 大小 1.5",
+        "selection_key": "team_away_under",
+        "selection": "奧格斯堡 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.55,
+        "fair_odds": 1.91,
+        "fair_prob": 0.5237,
+        "ev": -0.1883,
         "derived": true
        },
        {
@@ -6844,9 +6846,9 @@
         "selection": "上半場 和局",
         "line": null,
         "tw_price": 2.5,
-        "fair_odds": 3.15,
-        "fair_prob": 0.3175,
-        "ev": -0.2062,
+        "fair_odds": 3.13,
+        "fair_prob": 0.3195,
+        "ev": -0.2014,
         "derived": true
        },
        {
@@ -6855,9 +6857,20 @@
         "selection": "兩隊都進球：否",
         "line": null,
         "tw_price": 2.55,
-        "fair_odds": 3.34,
-        "fair_prob": 0.2993,
-        "ev": -0.2368,
+        "fair_odds": 3.4,
+        "fair_prob": 0.2937,
+        "ev": -0.251,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_away",
+        "selection": "讓分0:1 客（奧格斯堡）",
+        "line": 1.0,
+        "tw_price": 6.25,
+        "fair_odds": 8.49,
+        "fair_prob": 0.1177,
+        "ev": -0.2642,
         "derived": true
        },
        {
@@ -6866,9 +6879,20 @@
         "selection": "讓分1:0 主（霍芬海姆）",
         "line": -1.0,
         "tw_price": 2.35,
-        "fair_odds": 3.09,
-        "fair_prob": 0.3234,
-        "ev": -0.2401,
+        "fair_odds": 3.25,
+        "fair_prob": 0.3075,
+        "ev": -0.2774,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分0:1 和",
+        "line": 1.0,
+        "tw_price": 5.1,
+        "fair_odds": 7.3,
+        "fair_prob": 0.1371,
+        "ev": -0.3009,
         "derived": true
        },
        {
@@ -6877,9 +6901,9 @@
         "selection": "讓分2:0 和",
         "line": -2.0,
         "tw_price": 4.55,
-        "fair_odds": 6.35,
-        "fair_prob": 0.1576,
-        "ev": -0.2831,
+        "fair_odds": 6.57,
+        "fair_prob": 0.1523,
+        "ev": -0.3069,
         "derived": true
        },
        {
@@ -6894,36 +6918,14 @@
         "derived": true
        },
        {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_away",
-        "selection": "讓分0:1 客（奧格斯堡）",
-        "line": 1.0,
-        "tw_price": 6.25,
-        "fair_odds": 9.21,
-        "fair_prob": 0.1085,
-        "ev": -0.3216,
-        "derived": true
-       },
-       {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_draw",
-        "selection": "讓分0:1 和",
-        "line": 1.0,
-        "tw_price": 5.1,
-        "fair_odds": 7.54,
-        "fair_prob": 0.1326,
-        "ev": -0.3239,
-        "derived": true
-       },
-       {
         "market": "讓分 2:0",
         "selection_key": "hcp3_home",
         "selection": "讓分2:0 主（霍芬海姆）",
         "line": -2.0,
         "tw_price": 4.0,
-        "fair_odds": 6.43,
-        "fair_prob": 0.1555,
-        "ev": -0.3781,
+        "fair_odds": 6.91,
+        "fair_prob": 0.1448,
+        "ev": -0.4208,
         "derived": true
        }
       ]
@@ -7017,24 +7019,24 @@
       "books": 23,
       "h2h": {
        "home": {
-        "fair": 0.4523,
-        "fair_odds": 2.21,
-        "best": 2.2,
-        "book": "betfair_ex_eu"
+        "fair": 0.4509,
+        "fair_odds": 2.22,
+        "best": 2.24,
+        "book": "matchbook"
        },
        "draw": {
-        "fair": 0.2403,
-        "fair_odds": 4.16,
+        "fair": 0.2416,
+        "fair_odds": 4.14,
         "best": 4.12,
         "book": "onexbet"
        },
        "away": {
-        "fair": 0.3075,
+        "fair": 0.3074,
         "fair_odds": 3.25,
         "best": 3.3,
         "book": "unibet_se"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 3.5,
@@ -7050,7 +7052,8 @@
         "best": 1.76,
         "book": "coolbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -7081,27 +7084,27 @@
       "home_zh": "多特蒙德",
       "away_zh": "勒沃庫森",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 1.95,
-        "fair_odds": 2.21,
-        "fair_prob": 0.4523,
-        "ev": -0.118
+        "fair_odds": 2.22,
+        "fair_prob": 0.4509,
+        "ev": -0.1207
        },
        "draw": {
         "price": 3.35,
-        "fair_odds": 4.16,
-        "fair_prob": 0.2403,
-        "ev": -0.195
+        "fair_odds": 4.14,
+        "fair_prob": 0.2416,
+        "ev": -0.1906
        },
        "away": {
         "price": 2.6,
         "fair_odds": 3.25,
-        "fair_prob": 0.3075,
-        "ev": -0.2005
+        "fair_prob": 0.3074,
+        "ev": -0.2008
        }
       },
       "totals": {
@@ -7147,8 +7150,8 @@
         "line": -2.0,
         "tw_price": 1.2,
         "fair_odds": 1.28,
-        "fair_prob": 0.7814,
-        "ev": -0.0623,
+        "fair_prob": 0.7819,
+        "ev": -0.0617,
         "derived": true
        },
        {
@@ -7169,7 +7172,7 @@
         "line": 1.0,
         "tw_price": 1.3,
         "fair_odds": 1.44,
-        "fair_prob": 0.6925,
+        "fair_prob": 0.6926,
         "ev": -0.0997,
         "derived": true
        },
@@ -7179,9 +7182,9 @@
         "selection": "讓分1:0 和",
         "line": -1.0,
         "tw_price": 3.9,
-        "fair_odds": 4.35,
-        "fair_prob": 0.2298,
-        "ev": -0.1039,
+        "fair_odds": 4.37,
+        "fair_prob": 0.2288,
+        "ev": -0.1077,
         "derived": true
        },
        {
@@ -7191,8 +7194,8 @@
         "line": 1.5,
         "tw_price": 1.6,
         "fair_odds": 1.8,
-        "fair_prob": 0.5557,
-        "ev": -0.111,
+        "fair_prob": 0.5551,
+        "ev": -0.1118,
         "derived": true
        },
        {
@@ -7213,8 +7216,8 @@
         "line": null,
         "tw_price": 1.75,
         "fair_odds": 1.99,
-        "fair_prob": 0.5023,
-        "ev": -0.121,
+        "fair_prob": 0.5015,
+        "ev": -0.1223,
         "derived": true
        },
        {
@@ -7235,8 +7238,8 @@
         "line": 1.5,
         "tw_price": 1.58,
         "fair_odds": 1.81,
-        "fair_prob": 0.5532,
-        "ev": -0.126,
+        "fair_prob": 0.5527,
+        "ev": -0.1267,
         "derived": true
        },
        {
@@ -7246,8 +7249,8 @@
         "line": null,
         "tw_price": 1.33,
         "fair_odds": 1.53,
-        "fair_prob": 0.6539,
-        "ev": -0.1303,
+        "fair_prob": 0.6545,
+        "ev": -0.1295,
         "derived": true
        },
        {
@@ -7257,8 +7260,8 @@
         "line": null,
         "tw_price": 2.35,
         "fair_odds": 2.75,
-        "fair_prob": 0.3636,
-        "ev": -0.1455,
+        "fair_prob": 0.3632,
+        "ev": -0.1465,
         "derived": true
        },
        {
@@ -7267,9 +7270,9 @@
         "selection": "讓分1:0 客（勒沃庫森）",
         "line": -1.0,
         "tw_price": 1.55,
-        "fair_odds": 1.83,
-        "fair_prob": 0.5477,
-        "ev": -0.151,
+        "fair_odds": 1.82,
+        "fair_prob": 0.5491,
+        "ev": -0.149,
         "derived": true
        },
        {
@@ -7279,8 +7282,8 @@
         "line": null,
         "tw_price": 1.68,
         "fair_odds": 2.01,
-        "fair_prob": 0.4977,
-        "ev": -0.1638,
+        "fair_prob": 0.4985,
+        "ev": -0.1626,
         "derived": true
        },
        {
@@ -7290,8 +7293,19 @@
         "line": 1.5,
         "tw_price": 1.86,
         "fair_odds": 2.24,
-        "fair_prob": 0.4468,
-        "ev": -0.1689,
+        "fair_prob": 0.4473,
+        "ev": -0.1681,
+        "derived": true
+       },
+       {
+        "market": "勒沃庫森 大小 1.5",
+        "selection_key": "team_away_over",
+        "selection": "勒沃庫森 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.85,
+        "fair_odds": 2.25,
+        "fair_prob": 0.4449,
+        "ev": -0.177,
         "derived": true
        },
        {
@@ -7306,14 +7320,14 @@
         "derived": true
        },
        {
-        "market": "勒沃庫森 大小 1.5",
-        "selection_key": "team_away_over",
-        "selection": "勒沃庫森 大 1.5",
-        "line": 1.5,
-        "tw_price": 1.85,
-        "fair_odds": 2.25,
-        "fair_prob": 0.4443,
-        "ev": -0.178,
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_away",
+        "selection": "上半場 客勝",
+        "line": null,
+        "tw_price": 3.0,
+        "fair_odds": 3.66,
+        "fair_prob": 0.2731,
+        "ev": -0.1807,
         "derived": true
        },
        {
@@ -7328,25 +7342,14 @@
         "derived": true
        },
        {
-        "market": "[上半場]不讓分",
-        "selection_key": "ht_away",
-        "selection": "上半場 客勝",
-        "line": null,
-        "tw_price": 3.0,
-        "fair_odds": 3.67,
-        "fair_prob": 0.2727,
-        "ev": -0.1819,
-        "derived": true
-       },
-       {
         "market": "兩隊是否都進球",
         "selection_key": "btts_no",
         "selection": "兩隊都進球：否",
         "line": null,
         "tw_price": 2.35,
         "fair_odds": 2.89,
-        "fair_prob": 0.3461,
-        "ev": -0.1867,
+        "fair_prob": 0.3455,
+        "ev": -0.1881,
         "derived": true
        },
        {
@@ -7366,9 +7369,9 @@
         "selection": "讓分0:1 和",
         "line": 1.0,
         "tw_price": 4.4,
-        "fair_odds": 6.0,
-        "fair_prob": 0.1667,
-        "ev": -0.2665,
+        "fair_odds": 6.02,
+        "fair_prob": 0.1662,
+        "ev": -0.2685,
         "derived": true
        },
        {
@@ -7377,9 +7380,9 @@
         "selection": "讓分1:0 主（多特蒙德）",
         "line": -1.0,
         "tw_price": 3.25,
-        "fair_odds": 4.49,
-        "fair_prob": 0.2225,
-        "ev": -0.2769,
+        "fair_odds": 4.5,
+        "fair_prob": 0.2222,
+        "ev": -0.278,
         "derived": true
        },
        {
@@ -7399,9 +7402,9 @@
         "selection": "讓分0:1 客（勒沃庫森）",
         "line": 1.0,
         "tw_price": 4.85,
-        "fair_odds": 7.1,
-        "fair_prob": 0.1408,
-        "ev": -0.3173,
+        "fair_odds": 7.08,
+        "fair_prob": 0.1412,
+        "ev": -0.3152,
         "derived": true
        },
        {
@@ -7410,9 +7413,9 @@
         "selection": "讓分2:0 和",
         "line": -2.0,
         "tw_price": 5.0,
-        "fair_odds": 7.73,
-        "fair_prob": 0.1294,
-        "ev": -0.3532,
+        "fair_odds": 7.74,
+        "fair_prob": 0.1291,
+        "ev": -0.3543,
         "derived": true
        },
        {
@@ -7421,9 +7424,9 @@
         "selection": "讓分2:0 主（多特蒙德）",
         "line": -2.0,
         "tw_price": 6.0,
-        "fair_odds": 11.21,
-        "fair_prob": 0.0892,
-        "ev": -0.4647,
+        "fair_odds": 11.24,
+        "fair_prob": 0.089,
+        "ev": -0.4663,
         "derived": true
        }
       ]
@@ -7565,24 +7568,24 @@
       "books": 25,
       "h2h": {
        "home": {
-        "fair": 0.2881,
-        "fair_odds": 3.47,
-        "best": 3.5,
+        "fair": 0.2859,
+        "fair_odds": 3.5,
+        "best": 3.55,
         "book": "betfair_ex_eu"
        },
        "draw": {
-        "fair": 0.2723,
-        "fair_odds": 3.67,
+        "fair": 0.275,
+        "fair_odds": 3.64,
         "best": 3.65,
         "book": "onexbet"
        },
        "away": {
-        "fair": 0.4396,
-        "fair_odds": 2.27,
-        "best": 2.3,
-        "book": "coolbet"
+        "fair": 0.4391,
+        "fair_odds": 2.28,
+        "best": 2.28,
+        "book": "betfair_ex_eu"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 2.5,
@@ -7598,7 +7601,8 @@
         "best": 2.04,
         "book": "matchbook"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -7616,27 +7620,27 @@
       "home_zh": "烏迪內斯",
       "away_zh": "佛倫提那",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 2.65,
-        "fair_odds": 3.47,
-        "fair_prob": 0.2881,
-        "ev": -0.2365
+        "fair_odds": 3.5,
+        "fair_prob": 0.2859,
+        "ev": -0.2424
        },
        "draw": {
         "price": 3.05,
-        "fair_odds": 3.67,
-        "fair_prob": 0.2723,
-        "ev": -0.1695
+        "fair_odds": 3.64,
+        "fair_prob": 0.275,
+        "ev": -0.1613
        },
        "away": {
         "price": 2.0,
-        "fair_odds": 2.27,
-        "fair_prob": 0.4396,
-        "ev": -0.1208
+        "fair_odds": 2.28,
+        "fair_prob": 0.4391,
+        "ev": -0.1218
        }
       },
       "totals": {
@@ -7704,8 +7708,8 @@
         "line": 1.5,
         "tw_price": 1.43,
         "fair_odds": 1.49,
-        "fair_prob": 0.669,
-        "ev": -0.0433,
+        "fair_prob": 0.6697,
+        "ev": -0.0424,
         "derived": true
        },
        {
@@ -7715,8 +7719,8 @@
         "line": -1.0,
         "tw_price": 1.3,
         "fair_odds": 1.4,
-        "fair_prob": 0.7119,
-        "ev": -0.0745,
+        "fair_prob": 0.7141,
+        "ev": -0.0717,
         "derived": true
        },
        {
@@ -7726,8 +7730,8 @@
         "line": 1.5,
         "tw_price": 1.63,
         "fair_odds": 1.81,
-        "fair_prob": 0.5537,
-        "ev": -0.0975,
+        "fair_prob": 0.5531,
+        "ev": -0.0985,
         "derived": true
        },
        {
@@ -7737,8 +7741,8 @@
         "line": 2.0,
         "tw_price": 1.16,
         "fair_odds": 1.29,
-        "fair_prob": 0.7766,
-        "ev": -0.0991,
+        "fair_prob": 0.776,
+        "ev": -0.0999,
         "derived": true
        },
        {
@@ -7748,8 +7752,8 @@
         "line": null,
         "tw_price": 2.05,
         "fair_odds": 2.29,
-        "fair_prob": 0.4373,
-        "ev": -0.1034,
+        "fair_prob": 0.4364,
+        "ev": -0.1054,
         "derived": true
        },
        {
@@ -7759,8 +7763,8 @@
         "line": null,
         "tw_price": 2.1,
         "fair_odds": 2.37,
-        "fair_prob": 0.4218,
-        "ev": -0.1143,
+        "fair_prob": 0.4217,
+        "ev": -0.1144,
         "derived": true
        },
        {
@@ -7769,9 +7773,9 @@
         "selection": "總進球：單",
         "line": null,
         "tw_price": 1.76,
-        "fair_odds": 2.0,
-        "fair_prob": 0.5001,
-        "ev": -0.1199,
+        "fair_odds": 2.01,
+        "fair_prob": 0.4985,
+        "ev": -0.1227,
         "derived": true
        },
        {
@@ -7780,9 +7784,9 @@
         "selection": "大 1.5",
         "line": 1.5,
         "tw_price": 1.15,
-        "fair_odds": 1.32,
-        "fair_prob": 0.7593,
-        "ev": -0.1268,
+        "fair_odds": 1.31,
+        "fair_prob": 0.7607,
+        "ev": -0.1251,
         "derived": true
        },
        {
@@ -7791,9 +7795,9 @@
         "selection": "讓分0:1 和",
         "line": 1.0,
         "tw_price": 3.75,
-        "fair_odds": 4.38,
-        "fair_prob": 0.2283,
-        "ev": -0.1439,
+        "fair_odds": 4.4,
+        "fair_prob": 0.227,
+        "ev": -0.1486,
         "derived": true
        },
        {
@@ -7803,8 +7807,8 @@
         "line": 1.0,
         "tw_price": 1.5,
         "fair_odds": 1.78,
-        "fair_prob": 0.5604,
-        "ev": -0.1594,
+        "fair_prob": 0.5609,
+        "ev": -0.1586,
         "derived": true
        },
        {
@@ -7814,8 +7818,8 @@
         "line": null,
         "tw_price": 2.5,
         "fair_odds": 2.98,
-        "fair_prob": 0.3353,
-        "ev": -0.1619,
+        "fair_prob": 0.3358,
+        "ev": -0.1605,
         "derived": true
        },
        {
@@ -7824,9 +7828,9 @@
         "selection": "總進球：雙",
         "line": null,
         "tw_price": 1.66,
-        "fair_odds": 2.0,
-        "fair_prob": 0.4999,
-        "ev": -0.1701,
+        "fair_odds": 1.99,
+        "fair_prob": 0.5015,
+        "ev": -0.1675,
         "derived": true
        },
        {
@@ -7835,9 +7839,9 @@
         "selection": "兩隊都進球：是",
         "line": null,
         "tw_price": 1.46,
-        "fair_odds": 1.78,
-        "fair_prob": 0.5627,
-        "ev": -0.1785,
+        "fair_odds": 1.77,
+        "fair_prob": 0.5636,
+        "ev": -0.1771,
         "derived": true
        },
        {
@@ -7847,8 +7851,8 @@
         "line": 1.5,
         "tw_price": 1.8,
         "fair_odds": 2.24,
-        "fair_prob": 0.4463,
-        "ev": -0.1967,
+        "fair_prob": 0.4469,
+        "ev": -0.1955,
         "derived": true
        },
        {
@@ -7857,9 +7861,9 @@
         "selection": "小 1.5",
         "line": 1.5,
         "tw_price": 3.3,
-        "fair_odds": 4.16,
-        "fair_prob": 0.2407,
-        "ev": -0.2058,
+        "fair_odds": 4.18,
+        "fair_prob": 0.2393,
+        "ev": -0.2105,
         "derived": true
        },
        {
@@ -7868,9 +7872,9 @@
         "selection": "讓分1:0 和",
         "line": -1.0,
         "tw_price": 4.2,
-        "fair_odds": 5.42,
-        "fair_prob": 0.1846,
-        "ev": -0.2245,
+        "fair_odds": 5.48,
+        "fair_prob": 0.1826,
+        "ev": -0.2331,
         "derived": true
        },
        {
@@ -7879,9 +7883,9 @@
         "selection": "讓分0:1 客（佛倫提那）",
         "line": 1.0,
         "tw_price": 3.6,
-        "fair_odds": 4.73,
-        "fair_prob": 0.2113,
-        "ev": -0.2393,
+        "fair_odds": 4.72,
+        "fair_prob": 0.2121,
+        "ev": -0.2366,
         "derived": true
        },
        {
@@ -7891,8 +7895,8 @@
         "line": null,
         "tw_price": 3.1,
         "fair_odds": 4.12,
-        "fair_prob": 0.243,
-        "ev": -0.2468,
+        "fair_prob": 0.2425,
+        "ev": -0.2483,
         "derived": true
        },
        {
@@ -7901,9 +7905,9 @@
         "selection": "烏迪內斯 大 1.5",
         "line": 1.5,
         "tw_price": 2.1,
-        "fair_odds": 3.02,
-        "fair_prob": 0.331,
-        "ev": -0.3049,
+        "fair_odds": 3.03,
+        "fair_prob": 0.3303,
+        "ev": -0.3063,
         "derived": true
        },
        {
@@ -7923,9 +7927,9 @@
         "selection": "讓分0:2 和",
         "line": 2.0,
         "tw_price": 5.05,
-        "fair_odds": 7.41,
-        "fair_prob": 0.1349,
-        "ev": -0.3186,
+        "fair_odds": 7.39,
+        "fair_prob": 0.1352,
+        "ev": -0.317,
         "derived": true
        },
        {
@@ -7945,9 +7949,9 @@
         "selection": "讓分0:2 客（佛倫提那）",
         "line": 2.0,
         "tw_price": 7.0,
-        "fair_odds": 11.31,
-        "fair_prob": 0.0884,
-        "ev": -0.381,
+        "fair_odds": 11.26,
+        "fair_prob": 0.0888,
+        "ev": -0.3784,
         "derived": true
        },
        {
@@ -7956,9 +7960,9 @@
         "selection": "讓分1:0 主（烏迪內斯）",
         "line": -1.0,
         "tw_price": 5.2,
-        "fair_odds": 9.67,
-        "fair_prob": 0.1035,
-        "ev": -0.462,
+        "fair_odds": 9.68,
+        "fair_prob": 0.1033,
+        "ev": -0.4628,
         "derived": true
        }
       ]
@@ -8040,24 +8044,24 @@
       "books": 25,
       "h2h": {
        "home": {
-        "fair": 0.2099,
-        "fair_odds": 4.76,
-        "best": 4.8,
-        "book": "unibet_se"
+        "fair": 0.2126,
+        "fair_odds": 4.7,
+        "best": 4.7,
+        "book": "betfair_ex_eu"
        },
        "draw": {
-        "fair": 0.2256,
-        "fair_odds": 4.43,
+        "fair": 0.2292,
+        "fair_odds": 4.36,
         "best": 4.33,
         "book": "betanysports"
        },
        "away": {
-        "fair": 0.5645,
-        "fair_odds": 1.77,
-        "best": 1.77,
-        "book": "pinnacle"
+        "fair": 0.5582,
+        "fair_odds": 1.79,
+        "best": 1.81,
+        "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 2.5,
@@ -8073,7 +8077,8 @@
         "best": 2.46,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -8091,27 +8096,27 @@
       "home_zh": "薩索羅",
       "away_zh": "拿坡里",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 3.9,
-        "fair_odds": 4.76,
-        "fair_prob": 0.2099,
-        "ev": -0.1814
+        "fair_odds": 4.7,
+        "fair_prob": 0.2126,
+        "ev": -0.1709
        },
        "draw": {
         "price": 3.5,
-        "fair_odds": 4.43,
-        "fair_prob": 0.2256,
-        "ev": -0.2104
+        "fair_odds": 4.36,
+        "fair_prob": 0.2292,
+        "ev": -0.1978
        },
        "away": {
         "price": 1.5,
-        "fair_odds": 1.77,
-        "fair_prob": 0.5645,
-        "ev": -0.1532
+        "fair_odds": 1.79,
+        "fair_prob": 0.5582,
+        "ev": -0.1627
        }
       },
       "totals": {
@@ -8156,8 +8161,30 @@
         "line": 1.5,
         "tw_price": 1.12,
         "fair_odds": 1.22,
-        "fair_prob": 0.8206,
-        "ev": -0.0809,
+        "fair_prob": 0.8218,
+        "ev": -0.0795,
+        "derived": true
+       },
+       {
+        "market": "薩索羅 大小 0.5",
+        "selection_key": "team_home_over",
+        "selection": "薩索羅 大 0.5",
+        "line": 0.5,
+        "tw_price": 1.33,
+        "fair_odds": 1.48,
+        "fair_prob": 0.6778,
+        "ev": -0.0985,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:2",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:2 主（薩索羅）",
+        "line": 2.0,
+        "tw_price": 1.35,
+        "fair_odds": 1.5,
+        "fair_prob": 0.6672,
+        "ev": -0.0993,
         "derived": true
        },
        {
@@ -8172,28 +8199,6 @@
         "derived": true
        },
        {
-        "market": "薩索羅 大小 0.5",
-        "selection_key": "team_home_over",
-        "selection": "薩索羅 大 0.5",
-        "line": 0.5,
-        "tw_price": 1.33,
-        "fair_odds": 1.48,
-        "fair_prob": 0.6737,
-        "ev": -0.104,
-        "derived": true
-       },
-       {
-        "market": "讓分 0:2",
-        "selection_key": "hcp3_home",
-        "selection": "讓分0:2 主（薩索羅）",
-        "line": 2.0,
-        "tw_price": 1.35,
-        "fair_odds": 1.51,
-        "fair_prob": 0.6627,
-        "ev": -0.1054,
-        "derived": true
-       },
-       {
         "market": "[總分]大小 3.5",
         "selection_key": "under",
         "selection": "小 3.5",
@@ -8205,14 +8210,25 @@
         "derived": true
        },
        {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:1 主（薩索羅）",
+        "line": 1.0,
+        "tw_price": 2.0,
+        "fair_odds": 2.26,
+        "fair_prob": 0.4418,
+        "ev": -0.1164,
+        "derived": true
+       },
+       {
         "market": "[總分]單雙",
         "selection_key": "odd",
         "selection": "總進球：單",
         "line": null,
         "tw_price": 1.75,
         "fair_odds": 1.98,
-        "fair_prob": 0.506,
-        "ev": -0.1145,
+        "fair_prob": 0.5046,
+        "ev": -0.117,
         "derived": true
        },
        {
@@ -8221,20 +8237,9 @@
         "selection": "兩隊都進球：是",
         "line": null,
         "tw_price": 1.48,
-        "fair_odds": 1.69,
-        "fair_prob": 0.593,
-        "ev": -0.1223,
-        "derived": true
-       },
-       {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_home",
-        "selection": "讓分0:1 主（薩索羅）",
-        "line": 1.0,
-        "tw_price": 2.0,
-        "fair_odds": 2.3,
-        "fair_prob": 0.4355,
-        "ev": -0.129,
+        "fair_odds": 1.68,
+        "fair_prob": 0.5956,
+        "ev": -0.1185,
         "derived": true
        },
        {
@@ -8243,20 +8248,9 @@
         "selection": "讓分0:1 和",
         "line": 1.0,
         "tw_price": 3.55,
-        "fair_odds": 4.12,
-        "fair_prob": 0.2428,
-        "ev": -0.1381,
-        "derived": true
-       },
-       {
-        "market": "拿坡里 大小 1.5",
-        "selection_key": "team_away_over",
-        "selection": "拿坡里 大 1.5",
-        "line": 1.5,
-        "tw_price": 1.46,
-        "fair_odds": 1.7,
-        "fair_prob": 0.5868,
-        "ev": -0.1432,
+        "fair_odds": 4.15,
+        "fair_prob": 0.2408,
+        "ev": -0.1452,
         "derived": true
        },
        {
@@ -8265,20 +8259,20 @@
         "selection": "拿坡里 小 1.5",
         "line": 1.5,
         "tw_price": 2.05,
-        "fair_odds": 2.42,
-        "fair_prob": 0.4132,
-        "ev": -0.153,
+        "fair_odds": 2.4,
+        "fair_prob": 0.4163,
+        "ev": -0.1467,
         "derived": true
        },
        {
-        "market": "[上半場]不讓分",
-        "selection_key": "ht_draw",
-        "selection": "上半場 和局",
-        "line": null,
-        "tw_price": 2.25,
-        "fair_odds": 2.68,
-        "fair_prob": 0.3737,
-        "ev": -0.1592,
+        "market": "拿坡里 大小 1.5",
+        "selection_key": "team_away_over",
+        "selection": "拿坡里 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.46,
+        "fair_odds": 1.71,
+        "fair_prob": 0.5837,
+        "ev": -0.1477,
         "derived": true
        },
        {
@@ -8287,9 +8281,20 @@
         "selection": "上半場 主勝",
         "line": null,
         "tw_price": 4.15,
-        "fair_odds": 4.97,
-        "fair_prob": 0.201,
-        "ev": -0.1658,
+        "fair_odds": 4.91,
+        "fair_prob": 0.2037,
+        "ev": -0.1548,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_draw",
+        "selection": "上半場 和局",
+        "line": null,
+        "tw_price": 2.25,
+        "fair_odds": 2.67,
+        "fair_prob": 0.3743,
+        "ev": -0.1578,
         "derived": true
        },
        {
@@ -8299,8 +8304,8 @@
         "line": null,
         "tw_price": 1.68,
         "fair_odds": 2.02,
-        "fair_prob": 0.494,
-        "ev": -0.1701,
+        "fair_prob": 0.4954,
+        "ev": -0.1677,
         "derived": true
        },
        {
@@ -8309,9 +8314,9 @@
         "selection": "上半場 客勝",
         "line": null,
         "tw_price": 1.95,
-        "fair_odds": 2.35,
-        "fair_prob": 0.4253,
-        "ev": -0.1706,
+        "fair_odds": 2.37,
+        "fair_prob": 0.422,
+        "ev": -0.1771,
         "derived": true
        },
        {
@@ -8320,9 +8325,9 @@
         "selection": "兩隊都進球：否",
         "line": null,
         "tw_price": 2.0,
-        "fair_odds": 2.46,
-        "fair_prob": 0.407,
-        "ev": -0.1861,
+        "fair_odds": 2.47,
+        "fair_prob": 0.4044,
+        "ev": -0.1913,
         "derived": true
        },
        {
@@ -8353,9 +8358,9 @@
         "selection": "讓分0:1 客（拿坡里）",
         "line": 1.0,
         "tw_price": 2.4,
-        "fair_odds": 3.11,
-        "fair_prob": 0.3217,
-        "ev": -0.2279,
+        "fair_odds": 3.15,
+        "fair_prob": 0.3174,
+        "ev": -0.2382,
         "derived": true
        },
        {
@@ -8364,9 +8369,9 @@
         "selection": "薩索羅 小 0.5",
         "line": 0.5,
         "tw_price": 2.35,
-        "fair_odds": 3.06,
-        "fair_prob": 0.3263,
-        "ev": -0.2332,
+        "fair_odds": 3.1,
+        "fair_prob": 0.3222,
+        "ev": -0.2429,
         "derived": true
        },
        {
@@ -8375,9 +8380,9 @@
         "selection": "讓分0:2 和",
         "line": 2.0,
         "tw_price": 4.25,
-        "fair_odds": 5.77,
-        "fair_prob": 0.1733,
-        "ev": -0.2635,
+        "fair_odds": 5.82,
+        "fair_prob": 0.1718,
+        "ev": -0.2699,
         "derived": true
        },
        {
@@ -8386,9 +8391,9 @@
         "selection": "讓分0:2 客（拿坡里）",
         "line": 2.0,
         "tw_price": 4.25,
-        "fair_odds": 6.1,
-        "fair_prob": 0.164,
-        "ev": -0.3029,
+        "fair_odds": 6.21,
+        "fair_prob": 0.161,
+        "ev": -0.3158,
         "derived": true
        },
        {
@@ -8397,9 +8402,9 @@
         "selection": "小 1.5",
         "line": 1.5,
         "tw_price": 3.5,
-        "fair_odds": 5.57,
-        "fair_prob": 0.1794,
-        "ev": -0.3721,
+        "fair_odds": 5.61,
+        "fair_prob": 0.1782,
+        "ev": -0.3764,
         "derived": true
        }
       ]
@@ -8481,24 +8486,24 @@
       "books": 25,
       "h2h": {
        "home": {
-        "fair": 0.8292,
+        "fair": 0.8276,
         "fair_odds": 1.21,
-        "best": 1.22,
-        "book": "betfair_ex_eu"
+        "best": 1.23,
+        "book": "betanysports"
        },
        "draw": {
-        "fair": 0.1106,
-        "fair_odds": 9.04,
-        "best": 8.2,
-        "book": "onexbet"
+        "fair": 0.1108,
+        "fair_odds": 9.03,
+        "best": 8.4,
+        "book": "betfair_ex_eu"
        },
        "away": {
-        "fair": 0.0601,
-        "fair_odds": 16.63,
+        "fair": 0.0616,
+        "fair_odds": 16.23,
         "best": 16.0,
         "book": "unibet_se"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 3.5,
@@ -8514,7 +8519,8 @@
         "best": 2.1,
         "book": "matchbook"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -8545,27 +8551,27 @@
       "home_zh": "羅馬",
       "away_zh": "蒙扎",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 1.13,
         "fair_odds": 1.21,
-        "fair_prob": 0.8292,
-        "ev": -0.063
+        "fair_prob": 0.8276,
+        "ev": -0.0648
        },
        "draw": {
         "price": 5.2,
-        "fair_odds": 9.04,
-        "fair_prob": 0.1106,
-        "ev": -0.4249
+        "fair_odds": 9.03,
+        "fair_prob": 0.1108,
+        "ev": -0.4238
        },
        "away": {
         "price": 8.0,
-        "fair_odds": 16.63,
-        "fair_prob": 0.0601,
-        "ev": -0.5192
+        "fair_odds": 16.23,
+        "fair_prob": 0.0616,
+        "ev": -0.5072
        }
       },
       "totals": {
@@ -8622,8 +8628,8 @@
         "line": -1.0,
         "tw_price": 1.45,
         "fair_odds": 1.61,
-        "fair_prob": 0.6228,
-        "ev": -0.0969,
+        "fair_prob": 0.6196,
+        "ev": -0.1016,
         "derived": true
        },
        {
@@ -8632,9 +8638,9 @@
         "selection": "上半場 主勝",
         "line": null,
         "tw_price": 1.4,
-        "fair_odds": 1.55,
-        "fair_prob": 0.6433,
-        "ev": -0.0994,
+        "fair_odds": 1.56,
+        "fair_prob": 0.6413,
+        "ev": -0.1021,
         "derived": true
        },
        {
@@ -8655,8 +8661,8 @@
         "line": 2.5,
         "tw_price": 1.53,
         "fair_odds": 1.72,
-        "fair_prob": 0.5825,
-        "ev": -0.1088,
+        "fair_prob": 0.5809,
+        "ev": -0.1112,
         "derived": true
        },
        {
@@ -8666,8 +8672,8 @@
         "line": null,
         "tw_price": 1.72,
         "fair_odds": 1.95,
-        "fair_prob": 0.5121,
-        "ev": -0.1192,
+        "fair_prob": 0.5125,
+        "ev": -0.1185,
         "derived": true
        },
        {
@@ -8676,9 +8682,20 @@
         "selection": "讓分2:0 客（蒙扎）",
         "line": -2.0,
         "tw_price": 2.2,
-        "fair_odds": 2.52,
-        "fair_prob": 0.3974,
-        "ev": -0.1257,
+        "fair_odds": 2.5,
+        "fair_prob": 0.4003,
+        "ev": -0.1193,
+        "derived": true
+       },
+       {
+        "market": "蒙扎 大小 0.5",
+        "selection_key": "team_away_over",
+        "selection": "蒙扎 大 0.5",
+        "line": 0.5,
+        "tw_price": 1.56,
+        "fair_odds": 1.78,
+        "fair_prob": 0.5605,
+        "ev": -0.1255,
         "derived": true
        },
        {
@@ -8693,14 +8710,14 @@
         "derived": true
        },
        {
-        "market": "蒙扎 大小 0.5",
-        "selection_key": "team_away_over",
-        "selection": "蒙扎 大 0.5",
-        "line": 0.5,
-        "tw_price": 1.56,
-        "fair_odds": 1.79,
-        "fair_prob": 0.5573,
-        "ev": -0.1306,
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_yes",
+        "selection": "兩隊都進球：是",
+        "line": null,
+        "tw_price": 1.65,
+        "fair_odds": 1.92,
+        "fair_prob": 0.5195,
+        "ev": -0.1428,
         "derived": true
        },
        {
@@ -8709,20 +8726,9 @@
         "selection": "兩隊都進球：否",
         "line": null,
         "tw_price": 1.78,
-        "fair_odds": 2.07,
-        "fair_prob": 0.4826,
-        "ev": -0.141,
-        "derived": true
-       },
-       {
-        "market": "兩隊是否都進球",
-        "selection_key": "btts_yes",
-        "selection": "兩隊都進球：是",
-        "line": null,
-        "tw_price": 1.65,
-        "fair_odds": 1.93,
-        "fair_prob": 0.5174,
-        "ev": -0.1463,
+        "fair_odds": 2.08,
+        "fair_prob": 0.4805,
+        "ev": -0.1447,
         "derived": true
        },
        {
@@ -8743,8 +8749,8 @@
         "line": null,
         "tw_price": 1.72,
         "fair_odds": 2.05,
-        "fair_prob": 0.4879,
-        "ev": -0.1608,
+        "fair_prob": 0.4875,
+        "ev": -0.1615,
         "derived": true
        },
        {
@@ -8753,20 +8759,9 @@
         "selection": "蒙扎 小 0.5",
         "line": 0.5,
         "tw_price": 1.88,
-        "fair_odds": 2.26,
-        "fair_prob": 0.4427,
-        "ev": -0.1678,
-        "derived": true
-       },
-       {
-        "market": "讓分 2:0",
-        "selection_key": "hcp3_home",
-        "selection": "讓分2:0 主（羅馬）",
-        "line": -2.0,
-        "tw_price": 2.1,
-        "fair_odds": 2.56,
-        "fair_prob": 0.3902,
-        "ev": -0.1806,
+        "fair_odds": 2.28,
+        "fair_prob": 0.4395,
+        "ev": -0.1738,
         "derived": true
        },
        {
@@ -8775,9 +8770,31 @@
         "selection": "讓分1:0 和",
         "line": -1.0,
         "tw_price": 3.95,
-        "fair_odds": 4.84,
-        "fair_prob": 0.2065,
-        "ev": -0.1844,
+        "fair_odds": 4.81,
+        "fair_prob": 0.208,
+        "ev": -0.1783,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_home",
+        "selection": "讓分2:0 主（羅馬）",
+        "line": -2.0,
+        "tw_price": 2.1,
+        "fair_odds": 2.58,
+        "fair_prob": 0.3873,
+        "ev": -0.1866,
+        "derived": true
+       },
+       {
+        "market": "羅馬 大小 2.5",
+        "selection_key": "team_home_under",
+        "selection": "羅馬 小 2.5",
+        "line": 2.5,
+        "tw_price": 1.93,
+        "fair_odds": 2.39,
+        "fair_prob": 0.4191,
+        "ev": -0.1912,
         "derived": true
        },
        {
@@ -8787,19 +8804,8 @@
         "line": -2.0,
         "tw_price": 3.8,
         "fair_odds": 4.71,
-        "fair_prob": 0.2124,
-        "ev": -0.1929,
-        "derived": true
-       },
-       {
-        "market": "羅馬 大小 2.5",
-        "selection_key": "team_home_under",
-        "selection": "羅馬 小 2.5",
-        "line": 2.5,
-        "tw_price": 1.93,
-        "fair_odds": 2.4,
-        "fair_prob": 0.4175,
-        "ev": -0.1942,
+        "fair_prob": 0.2123,
+        "ev": -0.1931,
         "derived": true
        },
        {
@@ -8819,9 +8825,9 @@
         "selection": "上半場 和局",
         "line": null,
         "tw_price": 2.8,
-        "fair_odds": 3.75,
-        "fair_prob": 0.2665,
-        "ev": -0.2539,
+        "fair_odds": 3.74,
+        "fair_prob": 0.2673,
+        "ev": -0.2516,
         "derived": true
        },
        {
@@ -8841,9 +8847,9 @@
         "selection": "讓分1:0 客（蒙扎）",
         "line": -1.0,
         "tw_price": 3.95,
-        "fair_odds": 5.86,
-        "fair_prob": 0.1707,
-        "ev": -0.3257,
+        "fair_odds": 5.8,
+        "fair_prob": 0.1724,
+        "ev": -0.319,
         "derived": true
        },
        {
@@ -8852,9 +8858,9 @@
         "selection": "上半場 客勝",
         "line": null,
         "tw_price": 7.25,
-        "fair_odds": 11.08,
-        "fair_prob": 0.0902,
-        "ev": -0.3457,
+        "fair_odds": 10.94,
+        "fair_prob": 0.0914,
+        "ev": -0.3375,
         "derived": true
        }
       ]
@@ -8948,24 +8954,24 @@
       "books": 25,
       "h2h": {
        "home": {
-        "fair": 0.5013,
+        "fair": 0.5014,
         "fair_odds": 1.99,
         "best": 2.05,
         "book": "betanysports"
        },
        "draw": {
-        "fair": 0.2607,
-        "fair_odds": 3.84,
+        "fair": 0.2624,
+        "fair_odds": 3.81,
         "best": 3.88,
         "book": "onexbet"
        },
        "away": {
-        "fair": 0.2379,
-        "fair_odds": 4.2,
-        "best": 4.3,
+        "fair": 0.2362,
+        "fair_odds": 4.23,
+        "best": 4.4,
         "book": "betfair_ex_eu"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 2.5,
@@ -8981,7 +8987,8 @@
         "best": 2.08,
         "book": "leovegas_se"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -9012,27 +9019,27 @@
       "home_zh": "科莫",
       "away_zh": "尤文圖斯",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 1.8,
         "fair_odds": 1.99,
-        "fair_prob": 0.5013,
-        "ev": -0.0977
+        "fair_prob": 0.5014,
+        "ev": -0.0975
        },
        "draw": {
         "price": 3.05,
-        "fair_odds": 3.84,
-        "fair_prob": 0.2607,
-        "ev": -0.2049
+        "fair_odds": 3.81,
+        "fair_prob": 0.2624,
+        "ev": -0.1997
        },
        "away": {
         "price": 3.2,
-        "fair_odds": 4.2,
-        "fair_prob": 0.2379,
-        "ev": -0.2387
+        "fair_odds": 4.23,
+        "fair_prob": 0.2362,
+        "ev": -0.2442
        }
       },
       "totals": {
@@ -9077,9 +9084,9 @@
         "selection": "讓分1:0 和",
         "line": -1.0,
         "tw_price": 3.55,
-        "fair_odds": 3.8,
-        "fair_prob": 0.2633,
-        "ev": -0.0653,
+        "fair_odds": 3.81,
+        "fair_prob": 0.2624,
+        "ev": -0.0685,
         "derived": true
        },
        {
@@ -9089,8 +9096,8 @@
         "line": -2.0,
         "tw_price": 1.22,
         "fair_odds": 1.32,
-        "fair_prob": 0.7588,
-        "ev": -0.0743,
+        "fair_prob": 0.758,
+        "ev": -0.0752,
         "derived": true
        },
        {
@@ -9100,8 +9107,8 @@
         "line": 1.0,
         "tw_price": 1.21,
         "fair_odds": 1.31,
-        "fair_prob": 0.7621,
-        "ev": -0.0779,
+        "fair_prob": 0.7638,
+        "ev": -0.0758,
         "derived": true
        },
        {
@@ -9111,8 +9118,8 @@
         "line": 1.5,
         "tw_price": 1.18,
         "fair_odds": 1.29,
-        "fair_prob": 0.7758,
-        "ev": -0.0846,
+        "fair_prob": 0.7767,
+        "ev": -0.0835,
         "derived": true
        },
        {
@@ -9133,8 +9140,8 @@
         "line": 1.5,
         "tw_price": 1.3,
         "fair_odds": 1.43,
-        "fair_prob": 0.6998,
-        "ev": -0.0903,
+        "fair_prob": 0.7005,
+        "ev": -0.0893,
         "derived": true
        },
        {
@@ -9154,9 +9161,9 @@
         "selection": "總進球：單",
         "line": null,
         "tw_price": 1.76,
-        "fair_odds": 2.0,
-        "fair_prob": 0.4995,
-        "ev": -0.1209,
+        "fair_odds": 2.01,
+        "fair_prob": 0.4984,
+        "ev": -0.1228,
         "derived": true
        },
        {
@@ -9166,8 +9173,8 @@
         "line": null,
         "tw_price": 1.55,
         "fair_odds": 1.77,
-        "fair_prob": 0.565,
-        "ev": -0.1242,
+        "fair_prob": 0.5655,
+        "ev": -0.1235,
         "derived": true
        },
        {
@@ -9177,8 +9184,8 @@
         "line": 1.5,
         "tw_price": 1.73,
         "fair_odds": 1.99,
-        "fair_prob": 0.5022,
-        "ev": -0.1311,
+        "fair_prob": 0.5029,
+        "ev": -0.13,
         "derived": true
        },
        {
@@ -9188,8 +9195,8 @@
         "line": null,
         "tw_price": 2.25,
         "fair_odds": 2.65,
-        "fair_prob": 0.377,
-        "ev": -0.1518,
+        "fair_prob": 0.3776,
+        "ev": -0.1505,
         "derived": true
        },
        {
@@ -9200,7 +9207,7 @@
         "tw_price": 1.7,
         "fair_odds": 2.01,
         "fair_prob": 0.4986,
-        "ev": -0.1523,
+        "ev": -0.1524,
         "derived": true
        },
        {
@@ -9210,8 +9217,8 @@
         "line": 1.5,
         "tw_price": 1.7,
         "fair_odds": 2.01,
-        "fair_prob": 0.4978,
-        "ev": -0.1538,
+        "fair_prob": 0.4971,
+        "ev": -0.1549,
         "derived": true
        },
        {
@@ -9222,7 +9229,7 @@
         "tw_price": 2.05,
         "fair_odds": 2.45,
         "fair_prob": 0.4085,
-        "ev": -0.1625,
+        "ev": -0.1627,
         "derived": true
        },
        {
@@ -9231,9 +9238,9 @@
         "selection": "總進球：雙",
         "line": null,
         "tw_price": 1.66,
-        "fair_odds": 2.0,
-        "fair_prob": 0.5005,
-        "ev": -0.1691,
+        "fair_odds": 1.99,
+        "fair_prob": 0.5016,
+        "ev": -0.1674,
         "derived": true
        },
        {
@@ -9243,8 +9250,8 @@
         "line": null,
         "tw_price": 1.9,
         "fair_odds": 2.3,
-        "fair_prob": 0.435,
-        "ev": -0.1735,
+        "fair_prob": 0.4345,
+        "ev": -0.1745,
         "derived": true
        },
        {
@@ -9253,9 +9260,9 @@
         "selection": "上半場 客勝",
         "line": null,
         "tw_price": 3.65,
-        "fair_odds": 4.66,
-        "fair_prob": 0.2145,
-        "ev": -0.2171,
+        "fair_odds": 4.67,
+        "fair_prob": 0.214,
+        "ev": -0.219,
         "derived": true
        },
        {
@@ -9286,9 +9293,9 @@
         "selection": "尤文圖斯 大 1.5",
         "line": 1.5,
         "tw_price": 2.5,
-        "fair_odds": 3.33,
-        "fair_prob": 0.3002,
-        "ev": -0.2494,
+        "fair_odds": 3.34,
+        "fair_prob": 0.2995,
+        "ev": -0.2513,
         "derived": true
        },
        {
@@ -9297,9 +9304,9 @@
         "selection": "讓分1:0 主（科莫）",
         "line": -1.0,
         "tw_price": 3.1,
-        "fair_odds": 4.2,
-        "fair_prob": 0.238,
-        "ev": -0.262,
+        "fair_odds": 4.18,
+        "fair_prob": 0.239,
+        "ev": -0.2591,
         "derived": true
        },
        {
@@ -9308,9 +9315,9 @@
         "selection": "小 1.5",
         "line": 1.5,
         "tw_price": 3.1,
-        "fair_odds": 4.46,
-        "fair_prob": 0.2242,
-        "ev": -0.3048,
+        "fair_odds": 4.48,
+        "fair_prob": 0.2233,
+        "ev": -0.3077,
         "derived": true
        },
        {
@@ -9319,9 +9326,9 @@
         "selection": "讓分2:0 和",
         "line": -2.0,
         "tw_price": 4.65,
-        "fair_odds": 6.77,
-        "fair_prob": 0.1478,
-        "ev": -0.3129,
+        "fair_odds": 6.75,
+        "fair_prob": 0.1481,
+        "ev": -0.3113,
         "derived": true
        },
        {
@@ -9330,9 +9337,9 @@
         "selection": "讓分0:1 和",
         "line": 1.0,
         "tw_price": 4.45,
-        "fair_odds": 6.78,
-        "fair_prob": 0.1476,
-        "ev": -0.3434,
+        "fair_odds": 6.84,
+        "fair_prob": 0.1462,
+        "ev": -0.3494,
         "derived": true
        },
        {
@@ -9341,9 +9348,9 @@
         "selection": "讓分0:1 客（尤文圖斯）",
         "line": 1.0,
         "tw_price": 6.75,
-        "fair_odds": 11.07,
-        "fair_prob": 0.0904,
-        "ev": -0.39,
+        "fair_odds": 11.11,
+        "fair_prob": 0.09,
+        "ev": -0.3925,
         "derived": true
        },
        {
@@ -9352,9 +9359,9 @@
         "selection": "讓分2:0 主（科莫）",
         "line": -2.0,
         "tw_price": 6.0,
-        "fair_odds": 10.7,
-        "fair_prob": 0.0935,
-        "ev": -0.4391,
+        "fair_odds": 10.65,
+        "fair_prob": 0.0939,
+        "ev": -0.4367,
         "derived": true
        }
       ]
@@ -9465,7 +9472,7 @@
         "best": 1.93,
         "book": "gtbets"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 2.5,
@@ -9481,7 +9488,8 @@
         "best": 2.4,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -9499,7 +9507,7 @@
       "home_zh": "萊切",
       "away_zh": "亞特蘭大",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
@@ -9935,24 +9943,24 @@
       "books": 25,
       "h2h": {
        "home": {
-        "fair": 0.186,
+        "fair": 0.1859,
         "fair_odds": 5.38,
         "best": 5.5,
         "book": "betfair_ex_eu"
        },
        "draw": {
-        "fair": 0.2429,
+        "fair": 0.2428,
         "fair_odds": 4.12,
         "best": 4.03,
         "book": "onexbet"
        },
        "away": {
-        "fair": 0.5711,
+        "fair": 0.5714,
         "fair_odds": 1.75,
         "best": 1.77,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T09:49+00:00"
       },
       "totals": {
        "line": 2.5,
@@ -9968,7 +9976,8 @@
         "best": 2.03,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-29T07:18+00:00"
+       "odds_at": "2026-11-29T07:18+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -9986,27 +9995,27 @@
       "home_zh": "卡利亞里",
       "away_zh": "AC米蘭",
       "captured_at": "2026-11-29T08:01+08:00",
-      "fair_at": "2026-11-29T15:18+08:00",
+      "fair_at": "2026-11-29T17:49+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 4.1,
         "fair_odds": 5.38,
-        "fair_prob": 0.186,
-        "ev": -0.2374
+        "fair_prob": 0.1859,
+        "ev": -0.2378
        },
        "draw": {
         "price": 3.25,
         "fair_odds": 4.12,
-        "fair_prob": 0.2429,
-        "ev": -0.2106
+        "fair_prob": 0.2428,
+        "ev": -0.2109
        },
        "away": {
         "price": 1.55,
         "fair_odds": 1.75,
-        "fair_prob": 0.5711,
-        "ev": -0.1148
+        "fair_prob": 0.5714,
+        "ev": -0.1143
        }
       },
       "totals": {
@@ -10051,8 +10060,8 @@
         "line": 1.5,
         "tw_price": 1.2,
         "fair_odds": 1.31,
-        "fair_prob": 0.7629,
-        "ev": -0.0845,
+        "fair_prob": 0.7628,
+        "ev": -0.0846,
         "derived": true
        },
        {
@@ -10073,8 +10082,8 @@
         "line": null,
         "tw_price": 1.7,
         "fair_odds": 1.88,
-        "fair_prob": 0.5329,
-        "ev": -0.0941,
+        "fair_prob": 0.5328,
+        "ev": -0.0942,
         "derived": true
        },
        {
@@ -10084,8 +10093,8 @@
         "line": 2.0,
         "tw_price": 1.35,
         "fair_odds": 1.49,
-        "fair_prob": 0.6696,
-        "ev": -0.096,
+        "fair_prob": 0.6694,
+        "ev": -0.0963,
         "derived": true
        },
        {
@@ -10107,7 +10116,7 @@
         "tw_price": 1.75,
         "fair_odds": 1.99,
         "fair_prob": 0.503,
-        "ev": -0.1198,
+        "ev": -0.1197,
         "derived": true
        },
        {
@@ -10117,8 +10126,8 @@
         "line": 1.5,
         "tw_price": 1.63,
         "fair_odds": 1.86,
-        "fair_prob": 0.5362,
-        "ev": -0.126,
+        "fair_prob": 0.5363,
+        "ev": -0.1258,
         "derived": true
        },
        {
@@ -10128,8 +10137,8 @@
         "line": 0.5,
         "tw_price": 1.45,
         "fair_odds": 1.69,
-        "fair_prob": 0.5907,
-        "ev": -0.1435,
+        "fair_prob": 0.5905,
+        "ev": -0.1438,
         "derived": true
        },
        {
@@ -10140,7 +10149,7 @@
         "tw_price": 2.1,
         "fair_odds": 2.46,
         "fair_prob": 0.4062,
-        "ev": -0.147,
+        "ev": -0.1471,
         "derived": true
        },
        {
@@ -10149,9 +10158,9 @@
         "selection": "讓分0:1 和",
         "line": 1.0,
         "tw_price": 3.3,
-        "fair_odds": 3.89,
+        "fair_odds": 3.88,
         "fair_prob": 0.2574,
-        "ev": -0.1507,
+        "ev": -0.1505,
         "derived": true
        },
        {
@@ -10161,8 +10170,8 @@
         "line": 0.5,
         "tw_price": 2.07,
         "fair_odds": 2.44,
-        "fair_prob": 0.4093,
-        "ev": -0.1528,
+        "fair_prob": 0.4095,
+        "ev": -0.1523,
         "derived": true
        },
        {
@@ -10172,8 +10181,8 @@
         "line": 1.0,
         "tw_price": 1.95,
         "fair_odds": 2.33,
-        "fair_prob": 0.4289,
-        "ev": -0.1636,
+        "fair_prob": 0.4287,
+        "ev": -0.1641,
         "derived": true
        },
        {
@@ -10184,7 +10193,7 @@
         "tw_price": 1.68,
         "fair_odds": 2.01,
         "fair_prob": 0.497,
-        "ev": -0.165,
+        "ev": -0.1651,
         "derived": true
        },
        {
@@ -10194,8 +10203,8 @@
         "line": 1.5,
         "tw_price": 1.8,
         "fair_odds": 2.16,
-        "fair_prob": 0.4638,
-        "ev": -0.1652,
+        "fair_prob": 0.4637,
+        "ev": -0.1654,
         "derived": true
        },
        {
@@ -10205,8 +10214,8 @@
         "line": null,
         "tw_price": 2.0,
         "fair_odds": 2.4,
-        "fair_prob": 0.4169,
-        "ev": -0.1662,
+        "fair_prob": 0.417,
+        "ev": -0.1659,
         "derived": true
        },
        {
@@ -10216,8 +10225,8 @@
         "line": null,
         "tw_price": 1.73,
         "fair_odds": 2.14,
-        "fair_prob": 0.4671,
-        "ev": -0.1919,
+        "fair_prob": 0.4672,
+        "ev": -0.1917,
         "derived": true
        },
        {
@@ -10227,8 +10236,8 @@
         "line": 1.0,
         "tw_price": 2.55,
         "fair_odds": 3.19,
-        "fair_prob": 0.3137,
-        "ev": -0.2,
+        "fair_prob": 0.3139,
+        "ev": -0.1995,
         "derived": true
        },
        {
@@ -10237,9 +10246,9 @@
         "selection": "上半場 主勝",
         "line": null,
         "tw_price": 4.5,
-        "fair_odds": 5.65,
-        "fair_prob": 0.1769,
-        "ev": -0.204,
+        "fair_odds": 5.66,
+        "fair_prob": 0.1768,
+        "ev": -0.2044,
         "derived": true
        },
        {
@@ -10271,8 +10280,8 @@
         "line": 2.0,
         "tw_price": 4.2,
         "fair_odds": 5.61,
-        "fair_prob": 0.1781,
-        "ev": -0.2519,
+        "fair_prob": 0.1782,
+        "ev": -0.2517,
         "derived": true
        },
        {
@@ -10281,9 +10290,9 @@
         "selection": "讓分0:2 客（AC米蘭）",
         "line": 2.0,
         "tw_price": 4.85,
-        "fair_odds": 6.57,
-        "fair_prob": 0.1523,
-        "ev": -0.2614,
+        "fair_odds": 6.56,
+        "fair_prob": 0.1524,
+        "ev": -0.2608,
         "derived": true
        },
        {
@@ -10293,8 +10302,8 @@
         "line": 1.5,
         "tw_price": 2.95,
         "fair_odds": 4.22,
-        "fair_prob": 0.2371,
-        "ev": -0.3005,
+        "fair_prob": 0.2372,
+        "ev": -0.3004,
         "derived": true
        }
       ]
@@ -11923,8 +11932,9 @@
    "[角球數]大小 11.5": 6
   },
   "pregame": {
-   "due": 0,
-   "refreshed": 0
+   "due": 1,
+   "refreshed": 0,
+   "skipped": "upload not recent"
   },
   "values_added": 0
  }
