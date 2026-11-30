@@ -4516,27 +4516,27 @@
       }
      ],
      "market": {
-      "books": 20,
+      "books": 21,
       "h2h": {
        "home": {
-        "fair": 0.4988,
-        "fair_odds": 2.0,
-        "best": 2.02,
-        "book": "onexbet"
+        "fair": 0.475,
+        "fair_odds": 2.11,
+        "best": 2.14,
+        "book": "betfair_ex_eu"
        },
        "draw": {
-        "fair": 0.2876,
-        "fair_odds": 3.48,
+        "fair": 0.2989,
+        "fair_odds": 3.35,
         "best": 3.4,
         "book": "onexbet"
        },
        "away": {
-        "fair": 0.2135,
-        "fair_odds": 4.68,
-        "best": 4.7,
-        "book": "betfair_ex_eu"
+        "fair": 0.2261,
+        "fair_odds": 4.42,
+        "best": 4.4,
+        "book": "onexbet"
        },
-       "odds_at": "2026-11-30T08:08+00:00"
+       "odds_at": "2026-11-30T08:54+00:00"
       },
       "totals": {
        "line": 2.5,
@@ -4552,7 +4552,8 @@
         "best": 1.65,
         "book": "onexbet"
        },
-       "odds_at": "2026-11-30T08:08+00:00"
+       "odds_at": "2026-11-30T08:08+00:00",
+       "stale": true
       },
       "spread": null
      },
@@ -4583,27 +4584,27 @@
       "home_zh": "西班牙人",
       "away_zh": "赫塔菲",
       "captured_at": "2026-11-30T08:00+08:00",
-      "fair_at": "2026-11-30T16:08+08:00",
+      "fair_at": "2026-11-30T16:54+08:00",
       "fair_fresh": false,
       "h2h": {
        "line": null,
        "home": {
         "price": 1.75,
-        "fair_odds": 2.0,
-        "fair_prob": 0.4988,
-        "ev": -0.1271
+        "fair_odds": 2.11,
+        "fair_prob": 0.475,
+        "ev": -0.1688
        },
        "draw": {
         "price": 2.8,
-        "fair_odds": 3.48,
-        "fair_prob": 0.2876,
-        "ev": -0.1947
+        "fair_odds": 3.35,
+        "fair_prob": 0.2989,
+        "ev": -0.1631
        },
        "away": {
         "price": 3.65,
-        "fair_odds": 4.68,
-        "fair_prob": 0.2135,
-        "ev": -0.2207
+        "fair_odds": 4.42,
+        "fair_prob": 0.2261,
+        "ev": -0.1747
        }
       },
       "totals": {
@@ -4643,25 +4644,14 @@
       },
       "derived": [
        {
-        "market": "讓分 1:0",
-        "selection_key": "hcp3_draw",
-        "selection": "讓分1:0 和",
-        "line": -1.0,
-        "tw_price": 3.25,
-        "fair_odds": 3.47,
-        "fair_prob": 0.2885,
-        "ev": -0.0623,
-        "derived": true
-       },
-       {
         "market": "讓分 2:0",
         "selection_key": "hcp3_away",
         "selection": "讓分2:0 客（赫塔菲）",
         "line": -2.0,
         "tw_price": 1.2,
-        "fair_odds": 1.28,
-        "fair_prob": 0.7796,
-        "ev": -0.0645,
+        "fair_odds": 1.26,
+        "fair_prob": 0.7939,
+        "ev": -0.0473,
         "derived": true
        },
        {
@@ -4670,20 +4660,20 @@
         "selection": "赫塔菲 大 0.5",
         "line": 0.5,
         "tw_price": 1.52,
-        "fair_odds": 1.65,
-        "fair_prob": 0.6058,
-        "ev": -0.0792,
+        "fair_odds": 1.61,
+        "fair_prob": 0.6209,
+        "ev": -0.0563,
         "derived": true
        },
        {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_home",
-        "selection": "讓分0:1 主（西班牙人）",
-        "line": 1.0,
-        "tw_price": 1.16,
-        "fair_odds": 1.27,
-        "fair_prob": 0.7865,
-        "ev": -0.0877,
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_yes",
+        "selection": "兩隊都進球：是",
+        "line": null,
+        "tw_price": 1.9,
+        "fair_odds": 2.06,
+        "fair_prob": 0.4848,
+        "ev": -0.0789,
         "derived": true
        },
        {
@@ -4698,25 +4688,36 @@
         "derived": true
        },
        {
-        "market": "兩隊是否都進球",
-        "selection_key": "btts_yes",
-        "selection": "兩隊都進球：是",
-        "line": null,
-        "tw_price": 1.9,
-        "fair_odds": 2.1,
-        "fair_prob": 0.4763,
-        "ev": -0.095,
-        "derived": true
-       },
-       {
         "market": "[總分]大小 1.5",
         "selection_key": "over",
         "selection": "大 1.5",
         "line": 1.5,
         "tw_price": 1.35,
-        "fair_odds": 1.49,
-        "fair_prob": 0.6701,
-        "ev": -0.0954,
+        "fair_odds": 1.48,
+        "fair_prob": 0.6738,
+        "ev": -0.0903,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分1:0 和",
+        "line": -1.0,
+        "tw_price": 3.25,
+        "fair_odds": 3.6,
+        "fair_prob": 0.2775,
+        "ev": -0.0982,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:1 主（西班牙人）",
+        "line": 1.0,
+        "tw_price": 1.16,
+        "fair_odds": 1.29,
+        "fair_prob": 0.7739,
+        "ev": -0.1023,
         "derived": true
        },
        {
@@ -4731,14 +4732,14 @@
         "derived": true
        },
        {
-        "market": "[總分]單雙",
-        "selection_key": "odd",
-        "selection": "總進球：單",
-        "line": null,
-        "tw_price": 1.78,
-        "fair_odds": 2.0,
-        "fair_prob": 0.4988,
-        "ev": -0.1122,
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_away",
+        "selection": "讓分1:0 客（赫塔菲）",
+        "line": -1.0,
+        "tw_price": 1.7,
+        "fair_odds": 1.9,
+        "fair_prob": 0.525,
+        "ev": -0.1075,
         "derived": true
        },
        {
@@ -4747,9 +4748,20 @@
         "selection": "西班牙人 小 1.5",
         "line": 1.5,
         "tw_price": 1.48,
-        "fair_odds": 1.71,
-        "fair_prob": 0.5831,
-        "ev": -0.1369,
+        "fair_odds": 1.68,
+        "fair_prob": 0.5963,
+        "ev": -0.1175,
+        "derived": true
+       },
+       {
+        "market": "[總分]單雙",
+        "selection_key": "odd",
+        "selection": "總進球：單",
+        "line": null,
+        "tw_price": 1.78,
+        "fair_odds": 2.02,
+        "fair_prob": 0.4945,
+        "ev": -0.1199,
         "derived": true
        },
        {
@@ -4758,64 +4770,9 @@
         "selection": "上半場 和局",
         "line": null,
         "tw_price": 1.85,
-        "fair_odds": 2.15,
-        "fair_prob": 0.4645,
-        "ev": -0.1407,
-        "derived": true
-       },
-       {
-        "market": "讓分 1:0",
-        "selection_key": "hcp3_away",
-        "selection": "讓分1:0 客（赫塔菲）",
-        "line": -1.0,
-        "tw_price": 1.7,
-        "fair_odds": 2.0,
-        "fair_prob": 0.5012,
-        "ev": -0.148,
-        "derived": true
-       },
-       {
-        "market": "西班牙人 大小 1.5",
-        "selection_key": "team_home_over",
-        "selection": "西班牙人 大 1.5",
-        "line": 1.5,
-        "tw_price": 2.0,
-        "fair_odds": 2.4,
-        "fair_prob": 0.4169,
-        "ev": -0.1663,
-        "derived": true
-       },
-       {
-        "market": "[上半場]不讓分",
-        "selection_key": "ht_home",
-        "selection": "上半場 主勝",
-        "line": null,
-        "tw_price": 2.35,
-        "fair_odds": 2.83,
-        "fair_prob": 0.3531,
-        "ev": -0.1702,
-        "derived": true
-       },
-       {
-        "market": "[總分]單雙",
-        "selection_key": "even",
-        "selection": "總進球：雙",
-        "line": null,
-        "tw_price": 1.65,
-        "fair_odds": 2.0,
-        "fair_prob": 0.5012,
-        "ev": -0.173,
-        "derived": true
-       },
-       {
-        "market": "兩隊是否都進球",
-        "selection_key": "btts_no",
-        "selection": "兩隊都進球：否",
-        "line": null,
-        "tw_price": 1.55,
-        "fair_odds": 1.91,
-        "fair_prob": 0.5237,
-        "ev": -0.1883,
+        "fair_odds": 2.14,
+        "fair_prob": 0.4663,
+        "ev": -0.1373,
         "derived": true
        },
        {
@@ -4824,9 +4781,53 @@
         "selection": "上半場 客勝",
         "line": null,
         "tw_price": 4.35,
-        "fair_odds": 5.48,
-        "fair_prob": 0.1824,
-        "ev": -0.2064,
+        "fair_odds": 5.19,
+        "fair_prob": 0.1926,
+        "ev": -0.162,
+        "derived": true
+       },
+       {
+        "market": "[總分]單雙",
+        "selection_key": "even",
+        "selection": "總進球：雙",
+        "line": null,
+        "tw_price": 1.65,
+        "fair_odds": 1.98,
+        "fair_prob": 0.5055,
+        "ev": -0.1659,
+        "derived": true
+       },
+       {
+        "market": "西班牙人 大小 1.5",
+        "selection_key": "team_home_over",
+        "selection": "西班牙人 大 1.5",
+        "line": 1.5,
+        "tw_price": 2.0,
+        "fair_odds": 2.48,
+        "fair_prob": 0.4037,
+        "ev": -0.1926,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_home",
+        "selection": "上半場 主勝",
+        "line": null,
+        "tw_price": 2.35,
+        "fair_odds": 2.93,
+        "fair_prob": 0.3411,
+        "ev": -0.1985,
+        "derived": true
+       },
+       {
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_no",
+        "selection": "兩隊都進球：否",
+        "line": null,
+        "tw_price": 1.55,
+        "fair_odds": 1.94,
+        "fair_prob": 0.5152,
+        "ev": -0.2014,
         "derived": true
        },
        {
@@ -4841,36 +4842,36 @@
         "derived": true
        },
        {
-        "market": "赫塔菲 大小 0.5",
-        "selection_key": "team_away_under",
-        "selection": "赫塔菲 小 0.5",
-        "line": 0.5,
-        "tw_price": 1.94,
-        "fair_odds": 2.54,
-        "fair_prob": 0.3942,
-        "ev": -0.2352,
-        "derived": true
-       },
-       {
         "market": "[總分]大小 1.5",
         "selection_key": "under",
         "selection": "小 1.5",
         "line": 1.5,
         "tw_price": 2.3,
-        "fair_odds": 3.03,
-        "fair_prob": 0.3299,
-        "ev": -0.2412,
+        "fair_odds": 3.07,
+        "fair_prob": 0.3262,
+        "ev": -0.2498,
         "derived": true
        },
        {
-        "market": "讓分 1:0",
-        "selection_key": "hcp3_home",
-        "selection": "讓分1:0 主（西班牙人）",
-        "line": -1.0,
-        "tw_price": 3.25,
-        "fair_odds": 4.75,
-        "fair_prob": 0.2103,
-        "ev": -0.3164,
+        "market": "赫塔菲 大小 0.5",
+        "selection_key": "team_away_under",
+        "selection": "赫塔菲 小 0.5",
+        "line": 0.5,
+        "tw_price": 1.94,
+        "fair_odds": 2.64,
+        "fair_prob": 0.3791,
+        "ev": -0.2645,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分0:1 和",
+        "line": 1.0,
+        "tw_price": 4.4,
+        "fair_odds": 6.63,
+        "fair_prob": 0.1507,
+        "ev": -0.3367,
         "derived": true
        },
        {
@@ -4885,25 +4886,25 @@
         "derived": true
        },
        {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_home",
+        "selection": "讓分1:0 主（西班牙人）",
+        "line": -1.0,
+        "tw_price": 3.25,
+        "fair_odds": 5.06,
+        "fair_prob": 0.1975,
+        "ev": -0.358,
+        "derived": true
+       },
+       {
         "market": "讓分 2:0",
         "selection_key": "hcp3_draw",
         "selection": "讓分2:0 和",
         "line": -2.0,
         "tw_price": 4.5,
-        "fair_odds": 6.88,
-        "fair_prob": 0.1453,
-        "ev": -0.3462,
-        "derived": true
-       },
-       {
-        "market": "讓分 0:1",
-        "selection_key": "hcp3_draw",
-        "selection": "讓分0:1 和",
-        "line": 1.0,
-        "tw_price": 4.4,
-        "fair_odds": 6.86,
-        "fair_prob": 0.1458,
-        "ev": -0.3585,
+        "fair_odds": 7.27,
+        "fair_prob": 0.1376,
+        "ev": -0.3808,
         "derived": true
        },
        {
@@ -4912,9 +4913,9 @@
         "selection": "讓分0:1 客（赫塔菲）",
         "line": 1.0,
         "tw_price": 8.0,
-        "fair_odds": 14.77,
-        "fair_prob": 0.0677,
-        "ev": -0.4583,
+        "fair_odds": 13.27,
+        "fair_prob": 0.0754,
+        "ev": -0.3971,
         "derived": true
        },
        {
@@ -4923,9 +4924,9 @@
         "selection": "讓分2:0 主（西班牙人）",
         "line": -2.0,
         "tw_price": 7.0,
-        "fair_odds": 13.31,
-        "fair_prob": 0.0751,
-        "ev": -0.474,
+        "fair_odds": 14.6,
+        "fair_prob": 0.0685,
+        "ev": -0.5207,
         "derived": true
        }
       ]
