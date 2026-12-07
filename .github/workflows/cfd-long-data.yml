@@ -1,0 +1,43 @@
+# 差價交易：長期 1 小時 K 線下載 (cfd/long_fetch.py) - manual, or a change of cfd/long_request.json
+# on the branch claude/cfd-backtest.
+#
+# Downloads about two years of hourly bars for gold and the currency pairs (Yahoo, Binance's
+# public data files) so the classic-method screen can be re-run on them. The sandbox the
+# analysis is written in cannot reach the price sources, so the download runs here and the
+# compressed bars go to the orphan branch cfd-long-data. Nothing here touches the page or main.
+name: 差價交易長期K線 (cfd long data)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/cfd-backtest]
+    paths: ["cfd/long_request.json"]
+
+permissions:
+  contents: write   # push the cfd-long-data branch
+
+concurrency:
+  group: cfd-long-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-test (parsers, no network)
+        run: python3 cfd/long_selftest.py
+      - name: Fetch the bars
+        run: python3 cfd/long_fetch.py "$RUNNER_TEMP/long-out" cfd/long_request.json
+      - name: Publish (branch cfd-long-data)
+        run: |
+          git config --global user.name "sports-analyzer bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          PUB="$RUNNER_TEMP/long-pub"
+          git worktree add --orphan -b cfd-long-data "$PUB"
+          cp "$RUNNER_TEMP"/long-out/* "$PUB/"
+          cd "$PUB"
+          git add -A
+          git commit -q -m "cfd long data: $(TZ=Asia/Taipei date '+%F %H:%M')"
+          git push -f origin cfd-long-data

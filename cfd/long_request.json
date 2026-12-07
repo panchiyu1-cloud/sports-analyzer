@@ -1,0 +1,26 @@
+{
+  "note": "2026-12-07 黃金與外匯的長期 1 小時 K（著名方法重測用）。改這個檔並推到 claude/cfd-backtest 就會重抓。",
+  "ranges": ["730d", "2y", "1y", "6mo"],
+  "binance_months": 36,
+  "yahoo": [
+    { "id": "EURUSD", "sym": "EURUSD=X", "cls": "fx" },
+    { "id": "GBPUSD", "sym": "GBPUSD=X", "cls": "fx" },
+    { "id": "USDJPY", "sym": "USDJPY=X", "cls": "fx" },
+    { "id": "AUDUSD", "sym": "AUDUSD=X", "cls": "fx" },
+    { "id": "USDCAD", "sym": "USDCAD=X", "cls": "fx" },
+    { "id": "USDCHF", "sym": "USDCHF=X", "cls": "fx" },
+    { "id": "NZDUSD", "sym": "NZDUSD=X", "cls": "fx" },
+    { "id": "EURJPY", "sym": "EURJPY=X", "cls": "fx" },
+    { "id": "EURGBP", "sym": "EURGBP=X", "cls": "fx" },
+    { "id": "GBPJPY", "sym": "GBPJPY=X", "cls": "fx" },
+    { "id": "GOLD_F", "sym": "GC=F", "cls": "metal" },
+    { "id": "SILVER_F", "sym": "SI=F", "cls": "metal" },
+    { "id": "SP500_F", "sym": "ES=F", "cls": "index" },
+    { "id": "NAS100_F", "sym": "NQ=F", "cls": "index" },
+    { "id": "WTI_F", "sym": "CL=F", "cls": "cmdty" }
+  ],
+  "binance": [
+    { "id": "XAUUSD", "sym": "XAUUSDT", "cls": "metal" },
+    { "id": "XAGUSD", "sym": "XAGUSDT", "cls": "metal" }
+  ]
+}
