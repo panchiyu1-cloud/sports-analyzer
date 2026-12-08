@@ -731,3 +731,19 @@ scripts/backtest_combos.py     combinations of them (組合篩選) -> data/combo
   `eng.extra_watch` / `rt_priority` (MIS every few seconds). No relay: everything stays per
   minute. MIS refuses r.jina.ai and sends no CORS, and TWSE's realtime data is not to be
   re-broadcast publicly, so no public relay (ntfy / public MQTT) is used.
+- Rating check, long-history retest and the page change of 2026-12-08 (owner, 2026-12-07: check whether the page's ratings
+  predict anything, retest on longer gold / FX history, a performance report; scripts on `claude/cfd-backtest` under
+  `cfd/long/`, hourly bars on the orphan branch `cfd-long-data`, built by `cfd/long_fetch.py` + `cfd-long-data.yml`).
+  On the 60-day replay the score does not rank the page's own trades: rank correlation -0.07 (CI -0.13..0.00; +0.02
+  with entries one step later), grade A -0.15R against B -0.05R. Gate pass minus fail +0.11R and market minus limit
+  entry +0.12R, both intervals across zero. The twelve classic methods (rules of 2026-11-18 unchanged) on ten currency
+  pairs, 2.8 years of Yahoo hourly bars: 0 of 23 pass, -0.04..+0.06R a trade before costs. Gold and silver (Binance
+  perpetuals, one year): breakout / trend methods positive in both halves (Turtle 20/10 on 1h: 293 trades, +0.32R, CI
+  +0.11..+0.56) and still not passed (one year, two correlated instruments, the validation profit in a few trades,
+  "always short" did better there): a hypothesis for a pre-declared forward test, not a rule. Yahoo's GC=F hourly
+  series flips between contracts around each roll: never backtest on it.
+  The page since 2026-12-08: grades A and B both read 可進場, a note above 精選 says rank is no evidence, FX cards carry
+  a note, 模擬交易歷史 has a 績效卡 (`Sim.perf`: profit factor, payoff against the breakeven win rate, drawdown, losing
+  streak, mean R with a day-clustered range, equity curve) and it and the 成績單 have 分數有沒有用 (`Sim.rateCheck`: the
+  owner's own records keep testing the score; a verdict only from 100 trades). No analysis, score, gate or trading rule
+  changed (`t_v8.js` compares every old function's source). Do not word the page beyond this without data it has not seen.

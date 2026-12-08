@@ -256,6 +256,9 @@ ol.plain { padding-left: 22px; }
 /* 週末盤 */
 .wkc { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; color: var(--text); border: 1.5px dashed var(--text); border-radius: 5px; padding: 0 5px; margin-left: 6px; white-space: nowrap; line-height: 1.5; vertical-align: middle; }
 small .wkc { margin-left: 0; font-size: 11.5px; } .wk-note, .wk-off { display: block; } .wk-off { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.t-note { margin: 6px 2px; font-size: 13px; color: var(--text2); border-left: 3px solid var(--muted); padding-left: 8px; line-height: 1.5; } .tcard .t-note { margin: 6px 0 0; }
+.perf-svg { display: block; width: 100%; height: 64px; margin: 8px 0 2px; } .perf-svg .ln { fill: none; stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; } .perf-svg .b0 { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.chk-v { margin: 6px 0; padding: 6px 10px; border: 1.5px dashed var(--line); border-radius: 8px; font-size: 14px; line-height: 1.5; } .chk-l { margin: 4px 0 6px; padding-left: 18px; font-size: 13.5px; line-height: 1.55; } .chk-l:empty { display: none; }
 .t-wk { margin: 6px 0 0; font-size: 13px; color: var(--text2); border-left: 3px dashed var(--muted); padding-left: 8px; } .closed-note + .closed-note { margin-top: 6px; }
 .d-price .nt { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; margin-top: 4px; }
 .live-dot { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text2); white-space: nowrap; }
@@ -1165,7 +1168,7 @@ E.analyze = function (inp) {
 };
 
 /* ---------- 即時評級：把方向優勢、進場計畫、多週期、策略與趨勢合成 0–100 分 ---------- */
-E.GRADE = { A: '適合進場', B: '可小量進場', C: '先觀察', D: '不建議' };
+E.GRADE = { A: '可進場', B: '可進場', C: '先觀察', D: '不建議' }; // 2026/12/08：A、B 都只寫「可進場」。60 個交易日的回測裡 A 沒有比 B 好（A −0.15R、B −0.05R），不再用文字暗示 A 比較值得下
 E.rate = function (A, ctx) {
   ctx = ctx || {}; const p = A.prob.up, bias = A.prob.bias, dir = bias || (p >= 0.5 ? 1 : -1), last = A.n - 1;
   const mine = A.plans.filter(x => (x.side === 'long') === (dir > 0) && !x.against && x.ev > 0);
@@ -1573,6 +1576,68 @@ Sim.stats = function (st) {
     best: tr.length ? Math.max(...tr.map(p => p.pnl)) : NaN, worst: tr.length ? Math.min(...tr.map(p => p.pnl)) : NaN, hold: hs.length + o.hn ? (sum(hs, p => p.heldMs) + o.hold) / (hs.length + o.hn) : NaN,
     cancels: st.hist.length - tr.length, listed: tr.length, folded: o.n, manual: tr.filter(p => p.manual).length, first: tr.length || o.first ? Math.min(...tr.map(p => p.closedAt).concat(o.first ? [o.first] : [])) : null,
     byGate: grp('gate'), byCls: grp('cls'), bySide: grp('side'), byReason: grp('reason') };
+};
+/* ---- 績效卡與評級檢驗（2026/12/08）：只讀紀錄算統計，不影響任何進出場 ---- */
+function rankOf(xs) { // 名次；數值相同的取平均名次
+  const o = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]), r = new Array(xs.length);
+  for (let i = 0; i < o.length;) { let j = i; while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2 + 1; i = j + 1; }
+  return r;
+}
+function corrOf2(a, b) {
+  const n = a.length; if (n < 3 || b.length !== n) return NaN; let sa = 0, sb = 0; for (let i = 0; i < n; i++) { sa += a[i]; sb += b[i]; }
+  const ma = sa / n, mb = sb / n; let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++) { c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) * (a[i] - ma); vb += (b[i] - mb) * (b[i] - mb); }
+  return va > 0 && vb > 0 ? c / Math.sqrt(va * vb) : NaN;
+}
+/* 等級相關（−1 到 +1）：x 排得越前面，y 是不是也排得越前面。只看先後順序，不怕一兩筆特別大的數字 */
+Sim.rankCorr = (x, y) => corrOf2(rankOf(x), rankOf(y));
+/* 平均值和它的 95% 範圍。同一天的單常常一起賺、一起賠，所以把同一天的算成一組來估誤差
+   （天數不到 5 天時退回逐筆的算法）。rows：[{ v, day }] */
+Sim.meanCI = function (rows) {
+  const n = rows.length; if (!n) return { n: 0, days: 0, mean: NaN, se: NaN, lo: NaN, hi: NaN };
+  const mean = rows.reduce((s, r) => s + r.v, 0) / n, days = {}; let se = NaN;
+  for (const r of rows) (days[r.day] = days[r.day] || []).push(r.v);
+  const D = Object.keys(days).length;
+  if (D >= 5) { let q = 0; for (const k in days) { const e = days[k].reduce((t, v) => t + (v - mean), 0); q += e * e; } se = Math.sqrt(q * D / (D - 1)) / n; }
+  else if (n >= 2) se = Math.sqrt(rows.reduce((t, r) => t + (r.v - mean) * (r.v - mean), 0) / (n - 1) / n);
+  return { n, days: D, mean, se, lo: mean - 1.96 * se, hi: mean + 1.96 * se };
+};
+/* 績效卡：用逐筆留著的成交紀錄算（依出場時間排）。已經併成合計的最舊那一段只當作曲線的起點。
+   獲利因子＝賺的總和÷賠的總和；賺賠比＝平均賺÷平均賠；打平要的勝率＝1÷(1＋賺賠比)；
+   最大回落＝帳戶餘額從最高點往下掉最多的比例（只算已經結束的交易）。 */
+Sim.perf = function (st) {
+  const tr = st.hist.filter(p => !p.cancel && isNum(p.pnl) && isNum(p.closedAt)).sort((a, b) => a.closedAt - b.closedAt), n = tr.length, o = st.old || null;
+  if (!n) return { n: 0 };
+  const sum = (a, f) => a.reduce((t, p) => t + f(p), 0), w = tr.filter(p => p.pnl > 0), l = tr.filter(p => !(p.pnl > 0));
+  const gw = sum(w, p => p.pnl), gl = -sum(l, p => p.pnl), avgWin = w.length ? gw / w.length : NaN, avgLoss = l.length ? gl / l.length : NaN;
+  const payoff = avgWin > 0 && avgLoss > 0 ? avgWin / avgLoss : NaN, base = st.cfg.start + (o ? o.pnl : 0);
+  let eq = base, peak = base, low = base, dd = 0, ls = 0, ws = 0, maxLoss = 0, maxWin = 0; const curve = [[tr[0].openedAt || tr[0].closedAt, base]];
+  for (const p of tr) {
+    eq += p.pnl; curve.push([p.closedAt, eq]); if (eq > peak) peak = eq; if (eq < low) low = eq;
+    if (peak > 0 && (peak - eq) / peak > dd) dd = (peak - eq) / peak;
+    if (p.pnl > 0) { ws++; ls = 0; } else { ls++; ws = 0; }
+    if (ls > maxLoss) maxLoss = ls; if (ws > maxWin) maxWin = ws;
+  }
+  const rs = tr.filter(p => isNum(p.rNet) && !p.manual), ci = Sim.meanCI(rs.map(p => ({ v: p.rNet, day: dayIdx(p.openedAt || p.closedAt) })));
+  const top5 = w.map(p => p.pnl).sort((a, b) => b - a).slice(0, 5).reduce((t, v) => t + v, 0);
+  return { n, wins: w.length, winRate: w.length / n, grossWin: gw, grossLoss: gl, pf: gl > 0 ? gw / gl : NaN, avgWin, avgLoss, payoff, beWin: isNum(payoff) ? 1 / (1 + payoff) : NaN,
+    base, pnl: eq - base, low, maxDD: dd, maxLoss, maxWin, curve, ci, top5, top5Share: gw > 0 ? top5 / gw : NaN, folded: o ? o.n : 0,
+    verdict: n < 30 || !(ci.n >= 2) ? 'few' : ci.lo > 0 ? 'pos' : ci.hi < 0 ? 'neg' : 'zero' };
+};
+/* 「分數有沒有用」：分數（與機率）高的單，結果有沒有比較好。rows：[{ score, prob, grade, gate, mkt, r, day }]
+   ic＝分數和結果的等級相關；icBand＝這個筆數下，純運氣大約會落在 ±多少以內（1.96÷√(n−3)，沒有算同一天連動，所以實際還要再寬一點）。
+   不到 100 筆不下結論。 */
+Sim.rateCheck = function (rows) {
+  const ok = (rows || []).filter(x => x && isNum(x.r)), sc = ok.filter(x => isNum(x.score)), n = sc.length, out = { n: ok.length, nScore: n };
+  const grp = a => Object.assign(Sim.meanCI(a.map(x => ({ v: x.r, day: x.day }))), { win: a.length ? a.filter(x => x.r > 0).length / a.length : NaN });
+  const diff = (fa, fb) => { const a = grp(ok.filter(fa)), b = grp(ok.filter(fb)); if (a.n < 2 || b.n < 2) return { a, b, d: NaN, lo: NaN, hi: NaN }; const se = Math.sqrt(a.se * a.se + b.se * b.se), d = a.mean - b.mean; return { a, b, d, lo: d - 1.96 * se, hi: d + 1.96 * se }; };
+  if (n >= 4) { out.ic = Sim.rankCorr(sc.map(x => x.score), sc.map(x => x.r)); out.icBand = 1.96 / Math.sqrt(n - 3); }
+  const pr = ok.filter(x => isNum(x.prob)); if (pr.length >= 4) { out.icProb = Sim.rankCorr(pr.map(x => x.prob), pr.map(x => x.r)); out.nProb = pr.length; }
+  if (n >= 9) { const q = sc.slice().sort((a, b) => a.score - b.score), k = Math.floor(n / 3); out.thirds = [q.slice(0, k), q.slice(k, n - k), q.slice(n - k)].map(a => Object.assign(grp(a), { from: a[0].score, to: a[a.length - 1].score })); }
+  out.grade = diff(x => x.grade === 'A', x => x.grade === 'B');
+  out.gate = diff(x => x.gate === 1, x => x.gate === 0);
+  out.entry = diff(x => x.mkt === true, x => x.mkt === false);
+  out.verdict = n < 100 || !isNum(out.ic) ? 'few' : Math.abs(out.ic) <= out.icBand ? 'none' : out.ic > 0 ? 'pos' : 'neg';
+  return out;
 };
 /* ---- 備份、合併、補登：讓紀錄可以離開這個瀏覽器，也可以從別的瀏覽器搬進來 ---- */
 const F_STR = ['instId', 'name', 'code', 'cls', 'tf', 'type', 'planName', 'reason', 'unit', 'regime', 'label', 'action', 'news', 'inter', 'nextEv', 'src', 'basis', 'note'];
@@ -3414,6 +3479,7 @@ function scoreboard() {
   else {
     const grp = (name, fn) => { const z = sumR(paper.filter(fn).map(p => p.r)); return z.n ? sbRow(name, z) : ''; };
     h += `<table class="sb">${head}${sbRow('全部', sumR(paper.map(p => p.r)))}${['A', 'B'].map(g => grp('評級 ' + g, p => p.grade === g)).join('')}${grp('門檻通過', p => p.gate === 1)}${grp('門檻未通過', p => p.gate === 0)}${grp('做多', p => p.side === 'long')}${grp('做空', p => p.side === 'short')}${[1, 2, 3].map(k => grp('第 ' + k + ' 名', p => p.rank === k)).join('')}${CLS.map(c => grp(Data.CLS_NAME[c], p => p.cls === c)).join('')}</table>`;
+    h += rateCheckHtml(Sim.rateCheck(paper.map(chkRow)), 'paper');
   }
   return h + `<p class="hint">「門檻通過／未通過」是第七版起才記的，之前的紀錄不會出現在這兩列。不到 30 筆以前，這些數字只能參考。紙上紀錄只在掃描頁開著的時候才會新增；紀錄都存在這台裝置的瀏覽器裡。${paper.length || run ? ' <button class="btn sm" id="paper-clear">清除紙上紀錄</button>' : ''}</p></section>`;
 }
@@ -3514,6 +3580,9 @@ function sigChip(r) { // 訊號持續多久：剛出現的先等一下
   if (age < 3 * 60e3) return g.first ? '' : '<span class="st-chip new">剛出現</span>';
   return `<span class="st-chip">已持續 ${durTxt(age)}${g.first ? '以上' : ''}</span>`;
 }
+/* 2026/12/08：名次與外匯的說明。依據是 60 個交易日的模擬戰回測（816 筆）和 10 個貨幣對約 2.8 年的著名方法回測 */
+const RANK_NOTE = '<p class="t-note">名次是照分數排的。但 60 個交易日的回測（816 筆）裡，分數高低和之後的賺賠沒有關係，A 級也沒有比 B 級好：<b>排在前面不代表比較會賺</b>。「可進場」只表示符合這一頁的條件，回測還沒有證明它有優勢。</p>';
+const fxNote = i => (i && i.cls === 'fx' ? '<p class="t-note">外匯：10 個貨幣對、約 2.8 年的回測裡，12 種著名的技術方法扣掉點差後都沒有優勢（2026/12）。外匯的訊號請當參考，不是進場的理由。</p>' : '');
 function gateLine(g) { // 門檻（見 E.gate）：只標示，不影響排名，也不擋單
   if (!g) return '';
   return g.pass ? '<p class="t-gate ok"><b>門檻 ✓ 通過</b><small>類別、時段、4 小時趨勢三項都符合；回測裡只有這種時候，看多和看空之後的走勢才有差別。</small></p>'
@@ -3525,7 +3594,7 @@ function topCard(r, k) {
       <span class="r-price"><b data-px="${esc(i.id)}">${f(r.price)}</b><small data-ch="${esc(i.id)}" class="${dirCls(r.chg)}">${isNum(r.chg) ? dirGl(r.chg) + ' ' + pct(r.chg) : ''}</small></span></button>
     <div class="t-rate">${gradeChip(rt.grade)}<b>${rt.label}</b><span class="badge ${dirCls(d)}">${dirGl(d)} ${d > 0 ? '做多' : '做空'}</span><span class="num">${d > 0 ? '上漲' : '下跌'} ${((d > 0 ? p.up : p.down) * 100).toFixed(0)}%</span><span class="num t-sc">${rt.score} 分</span>${sigChip(r)}</div>
     <p class="t-act"><b>${esc(rt.action)}</b>${rt.notes.length ? `<small>${esc(rt.notes.join('、'))}</small>` : ''}${r.sig && r.sig.ok && !r.sig.first && Date.now() - r.sig.t < 3 * 60e3 ? '<small>這個訊號剛出現，等它維持 3 分鐘以上再進場比較穩。</small>' : ''}</p>
-    ${wkNow(i) ? `<p class="t-wk">IG 上要下的是「${esc(i.wk)}」。它是 IG 另外報價的週末市場，價位會和這裡不一樣、點差也大：請用下面的百分比距離去對 IG 的價格。</p>` : ''}${gateLine(r.gate)}
+    ${wkNow(i) ? `<p class="t-wk">IG 上要下的是「${esc(i.wk)}」。它是 IG 另外報價的週末市場，價位會和這裡不一樣、點差也大：請用下面的百分比距離去對 IG 的價格。</p>` : ''}${gateLine(r.gate)}${fxNote(i)}
     ${r.also && r.also.length ? `<p class="t-also">同一個賭注（走勢連動、方向相同，只列這一檔）：${esc(r.also.slice(0, 5).map(x => x.inst.name).join('、'))}${r.also.length > 5 ? ' 等 ' + r.also.length + ' 項' : ''}</p>` : ''}
     ${pl ? `<dl class="pgrid c4"><div><dt>進場</dt><dd>${f(pl.entry)}</dd></div><div><dt>停損</dt><dd>${f(pl.sl)}<small>−${pl.slPct.toFixed(2)}%</small></dd></div><div><dt>停利</dt><dd>${f(pl.tp1)}<small>+${pl.tpPct.toFixed(2)}%</small></dd></div><div><dt>勝率／期望</dt><dd>${(pl.pWin * 100).toFixed(0)}%<small>${rTxt(pl.ev)}</small></dd></div></dl>${rt.score >= 55 ? sizeLine(i, pl) : ''}
     <div class="t-btns"><span class="t-plan">${esc(pl.name)}</span>${tracked ? '<span class="st-chip on">追蹤中</span>' : `<button class="btn sm primary" data-ttrack="${esc(i.id)}">${pl.type === 'market' ? '追蹤，停利停損提醒我' : '追蹤，到價提醒我'}</button>`}</div>` : ''}
@@ -3544,8 +3613,8 @@ function renderScan() {
   if (S.cls === 'top') {
     const top = topList(), offs = all.map(rowOff).filter(Boolean), closed = offs.length, wl = wkLine(all), ol = offLine(offs), offNote = wl && ol ? wl + '<span class="wk-off">' + ol + '</span>' : wl || ol, bad = all.filter(r => r.err).length, ok = top.filter(r => r.rate.score >= 55).length, okG = top.filter(r => r.rate.score >= 55 && r.gate && r.gate.pass).length;
     if (!top.length) { $('#scan-list').innerHTML = scan.running || !closed ? `<p class="loading">${scan.running ? '正在取得行情並評級…' : '沒有可評級的商品'}</p>` : `${offNote ? `<div class="t-off">${offNote}</div>` : ''}<p class="loading">現在沒有可以交易的商品，所以沒有精選名單。</p>`; return; }
-    $('#scan-list').innerHTML = (offNote ? `<div class="t-off">${offNote}</div>` : '') + (scan.running ? '' : `<p class="t-sum">${ok ? `目前有 <b class="num">${ok}</b> 項達到「可進場」（A 或 B）${okG ? `，其中 <b class="num">${okG}</b> 項通過門檻。` : '，但沒有一項通過門檻：回測裡這種時候的訊號沒有區別力，不做也是選項。'}` : '目前沒有任何一項達到「可進場」，建議先觀望。'}${ok < top.length ? '排在後面的是分數相對高、但還不到進場標準的。' : ''}</p>`) + top.map(topCard).join('') +
-      `<p class="hint">評分（0–100）＝方向機率優勢 40＋進場計畫期望值 25＋多週期共振 15＋策略訊號 10＋趨勢強度 10。A 是 72 分以上且機率優勢至少 8 個百分點；B 55 分以上；C 38 分以上；其餘為 D。「門檻」只是標示，不影響排名：類別（加密貨幣、外匯不通過）、時段（清晨 05–08 不通過；股票、ETF、指數只在 21–05 通過）、方向順著 4 小時趨勢，三項都符合才算通過。清晨 05–08 與「等突破才進場」的計畫不列可進場。同一類最多先選 4 個；走勢高度連動、方向相同的商品算同一個賭注，只列分數最高的一檔，所以名單可能不到 10 項。${closed ? `另有 ${closed} 項目前沒有交易（休市或報價延遲），沒有列入，可以到各分類查看。` : ''}${bad ? `${bad} 項取不到資料。` : ''}</p>`;
+    $('#scan-list').innerHTML = (offNote ? `<div class="t-off">${offNote}</div>` : '') + (scan.running ? '' : `<p class="t-sum">${ok ? `目前有 <b class="num">${ok}</b> 項達到「可進場」（A 或 B）${okG ? `，其中 <b class="num">${okG}</b> 項通過門檻。` : '，但沒有一項通過門檻：回測裡這種時候的訊號沒有區別力，不做也是選項。'}` : '目前沒有任何一項達到「可進場」，建議先觀望。'}${ok < top.length ? '排在後面的是分數相對高、但還不到進場標準的。' : ''}</p>${RANK_NOTE}`) + top.map(topCard).join('') +
+      `<p class="hint">評分（0–100）＝方向機率優勢 40＋進場計畫期望值 25＋多週期共振 15＋策略訊號 10＋趨勢強度 10。A 是 72 分以上且機率優勢至少 8 個百分點；B 55 分以上；C 38 分以上；其餘為 D。A 和 B 都寫「可進場」：回測裡 A 沒有比 B 好。「門檻」只是標示，不影響排名：類別（加密貨幣、外匯不通過）、時段（清晨 05–08 不通過；股票、ETF、指數只在 21–05 通過）、方向順著 4 小時趨勢，三項都符合才算通過。清晨 05–08 與「等突破才進場」的計畫不列可進場。同一類最多先選 4 個；走勢高度連動、方向相同的商品算同一個賭注，只列分數最高的一檔，所以名單可能不到 10 項。${closed ? `另有 ${closed} 項目前沒有交易（休市或報價延遲），沒有列入，可以到各分類查看。` : ''}${bad ? `${bad} 項取不到資料。` : ''}</p>`;
     return;
   }
   const rows = all.filter(r => S.cls === 'all' || r.inst.cls === S.cls);
@@ -3708,7 +3777,7 @@ function renderDetail() {
   const warns = [...soon.map(e => `<li class="hot">${e.t > Date.now() ? Math.max(1, Math.round((e.t - Date.now()) / 60e3)) + ' 分鐘後' : '剛剛'}公布「${esc(News.evName(e.title))}」（${esc(News.CUR_NAME[e.cur] || e.cur)}，高影響）。數據前後波動劇烈、點差會放大，建議避開。</li>`), ...A.warnings.map(w => `<li>${esc(w)}</li>`)];
   $('#s-verdict').innerHTML = `${!(off && off.closed) && wkNow(inst) ? `<p class="closed-note"><b>週末盤</b>　現在能下單的是 IG 的「${esc(inst.wk)}」，它是另外報價的市場：這裡的價格取自交易所的 24 小時合約，和 IG 的價位會有落差，點差也比平日大很多（期望值先用平日成本的 ${wkMul()} 倍算）。進場、停損、停利請用百分比距離去對 IG 的價格。週末成交少，訊號比平日更不可靠。</p>` : ''}${off && off.closed ? `<p class="closed-note"><b>沒有交易</b>　${esc(off.why)}${off.re ? '，' + esc(off.re) : ''}。下面的分析用的是休市前${off.by === 'stale' ? '' : '與交易所場外'}的價格，只能當開盤前的參考；這段期間不列入精選，追蹤單也不會判斷停損停利。</p>` : ''}<div class="v-top"><div class="v-label ${dirCls(p.bias)}"><span class="gl">${dirGl(p.bias)}</span>${p.label}</div><div class="v-reg">${esc(A.regime.label)}<br><span class="num">ADX ${A.regime.adx.toFixed(0)}　ATR ${A.atrPct.toFixed(2)}%</span></div></div>
     <div><div class="pbar" role="img" aria-label="上漲機率 ${up}%，下跌機率 ${dn}%"><i class="a" style="width:${up}%"></i><i class="b" style="width:${dn}%"></i></div><div class="pbar-lab"><span>上漲 <b>${up}%</b></span><span><b>${dn}%</b> 下跌</span></div></div>
-    <div class="v-rate">${gradeChip(rt.grade)}<b>${rt.label}</b><span>${esc(rt.action)}</span><span class="num t-sc">${rt.score} 分</span></div>${gateBox(det.gate, rt.dir)}
+    <div class="v-rate">${gradeChip(rt.grade)}<b>${rt.label}</b><span>${esc(rt.action)}</span><span class="num t-sc">${rt.score} 分</span></div>${gateBox(det.gate, rt.dir)}${fxNote(det.inst)}
     <p class="outlook">${esc(A.outlook)}</p>${warns.length ? `<ul class="warns">${warns.join('')}</ul>` : ''}
     <details data-k="parts" ${op('parts')}><summary>這個機率和評級怎麼算的</summary><table class="parts">${p.parts.map(x => `<tr><td>${esc(x.name)}<small>${esc(x.detail)}</small></td><td class="${dirCls(Math.abs(x.pts) < 0.05 ? 0 : x.pts)}">${x.pts >= 0.05 ? '+' : x.pts <= -0.05 ? '−' : ''}${Math.abs(x.pts).toFixed(1)}</td></tr>`).join('')}</table>
     <p class="hint">上表是各項對「上漲機率」的加減（百分點，從 50% 起算）。技術指標那一項是拿同一份 K 線回頭驗證過的比例，其餘為經驗權重；型態在回測裡沒有預測力，只列出、不計入機率。<br>評級 ${rt.score} 分＝機率優勢 ${rt.parts.edge.toFixed(0)}／40＋計畫期望值 ${rt.parts.ev.toFixed(0)}／25＋多週期 ${rt.parts.mtf.toFixed(0)}／15＋策略 ${rt.parts.strat.toFixed(0)}／10＋趨勢 ${rt.parts.trend.toFixed(0)}／10${rt.notes.length ? '；' + esc(rt.notes.join('、')) : ''}。這是模型估計，不是保證。</p></details>`;
@@ -3871,7 +3940,8 @@ function renderSettings() {
     <section class="card"><h2>怎麼讀這一頁</h2><ul class="plain">
       <li>「上漲機率」是未來 ${E.HORIZON} 根 K 線收得比現在高的估計機率。短線行情接近隨機，多數時候會落在 45–55%，那代表「沒有優勢、不必硬做」。</li>
       <li>評級 A 到 D 是把機率優勢、進場計畫的期望值、多週期方向、策略訊號與趨勢強度合起來打分數。在純隨機的行情裡，大約只有 3–4% 會拿到 A，所以 A 不常見是正常的。</li>
-      <li>「精選 10」是當下分數最高的 10 項，不保證每一項都值得進場——請看評級，C 和 D 就是還不到標準。</li>
+      <li>「精選 10」是當下分數最高的 10 項，不保證每一項都值得進場——請看評級，C 和 D 就是還不到標準。名次只是照分數排：回測裡分數高低和之後的賺賠沒有關係，排在前面不代表比較會賺。</li>
+      <li>評級的說法與自我檢驗（2026/12/08）：用 60 個交易日的模擬戰回測（816 筆）檢查過，分數和結果的相關是 −0.07（等於沒有），A 級平均 −0.15R、B 級 −0.05R，所以 A、B 現在都只寫「可進場」，精選上方也寫明名次不代表比較會賺。外匯另外用 10 個貨幣對、約 2.8 年的 1 小時 K 測了 12 種著名方法，扣掉點差後沒有一種有優勢，外匯的卡片會註明。「模擬交易歷史」多了<b>績效卡</b>（獲利因子、賺賠比、打平要的勝率、最大回落、最長連賠、每筆平均的範圍、資產曲線），「模擬交易歷史」和「追蹤」頁的成績單多了<b>分數有沒有用</b>：用你瀏覽器裡累積的真實紀錄，持續檢查分數高的單有沒有比較好，滿 100 筆才下結論。這次沒有改任何分析、評分、門檻與進出場規則。</li>
       <li>支撐、阻力來自：前高前低、較大週期的轉折、昨日高低收、樞紐點、費波那契、均線、布林、VWAP、一目均衡表、整數關卡、成交密集區與趨勢線，價位接近的會合併成一個區間。</li>
       <li>進場計畫的勝率與期望值已扣點差。1 分、5 分 K 的雜訊最多、點差占比最高；想提高勝率，先看 1 小時與 4 小時的方向，再用小週期找進場點。</li>
       <li>價格和你的券商不會完全一樣，每張卡片下方都寫了報價來源與時間。股票、原油、黃金、指數多半來自交易所的 24 小時合約，會和券商的報價差一點，美股休市時差距較大；標示「延遲」的來源慢 10–15 分鐘。「今日」漲跌是從臺北時間 08:00（國際換日）起算，和券商的算法可能不同。</li>
@@ -4328,6 +4398,44 @@ function simHistRow(p) {
 function simHistSafe(p) { // 一筆紀錄有問題（例如別處匯入、欄位不齊）不能讓整頁壞掉
   try { return simHistRow(p); } catch (e) { return `<details class="sim-h"><summary><span><b>${esc(p && p.name)}</b>　<small>這筆紀錄的細節顯示不出來</small></span><span class="dir num">${p && isNum(p.pnl) ? sUsd(p.pnl) : ''}</span></summary></details>`; }
 }
+/* ---------- 績效卡與「分數有沒有用」（2026/12/08）：只讀紀錄，不影響任何進出場 ---------- */
+const chkRow = p => ({ score: p.score, prob: p.prob0, grade: p.grade, gate: p.gate, mkt: p.type === 'market' ? true : p.type ? false : null, r: isNum(p.rNet) ? p.rNet : p.r, day: Math.floor(((p.openedAt || p.closedAt || 0) + 8 * 3600e3) / 86400e3) });
+const corrTxt = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+function rateCheckHtml(c, kind) {
+  const what = kind === 'paper' ? '紙上紀錄' : '模擬戰的紀錄', ttl = `<h3 class="sb-h">分數有沒有用 <small>用${what}檢驗評級</small></h3>`;
+  if (!c || c.nScore < 10) return ttl + `<p class="none">累積到 10 筆以上才開始比較${c && c.nScore ? `（目前 ${c.nScore} 筆）` : ''}。</p>`;
+  const row = (name, g) => `<tr><td>${name}</td><td>${g.n}</td><td>${g.n ? (g.win * 100).toFixed(0) + '%' : '—'}</td><td>${g.n ? rTxt(g.mean) : '—'}</td></tr>`;
+  const th = c.thirds ? ['分數較低', '分數中間', '分數較高'].map((nm, k) => row(`${nm}（${c.thirds[k].from}–${c.thirds[k].to} 分）`, c.thirds[k])).join('') : '';
+  const li = (name, x, a, b) => (x.a.n >= 5 && x.b.n >= 5 ? `<li>${name}：${a} ${rTxt(x.a.mean)}（${x.a.n} 筆）、${b} ${rTxt(x.b.mean)}（${x.b.n} 筆），相差 <b class="num">${rTxt(x.d)}</b>${isNum(x.lo) ? `，範圍 ${rTxt(x.lo)}～${rTxt(x.hi)}：${x.lo > 0 || x.hi < 0 ? '超過運氣的範圍' : '還分不出來'}` : ''}</li>` : '');
+  const v = { few: `目前 ${c.nScore} 筆，累積到 100 筆再下結論。在那之前，分數高的不一定比較好，不要因為分數高就下比較大。`,
+    none: '到目前為止，分數高低和賺賠分不出關係（和回測一樣）：名次不代表比較會賺。',
+    pos: '分數越高的結果越好，而且超過了運氣的範圍。這和回測不同，是好現象；再看它會不會持續。',
+    neg: '分數越高的結果反而越差，而且超過了運氣的範圍。' }[c.verdict];
+  return ttl + `${th ? `<table class="sb"><tr><th></th><th>筆數</th><th>勝率</th><th>平均</th></tr>${th}</table>` : ''}
+    <p class="chk-v">${isNum(c.ic) ? `分數和結果的相關：<b class="num">${corrTxt(c.ic)}</b>（−1 到 +1；${c.nScore} 筆的話，要超過 ±${c.icBand.toFixed(2)} 才不算運氣）。` : ''}${v}</p>
+    <ul class="chk-l">${li('A 級和 B 級', c.grade, 'A 級', 'B 級')}${li('門檻', c.gate, '通過', '未通過')}${li('進場方式', c.entry, '市價', '等回踩')}</ul>
+    <p class="hint">參考：60 個交易日的回測（816 筆）裡，分數的相關是 −0.07，A 級 −0.15R、B 級 −0.05R，分數排不出好壞。這裡用這個瀏覽器裡的真實紀錄繼續驗；平均以 R 計。</p>`;
+}
+function perfSvg(curve, base) { // 每筆交易結束後的帳戶餘額；虛線是起點
+  if (!curve || curve.length < 3) return '';
+  const ys = curve.map(p => p[1]), lo = Math.min(base, ...ys), hi = Math.max(base, ...ys), W = 300, H = 60, n = curve.length, y = v => (hi > lo ? H - 3 - (v - lo) / (hi - lo) * (H - 6) : H / 2);
+  return `<svg class="perf-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="模擬戰的資產曲線"><line class="b0" x1="0" x2="${W}" y1="${y(base).toFixed(1)}" y2="${y(base).toFixed(1)}"/><polyline class="ln" points="${curve.map((p, k) => (k / (n - 1) * W).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ')}"/></svg>`;
+}
+function simPerf(st) {
+  const f = Sim.perf(st); if (!f.n) return '';
+  if (f.n < 5) return '<h3 class="sb-h">績效卡</h3><p class="none">滿 5 筆之後開始計算。</p>';
+  const num = (v, d) => (isNum(v) ? v.toFixed(d) : '—'), ci = f.ci;
+  const v = { few: `只有 ${f.n} 筆，還看不出是實力還是運氣（至少要 30 筆，最好 100 筆以上）。`, pos: '每筆平均明確大於 0，超過了運氣的範圍。', neg: '每筆平均明確小於 0：照這樣做下去是賠的。', zero: '每筆平均和 0 分不出來：目前的賺或賠主要是運氣。' }[f.verdict];
+  return `<h3 class="sb-h">績效卡 <small>${f.folded ? `最近 ${f.n} 筆` : `${f.n} 筆`}，已扣點差與隔夜費</small></h3>
+      <dl class="pgrid"><div><dt>獲利因子</dt><dd>${num(f.pf, 2)}<small>低於 1 就是賠</small></dd></div>
+        <div><dt>賺賠比</dt><dd>${num(f.payoff, 2)}<small>平均賺 ${isNum(f.avgWin) ? usd2(f.avgWin) : '—'}／賠 ${isNum(f.avgLoss) ? usd2(f.avgLoss) : '—'}</small></dd></div>
+        <div><dt>打平要的勝率</dt><dd>${isNum(f.beWin) ? (f.beWin * 100).toFixed(0) + '%' : '—'}<small>現在 ${(f.winRate * 100).toFixed(0)}%${isNum(f.beWin) ? (f.winRate > f.beWin ? '，夠' : '，不夠') : ''}</small></dd></div>
+        <div><dt>最大回落</dt><dd>${(f.maxDD * 100).toFixed(1)}%<small>最長連賠 ${f.maxLoss} 筆</small></dd></div></dl>
+      ${perfSvg(f.curve, f.base)}
+      <p class="chk-v">每筆平均 <b class="num">${isNum(ci.mean) ? rTxt(ci.mean) : '—'}</b>${isNum(ci.lo) ? `（範圍 ${rTxt(ci.lo)}～${rTxt(ci.hi)}）` : ''}。${v}${isNum(f.top5Share) && f.wins >= 10 ? `最賺的 5 筆占全部獲利的 ${(f.top5Share * 100).toFixed(0)}%。` : ''}</p>
+      <p class="hint">曲線是每筆交易結束後的帳戶餘額（虛線＝${f.folded ? '這段紀錄開始時的餘額' : '起始資金'}），橫軸是交易的先後。獲利因子＝賺的總和÷賠的總和。勝率高不等於賺錢：要看勝率有沒有超過「打平要的勝率」。範圍是 95% 的範圍，同一天的單算在一起。</p>`;
+}
+const simCheck = st => rateCheckHtml(Sim.rateCheck(st.hist.filter(p => !p.cancel && !p.manual).map(chkRow)), 'sim');
 function simHist(st) {
   const s = Sim.stats(st), g = s.byGate, c = st.cfg, wr = x => (x.w / x.n * 100).toFixed(0) + '%';
   const line = (name, x) => (x ? `<div><dt>${name}　${x.n} 筆</dt><dd class="${sgn(x.pnl)}">${sUsd(x.pnl)}<small>勝率 ${wr(x)}${x.rn ? '　平均 ' + rTxt(x.r / x.rn) : ''}</small></dd></div>` : '');
@@ -4335,6 +4443,7 @@ function simHist(st) {
   const head = s.n ? `<dl class="pgrid"><div><dt>勝率</dt><dd>${(s.winRate * 100).toFixed(0)}%<small>${s.wins} 筆賺、${s.n - s.wins} 筆沒賺，共 ${s.n} 筆</small></dd></div><div><dt>總損益</dt><dd class="${sgn(s.pnl)}">${sUsd(s.pnl)}<small>${isNum(s.avgR) ? '平均 ' + rTxt(s.avgR) : ''}</small></dd></div>
       <div><dt>最好／最差</dt><dd>${isNum(s.best) ? sUsd(s.best) : '—'}<small>${isNum(s.worst) ? sUsd(s.worst) : ''}</small></dd></div><div><dt>平均持有</dt><dd>${isNum(s.hold) ? durTxt(s.hold) : '—'}<small>成本共 ${usd(s.cost)}</small></dd></div></dl>
       ${g.pass || g.fail ? `<dl class="pgrid" style="margin-top:6px">${line('門檻通過', g.pass)}${line('門檻未通過', g.fail)}${line('做多', s.bySide.long)}${line('做空', s.bySide.short)}</dl>` : ''}
+      ${simPerf(st)}${simCheck(st)}
       <details data-k="sim-grp" ${op('sim-grp')}><summary>依類別、出場原因分開看</summary><table class="sim-tbl"><thead><tr><th></th><th>筆數</th><th>勝率</th><th>損益</th></tr></thead>
         <tbody><tr class="sub"><td colspan="4">類別</td></tr>${tbl(s.byCls, k => Data.CLS_NAME[k] || (k === 'na' ? '其他' : k))}<tr class="sub"><td colspan="4">出場原因</td></tr>${tbl(s.byReason, k => SIM_REASON[k] || k)}</tbody></table></details>
       <p class="hint">${s.first ? `從 ${mdhm(s.first)} 起，每一筆成交過的交易都算在裡面` : ''}${s.manual ? `（含補登 ${s.manual} 筆）` : ''}。不到 30 筆以前，這些數字只能參考：幾筆的輸贏主要是運氣。${s.cancels ? `另外有 ${s.cancels} 筆排進準備中但沒有成交，不算在勝率裡。` : ''}${s.folded ? `最舊的 ${s.folded} 筆只留合計，下面不逐筆列出。` : ''}</p>` : '';
