@@ -1,0 +1,2881 @@
+{
+ "generated_at": "2026-12-08T02:21:41+00:00",
+ "date": "2026-12-08",
+ "credits_remaining": 390,
+ "odds_markets": [
+  "h2h"
+ ],
+ "competitions": [
+  {
+   "code": "PL",
+   "name": "英超",
+   "model": {
+    "n_matches": 900,
+    "n_teams": 25,
+    "home_advantage": 0.24,
+    "rho": -0.106,
+    "as_of": "2026-12-08"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "burnley",
+     "leicester",
+     "southampton",
+     "west ham",
+     "wolves"
+    ]
+   }
+  },
+  {
+   "code": "PD",
+   "name": "西甲",
+   "model": {
+    "n_matches": 911,
+    "n_teams": 26,
+    "home_advantage": 0.191,
+    "rho": -0.086,
+    "as_of": "2026-12-08"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "PD",
+     "competition_name": "西甲",
+     "match_id": 564698,
+     "kickoff_utc": "2026-12-09T19:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 03:00",
+     "matchday": 8,
+     "home": "Rayo Vallecano de Madrid",
+     "away": "Athletic Club",
+     "home_key": "rayo vallecano",
+     "away_key": "athletic bilbao",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 911,
+      "home_matches": 90,
+      "away_matches": 90,
+      "n_teams": 26,
+      "lambda_home": 1.22,
+      "mu_away": 1.15,
+      "p_home": 0.3673,
+      "p_draw": 0.301,
+      "p_away": 0.3317,
+      "over25": 0.4222,
+      "most_likely": "1-1（14%）",
+      "home_attack_rank": 14,
+      "home_defence_rank": 9,
+      "away_attack_rank": 10,
+      "away_defence_rank": 10,
+      "home_advantage": 0.191
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 13,
+       "played": 14,
+       "won": 5,
+       "drawn": 3,
+       "lost": 6,
+       "gf": 18,
+       "ga": 23,
+       "points": 18
+      },
+      "away": {
+       "position": 8,
+       "played": 14,
+       "won": 5,
+       "drawn": 5,
+       "lost": 4,
+       "gf": 20,
+       "ga": 16,
+       "points": 20
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-02-28",
+       "home": "rayo vallecano",
+       "away": "athletic bilbao",
+       "score": "1-1"
+      },
+      {
+       "date": "2025-08-25",
+       "home": "athletic bilbao",
+       "away": "rayo vallecano",
+       "score": "1-0"
+      },
+      {
+       "date": "2025-04-13",
+       "home": "athletic bilbao",
+       "away": "rayo vallecano",
+       "score": "3-1"
+      },
+      {
+       "date": "2024-12-01",
+       "home": "rayo vallecano",
+       "away": "athletic bilbao",
+       "score": "1-2"
+      }
+     ],
+     "market": null,
+     "edges": {},
+     "recommendation": null,
+     "notes": [
+      "找不到對應賠率（可能尚未開盤）"
+     ],
+     "tw": null
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "girona",
+     "las palmas",
+     "leganes",
+     "mallorca",
+     "oviedo",
+     "valladolid"
+    ]
+   }
+  },
+  {
+   "code": "BL1",
+   "name": "德甲",
+   "model": {
+    "n_matches": 720,
+    "n_teams": 23,
+    "home_advantage": 0.342,
+    "rho": -0.011,
+    "as_of": "2026-12-08"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "bochum",
+     "heidenheim",
+     "holstein kiel",
+     "st pauli",
+     "wolfsburg"
+    ]
+   }
+  },
+  {
+   "code": "SA",
+   "name": "義甲",
+   "model": {
+    "n_matches": 900,
+    "n_teams": 24,
+    "home_advantage": 0.187,
+    "rho": 0.1,
+    "as_of": "2026-12-08"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "cremonese",
+     "empoli",
+     "pisa",
+     "verona"
+    ]
+   }
+  },
+  {
+   "code": "FL1",
+   "name": "法甲",
+   "model": {
+    "n_matches": 729,
+    "n_teams": 23,
+    "home_advantage": 0.165,
+    "rho": -0.031,
+    "as_of": "2026-12-08"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "metz",
+     "montpellier",
+     "nantes",
+     "reims",
+     "saint etienne"
+    ]
+   }
+  },
+  {
+   "code": "CL",
+   "name": "歐冠",
+   "model": {
+    "n_matches": 4250,
+    "n_teams": 136,
+    "home_advantage": 0.23,
+    "rho": -0.011,
+    "as_of": "2026-12-08"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575413,
+     "kickoff_utc": "2026-12-08T17:45:00+00:00",
+     "kickoff_local": "12/9 (週三) 01:45",
+     "matchday": 6,
+     "home": "Villarreal CF",
+     "away": "Sabah FK",
+     "home_key": "villarreal",
+     "away_key": "sabah",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 96,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 2.97,
+      "mu_away": 0.94,
+      "p_home": 0.7815,
+      "p_draw": 0.1308,
+      "p_away": 0.0877,
+      "over25": 0.7498,
+      "most_likely": "2-0（9%）",
+      "home_attack_rank": 29,
+      "home_defence_rank": 58,
+      "away_attack_rank": 100,
+      "away_defence_rank": 128,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 24,
+       "played": 5,
+       "won": 2,
+       "drawn": 0,
+       "lost": 3,
+       "gf": 9,
+       "ga": 14,
+       "points": 6
+      },
+      "away": {
+       "position": 33,
+       "played": 5,
+       "won": 1,
+       "drawn": 0,
+       "lost": 4,
+       "gf": 5,
+       "ga": 14,
+       "points": 3
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.8413,
+        "fair_odds": 1.19,
+        "best": 1.2,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.0983,
+        "fair_odds": 10.17,
+        "best": 9.5,
+        "book": "unibet_se"
+       },
+       "away": {
+        "fair": 0.0604,
+        "fair_odds": 16.57,
+        "best": 17.0,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.0598,
+      "draw": 0.0325,
+      "away": 0.0273
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：Sabah FK 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1070",
+      "home_zh": "比亞雷亞爾",
+      "away_zh": "薩巴赫.馬薩齊爾",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.11,
+        "fair_odds": 1.19,
+        "fair_prob": 0.8413,
+        "ev": -0.0662
+       },
+       "draw": {
+        "price": 5.55,
+        "fair_odds": 10.17,
+        "fair_prob": 0.0983,
+        "ev": -0.4544
+       },
+       "away": {
+        "price": 8.25,
+        "fair_odds": 16.57,
+        "fair_prob": 0.0604,
+        "ev": -0.5017
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512543.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 3:0": 2,
+       "讓分 2:0": 2,
+       "讓分 1:0": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "[總分]大小 5.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "比亞雷亞爾 大小 3.5": 2,
+       "薩巴赫.馬薩齊爾 大小 0.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575414,
+     "kickoff_utc": "2026-12-08T17:45:00+00:00",
+     "kickoff_local": "12/9 (週三) 01:45",
+     "matchday": 6,
+     "home": "Viking FK",
+     "away": "Feyenoord Rotterdam",
+     "home_key": "viking",
+     "away_key": "feyenoord",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 5,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 2.1,
+      "mu_away": 0.84,
+      "p_home": 0.6645,
+      "p_draw": 0.198,
+      "p_away": 0.1375,
+      "over25": 0.5635,
+      "most_likely": "2-0（12%）",
+      "home_attack_rank": 26,
+      "home_defence_rank": 103,
+      "away_attack_rank": 125,
+      "away_defence_rank": 66,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 27,
+       "played": 5,
+       "won": 1,
+       "drawn": 1,
+       "lost": 3,
+       "gf": 9,
+       "ga": 12,
+       "points": 4
+      },
+      "away": {
+       "position": 32,
+       "played": 5,
+       "won": 1,
+       "drawn": 0,
+       "lost": 4,
+       "gf": 4,
+       "ga": 12,
+       "points": 3
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.4222,
+        "fair_odds": 2.37,
+        "best": 2.38,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2409,
+        "fair_odds": 4.15,
+        "best": 4.1,
+        "book": "coolbet"
+       },
+       "away": {
+        "fair": 0.3369,
+        "fair_odds": 2.97,
+        "best": 2.96,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.2423,
+      "draw": -0.0429,
+      "away": -0.1994
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：Viking FK 僅 5 場（建議 ≥ 6）",
+      "資料不足：Feyenoord Rotterdam 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1071",
+      "home_zh": "維京足球會",
+      "away_zh": "飛燕諾",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.05,
+        "fair_odds": 2.37,
+        "fair_prob": 0.4222,
+        "ev": -0.1345
+       },
+       "draw": {
+        "price": 3.35,
+        "fair_odds": 4.15,
+        "fair_prob": 0.2409,
+        "ev": -0.193
+       },
+       "away": {
+        "price": 2.4,
+        "fair_odds": 2.97,
+        "fair_prob": 0.3369,
+        "ev": -0.1914
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512544.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "維京足球會 大小 1.5": 1,
+       "飛燕諾 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575415,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "FC Barcelona",
+     "away": "Manchester City FC",
+     "home_key": "barcelona",
+     "away_key": "manchester city",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 97,
+      "away_matches": 95,
+      "n_teams": 136,
+      "lambda_home": 2.64,
+      "mu_away": 1.8,
+      "p_home": 0.56,
+      "p_draw": 0.1835,
+      "p_away": 0.2566,
+      "over25": 0.8197,
+      "most_likely": "2-1（7%）",
+      "home_attack_rank": 1,
+      "home_defence_rank": 23,
+      "away_attack_rank": 2,
+      "away_defence_rank": 15,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 4,
+       "played": 5,
+       "won": 4,
+       "drawn": 0,
+       "lost": 1,
+       "gf": 18,
+       "ga": 7,
+       "points": 12
+      },
+      "away": {
+       "position": 8,
+       "played": 5,
+       "won": 3,
+       "drawn": 1,
+       "lost": 1,
+       "gf": 14,
+       "ga": 9,
+       "points": 10
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.4966,
+        "fair_odds": 2.01,
+        "best": 2.04,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.2159,
+        "fair_odds": 4.63,
+        "best": 4.55,
+        "book": "coolbet"
+       },
+       "away": {
+        "fair": 0.2875,
+        "fair_odds": 3.48,
+        "best": 3.45,
+        "book": "nordicbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0634,
+      "draw": -0.0324,
+      "away": -0.0309
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋"
+     ],
+     "tw": {
+      "game_no": "1125",
+      "home_zh": "巴塞隆納",
+      "away_zh": "曼城",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.75,
+        "fair_odds": 2.01,
+        "fair_prob": 0.4966,
+        "ev": -0.131
+       },
+       "draw": {
+        "price": 3.6,
+        "fair_odds": 4.63,
+        "fair_prob": 0.2159,
+        "ev": -0.2228
+       },
+       "away": {
+        "price": 2.8,
+        "fair_odds": 3.48,
+        "fair_prob": 0.2875,
+        "ev": -0.195
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512608.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "巴塞隆納 大小 2.5": 1,
+       "曼城 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575416,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "Aston Villa FC",
+     "away": "Paris Saint-Germain FC",
+     "home_key": "aston villa",
+     "away_key": "psg",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 95,
+      "away_matches": 86,
+      "n_teams": 136,
+      "lambda_home": 1.57,
+      "mu_away": 1.78,
+      "p_home": 0.3406,
+      "p_draw": 0.2291,
+      "p_away": 0.4303,
+      "over25": 0.651,
+      "most_likely": "1-1（10%）",
+      "home_attack_rank": 13,
+      "home_defence_rank": 31,
+      "away_attack_rank": 5,
+      "away_defence_rank": 14,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 11,
+       "played": 5,
+       "won": 3,
+       "drawn": 0,
+       "lost": 2,
+       "gf": 12,
+       "ga": 7,
+       "points": 9
+      },
+      "away": {
+       "position": 2,
+       "played": 5,
+       "won": 4,
+       "drawn": 1,
+       "lost": 0,
+       "gf": 22,
+       "ga": 7,
+       "points": 13
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.2603,
+        "fair_odds": 3.84,
+        "best": 3.75,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2347,
+        "fair_odds": 4.26,
+        "best": 4.15,
+        "book": "nordicbet"
+       },
+       "away": {
+        "fair": 0.505,
+        "fair_odds": 1.98,
+        "best": 2.0,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0803,
+      "draw": -0.0056,
+      "away": -0.0747
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋"
+     ],
+     "tw": {
+      "game_no": "1120",
+      "home_zh": "阿斯頓維拉",
+      "away_zh": "巴黎聖日耳曼",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 3.0,
+        "fair_odds": 3.84,
+        "fair_prob": 0.2603,
+        "ev": -0.2191
+       },
+       "draw": {
+        "price": 3.4,
+        "fair_odds": 4.26,
+        "fair_prob": 0.2347,
+        "ev": -0.202
+       },
+       "away": {
+        "price": 1.75,
+        "fair_odds": 1.98,
+        "fair_prob": 0.505,
+        "ev": -0.1162
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512603.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 1:0": 2,
+       "讓分 0:1": 2,
+       "讓分 0:2": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "阿斯頓維拉 大小 1.5": 2,
+       "巴黎聖日耳曼 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575417,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "FC Bayern München",
+     "away": "SK Slavia Praha",
+     "home_key": "bayern munich",
+     "away_key": "slavia prague",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 85,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 3.3,
+      "mu_away": 0.51,
+      "p_home": 0.8915,
+      "p_draw": 0.0794,
+      "p_away": 0.0292,
+      "over25": 0.732,
+      "most_likely": "3-0（13%）",
+      "home_attack_rank": 4,
+      "home_defence_rank": 19,
+      "away_attack_rank": 124,
+      "away_defence_rank": 91,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 15,
+       "played": 5,
+       "won": 2,
+       "drawn": 2,
+       "lost": 1,
+       "gf": 13,
+       "ga": 7,
+       "points": 8
+      },
+      "away": {
+       "position": 35,
+       "played": 5,
+       "won": 0,
+       "drawn": 1,
+       "lost": 4,
+       "gf": 5,
+       "ga": 10,
+       "points": 1
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.8712,
+        "fair_odds": 1.15,
+        "best": 1.16,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.0846,
+        "fair_odds": 11.82,
+        "best": 11.0,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.0443,
+        "fair_odds": 22.59,
+        "best": 21.0,
+        "book": "nordicbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0203,
+      "draw": -0.0052,
+      "away": -0.0151
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：SK Slavia Praha 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1127",
+      "home_zh": "拜仁慕尼黑",
+      "away_zh": "布拉格斯拉維亞",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.1,
+        "fair_odds": 1.15,
+        "fair_prob": 0.8712,
+        "ev": -0.0417
+       },
+       "draw": {
+        "price": 5.6,
+        "fair_odds": 11.82,
+        "fair_prob": 0.0846,
+        "ev": -0.5262
+       },
+       "away": {
+        "price": 8.75,
+        "fair_odds": 22.59,
+        "fair_prob": 0.0443,
+        "ev": -0.6124
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512610.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 3:0": 2,
+       "讓分 2:0": 2,
+       "讓分 1:0": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "[總分]大小 5.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "拜仁慕尼黑 大小 3.5": 2,
+       "布拉格斯拉維亞 大小 0.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575418,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "SSC Napoli",
+     "away": "Club Brugge KV",
+     "home_key": "napoli",
+     "away_key": "club brugge",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 95,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 1.73,
+      "mu_away": 1.54,
+      "p_home": 0.4232,
+      "p_draw": 0.2328,
+      "p_away": 0.3441,
+      "over25": 0.6341,
+      "most_likely": "1-1（10%）",
+      "home_attack_rank": 60,
+      "home_defence_rank": 36,
+      "away_attack_rank": 16,
+      "away_defence_rank": 79,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 28,
+       "played": 5,
+       "won": 1,
+       "drawn": 1,
+       "lost": 3,
+       "gf": 8,
+       "ga": 13,
+       "points": 4
+      },
+      "away": {
+       "position": 13,
+       "played": 5,
+       "won": 3,
+       "drawn": 0,
+       "lost": 2,
+       "gf": 11,
+       "ga": 10,
+       "points": 9
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.5378,
+        "fair_odds": 1.86,
+        "best": 1.87,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.225,
+        "fair_odds": 4.45,
+        "best": 4.35,
+        "book": "coolbet"
+       },
+       "away": {
+        "fair": 0.2372,
+        "fair_odds": 4.22,
+        "best": 4.26,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.1146,
+      "draw": 0.0078,
+      "away": 0.1069
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：Club Brugge KV 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1123",
+      "home_zh": "拿坡里",
+      "away_zh": "布魯日",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.65,
+        "fair_odds": 1.86,
+        "fair_prob": 0.5378,
+        "ev": -0.1126
+       },
+       "draw": {
+        "price": 3.45,
+        "fair_odds": 4.45,
+        "fair_prob": 0.225,
+        "ev": -0.2237
+       },
+       "away": {
+        "price": 3.25,
+        "fair_odds": 4.22,
+        "fair_prob": 0.2372,
+        "ev": -0.2291
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512605.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 2:0": 2,
+       "讓分 1:0": 2,
+       "讓分 0:1": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "拿坡里 大小 1.5": 2,
+       "布魯日 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575419,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "AS Roma",
+     "away": "Sporting Clube de Portugal",
+     "home_key": "roma",
+     "away_key": "sporting cp",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 95,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 2.2,
+      "mu_away": 1.2,
+      "p_home": 0.6013,
+      "p_draw": 0.2014,
+      "p_away": 0.1972,
+      "over25": 0.66,
+      "most_likely": "2-1（10%）",
+      "home_attack_rank": 9,
+      "home_defence_rank": 27,
+      "away_attack_rank": 34,
+      "away_defence_rank": 34,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 25,
+       "played": 5,
+       "won": 1,
+       "drawn": 2,
+       "lost": 2,
+       "gf": 12,
+       "ga": 10,
+       "points": 5
+      },
+      "away": {
+       "position": 9,
+       "played": 5,
+       "won": 3,
+       "drawn": 1,
+       "lost": 1,
+       "gf": 10,
+       "ga": 6,
+       "points": 10
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.6623,
+        "fair_odds": 1.51,
+        "best": 1.53,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.1894,
+        "fair_odds": 5.28,
+        "best": 5.0,
+        "book": "betclic_fr"
+       },
+       "away": {
+        "fair": 0.1483,
+        "fair_odds": 6.74,
+        "best": 6.75,
+        "book": "unibet_se"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.061,
+      "draw": 0.012,
+      "away": 0.0489
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：Sporting Clube de Portugal 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": null
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575420,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "Manchester United FC",
+     "away": "RB Leipzig",
+     "home_key": "manchester united",
+     "away_key": "rb leipzig",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 95,
+      "away_matches": 85,
+      "n_teams": 136,
+      "lambda_home": 2.59,
+      "mu_away": 1.9,
+      "p_home": 0.5301,
+      "p_draw": 0.1869,
+      "p_away": 0.283,
+      "over25": 0.8254,
+      "most_likely": "2-1（7%）",
+      "home_attack_rank": 17,
+      "home_defence_rank": 60,
+      "away_attack_rank": 14,
+      "away_defence_rank": 88,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 19,
+       "played": 5,
+       "won": 2,
+       "drawn": 1,
+       "lost": 2,
+       "gf": 10,
+       "ga": 10,
+       "points": 7
+      },
+      "away": {
+       "position": 23,
+       "played": 5,
+       "won": 2,
+       "drawn": 0,
+       "lost": 3,
+       "gf": 8,
+       "ga": 12,
+       "points": 6
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.4899,
+        "fair_odds": 2.04,
+        "best": 2.05,
+        "book": "unibet_se"
+       },
+       "draw": {
+        "fair": 0.2231,
+        "fair_odds": 4.48,
+        "best": 4.4,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.2869,
+        "fair_odds": 3.48,
+        "best": 3.45,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0402,
+      "draw": -0.0362,
+      "away": -0.0039
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋"
+     ],
+     "tw": {
+      "game_no": "1124",
+      "home_zh": "曼聯",
+      "away_zh": "RB萊比錫",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.8,
+        "fair_odds": 2.04,
+        "fair_prob": 0.4899,
+        "ev": -0.1182
+       },
+       "draw": {
+        "price": 3.55,
+        "fair_odds": 4.48,
+        "fair_prob": 0.2231,
+        "ev": -0.208
+       },
+       "away": {
+        "price": 2.75,
+        "fair_odds": 3.48,
+        "fair_prob": 0.2869,
+        "ev": -0.211
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512606.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "曼聯 大小 1.5": 1,
+       "RB萊比錫 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575421,
+     "kickoff_utc": "2026-12-08T20:00:00+00:00",
+     "kickoff_local": "12/9 (週三) 04:00",
+     "matchday": 6,
+     "home": "PAE AEK",
+     "away": "Galatasaray SK",
+     "home_key": "aek athens",
+     "away_key": "galatasaray",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 5,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 1.21,
+      "mu_away": 2.18,
+      "p_home": 0.2036,
+      "p_draw": 0.2036,
+      "p_away": 0.5928,
+      "over25": 0.6592,
+      "most_likely": "1-2（10%）",
+      "home_attack_rank": 76,
+      "home_defence_rank": 105,
+      "away_attack_rank": 20,
+      "away_defence_rank": 37,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 31,
+       "played": 5,
+       "won": 1,
+       "drawn": 0,
+       "lost": 4,
+       "gf": 5,
+       "ga": 12,
+       "points": 3
+      },
+      "away": {
+       "position": 14,
+       "played": 5,
+       "won": 3,
+       "drawn": 0,
+       "lost": 2,
+       "gf": 9,
+       "ga": 9,
+       "points": 9
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.3638,
+        "fair_odds": 2.75,
+        "best": 2.76,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.2627,
+        "fair_odds": 3.81,
+        "best": 3.8,
+        "book": "unibet_se"
+       },
+       "away": {
+        "fair": 0.3736,
+        "fair_odds": 2.68,
+        "best": 2.67,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.1602,
+      "draw": -0.0591,
+      "away": 0.2192
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：PAE AEK 僅 5 場（建議 ≥ 6）",
+      "資料不足：Galatasaray SK 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1126",
+      "home_zh": "AEK雅典",
+      "away_zh": "加拉塔薩雷",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.3,
+        "fair_odds": 2.75,
+        "fair_prob": 0.3638,
+        "ev": -0.1633
+       },
+       "draw": {
+        "price": 3.05,
+        "fair_odds": 3.81,
+        "fair_prob": 0.2627,
+        "ev": -0.1988
+       },
+       "away": {
+        "price": 2.25,
+        "fair_odds": 2.68,
+        "fair_prob": 0.3736,
+        "ev": -0.1594
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512609.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 1:0": 2,
+       "讓分 0:1": 2,
+       "[總分]大小 1.5": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "AEK雅典 大小 1.5": 2,
+       "加拉塔薩雷 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575422,
+     "kickoff_utc": "2026-12-09T17:45:00+00:00",
+     "kickoff_local": "12/10 (週四) 01:45",
+     "matchday": 6,
+     "home": "Real Betis Balompié",
+     "away": "Como 1907",
+     "home_key": "real betis",
+     "away_key": "como",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 96,
+      "away_matches": 95,
+      "n_teams": 136,
+      "lambda_home": 1.24,
+      "mu_away": 1.75,
+      "p_home": 0.2689,
+      "p_draw": 0.2372,
+      "p_away": 0.494,
+      "over25": 0.5749,
+      "most_likely": "1-1（11%）",
+      "home_attack_rank": 28,
+      "home_defence_rank": 57,
+      "away_attack_rank": 22,
+      "away_defence_rank": 8,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 6,
+       "played": 5,
+       "won": 4,
+       "drawn": 0,
+       "lost": 1,
+       "gf": 10,
+       "ga": 6,
+       "points": 12
+      },
+      "away": {
+       "position": 3,
+       "played": 5,
+       "won": 4,
+       "drawn": 0,
+       "lost": 1,
+       "gf": 20,
+       "ga": 6,
+       "points": 12
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.3637,
+        "fair_odds": 2.75,
+        "best": 2.76,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.249,
+        "fair_odds": 4.02,
+        "best": 4.1,
+        "book": "unibet_se"
+       },
+       "away": {
+        "fair": 0.3872,
+        "fair_odds": 2.58,
+        "best": 2.62,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.0948,
+      "draw": -0.0118,
+      "away": 0.1068
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "模型分歧「客勝 Como 1907」不列入：歐冠的跨聯賽模型不知道各聯賽強弱差距，分歧多半是模型誤差"
+     ],
+     "tw": {
+      "game_no": "1026",
+      "home_zh": "皇家貝提斯",
+      "away_zh": "科莫",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.3,
+        "fair_odds": 2.75,
+        "fair_prob": 0.3637,
+        "ev": -0.1635
+       },
+       "draw": {
+        "price": 3.2,
+        "fair_odds": 4.02,
+        "fair_prob": 0.249,
+        "ev": -0.2032
+       },
+       "away": {
+        "price": 2.2,
+        "fair_odds": 2.58,
+        "fair_prob": 0.3872,
+        "ev": -0.1482
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512793.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "皇家貝提斯 大小 1.5": 1,
+       "科莫 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575423,
+     "kickoff_utc": "2026-12-09T17:45:00+00:00",
+     "kickoff_local": "12/10 (週四) 01:45",
+     "matchday": 6,
+     "home": "ŠK Slovan Bratislava",
+     "away": "FK Shakhtar Donetsk",
+     "home_key": "slovan bratislava",
+     "away_key": "shakhtar",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 5,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 0.11,
+      "mu_away": 0.89,
+      "p_home": 0.0427,
+      "p_draw": 0.4077,
+      "p_away": 0.5496,
+      "over25": 0.0785,
+      "most_likely": "0-0（37%）",
+      "home_attack_rank": 136,
+      "home_defence_rank": 136,
+      "away_attack_rank": 134,
+      "away_defence_rank": 6,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 36,
+       "played": 5,
+       "won": 0,
+       "drawn": 0,
+       "lost": 5,
+       "gf": 1,
+       "ga": 19,
+       "points": 0
+      },
+      "away": {
+       "position": 26,
+       "played": 5,
+       "won": 1,
+       "drawn": 1,
+       "lost": 3,
+       "gf": 4,
+       "ga": 5,
+       "points": 4
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.1807,
+        "fair_odds": 5.53,
+        "best": 5.6,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.2222,
+        "fair_odds": 4.5,
+        "best": 4.4,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.5971,
+        "fair_odds": 1.67,
+        "best": 1.7,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.138,
+      "draw": 0.1855,
+      "away": -0.0475
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：ŠK Slovan Bratislava 僅 5 場（建議 ≥ 6）",
+      "資料不足：FK Shakhtar Donetsk 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1025",
+      "home_zh": "布拉提斯拉瓦",
+      "away_zh": "頓涅茨克礦工",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 4.0,
+        "fair_odds": 5.53,
+        "fair_prob": 0.1807,
+        "ev": -0.2772
+       },
+       "draw": {
+        "price": 3.45,
+        "fair_odds": 4.5,
+        "fair_prob": 0.2222,
+        "ev": -0.2334
+       },
+       "away": {
+        "price": 1.5,
+        "fair_odds": 1.67,
+        "fair_prob": 0.5971,
+        "ev": -0.1044
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512792.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 0:1": 2,
+       "讓分 0:2": 2,
+       "[總分]大小 1.5": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "布拉提斯拉瓦 大小 0.5": 2,
+       "頓涅茨克礦工 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575280,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "Arsenal FC",
+     "away": "Real Madrid CF",
+     "home_key": "arsenal",
+     "away_key": "real madrid",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 95,
+      "away_matches": 97,
+      "n_teams": 136,
+      "lambda_home": 1.6,
+      "mu_away": 0.95,
+      "p_home": 0.5232,
+      "p_draw": 0.2529,
+      "p_away": 0.2239,
+      "over25": 0.47,
+      "most_likely": "1-0（12%）",
+      "home_attack_rank": 12,
+      "home_defence_rank": 2,
+      "away_attack_rank": 6,
+      "away_defence_rank": 11,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 7,
+       "played": 5,
+       "won": 3,
+       "drawn": 2,
+       "lost": 0,
+       "gf": 9,
+       "ga": 4,
+       "points": 11
+      },
+      "away": {
+       "position": 1,
+       "played": 5,
+       "won": 5,
+       "drawn": 0,
+       "lost": 0,
+       "gf": 18,
+       "ga": 8,
+       "points": 15
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.4446,
+        "fair_odds": 2.25,
+        "best": 2.25,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2396,
+        "fair_odds": 4.17,
+        "best": 4.17,
+        "book": "pinnacle"
+       },
+       "away": {
+        "fair": 0.3158,
+        "fair_odds": 3.17,
+        "best": 3.15,
+        "book": "unibet_nl"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0786,
+      "draw": 0.0133,
+      "away": -0.0919
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋"
+     ],
+     "tw": {
+      "game_no": "1060",
+      "home_zh": "兵工廠",
+      "away_zh": "皇家馬德里",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.95,
+        "fair_odds": 2.25,
+        "fair_prob": 0.4446,
+        "ev": -0.133
+       },
+       "draw": {
+        "price": 3.3,
+        "fair_odds": 4.17,
+        "fair_prob": 0.2396,
+        "ev": -0.2093
+       },
+       "away": {
+        "price": 2.55,
+        "fair_odds": 3.17,
+        "fair_prob": 0.3158,
+        "ev": -0.1947
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512817.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 1.5": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "兵工廠 大小 1.5": 1,
+       "皇家馬德里 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575286,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "Borussia Dortmund",
+     "away": "FC Internazionale Milano",
+     "home_key": "dortmund",
+     "away_key": "inter",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 85,
+      "away_matches": 95,
+      "n_teams": 136,
+      "lambda_home": 1.52,
+      "mu_away": 1.45,
+      "p_home": 0.3923,
+      "p_draw": 0.2468,
+      "p_away": 0.3609,
+      "over25": 0.5698,
+      "most_likely": "1-1（11%）",
+      "home_attack_rank": 58,
+      "home_defence_rank": 10,
+      "away_attack_rank": 3,
+      "away_defence_rank": 46,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 10,
+       "played": 5,
+       "won": 3,
+       "drawn": 1,
+       "lost": 1,
+       "gf": 8,
+       "ga": 6,
+       "points": 10
+      },
+      "away": {
+       "position": 12,
+       "played": 5,
+       "won": 3,
+       "drawn": 0,
+       "lost": 2,
+       "gf": 10,
+       "ga": 6,
+       "points": 9
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 22,
+      "h2h": {
+       "home": {
+        "fair": 0.3815,
+        "fair_odds": 2.62,
+        "best": 2.65,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2487,
+        "fair_odds": 4.02,
+        "best": 4.1,
+        "book": "matchbook"
+       },
+       "away": {
+        "fair": 0.3698,
+        "fair_odds": 2.7,
+        "best": 2.71,
+        "book": "pinnacle"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0108,
+      "draw": -0.0019,
+      "away": -0.0089
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋"
+     ],
+     "tw": {
+      "game_no": "1065",
+      "home_zh": "多特蒙德",
+      "away_zh": "國際米蘭",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.2,
+        "fair_odds": 2.62,
+        "fair_prob": 0.3815,
+        "ev": -0.1607
+       },
+       "draw": {
+        "price": 3.25,
+        "fair_odds": 4.02,
+        "fair_prob": 0.2487,
+        "ev": -0.1917
+       },
+       "away": {
+        "price": 2.25,
+        "fair_odds": 2.7,
+        "fair_prob": 0.3698,
+        "ev": -0.1679
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512821.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "多特蒙德 大小 1.5": 1,
+       "國際米蘭 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575290,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "PSV",
+     "away": "Club Atlético de Madrid",
+     "home_key": "psv",
+     "away_key": "atletico madrid",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 5,
+      "away_matches": 97,
+      "n_teams": 136,
+      "lambda_home": 0.79,
+      "mu_away": 1.76,
+      "p_home": 0.1638,
+      "p_draw": 0.2337,
+      "p_away": 0.6026,
+      "over25": 0.468,
+      "most_likely": "0-1（14%）",
+      "home_attack_rank": 114,
+      "home_defence_rank": 68,
+      "away_attack_rank": 23,
+      "away_defence_rank": 25,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 30,
+       "played": 5,
+       "won": 1,
+       "drawn": 1,
+       "lost": 3,
+       "gf": 4,
+       "ga": 9,
+       "points": 4
+      },
+      "away": {
+       "position": 18,
+       "played": 5,
+       "won": 2,
+       "drawn": 1,
+       "lost": 2,
+       "gf": 6,
+       "ga": 5,
+       "points": 7
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.2786,
+        "fair_odds": 3.59,
+        "best": 3.6,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.2277,
+        "fair_odds": 4.39,
+        "best": 4.3,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.4937,
+        "fair_odds": 2.03,
+        "best": 2.02,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.1148,
+      "draw": 0.006,
+      "away": 0.1089
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：PSV 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1066",
+      "home_zh": "PSV恩荷芬",
+      "away_zh": "馬德里競技",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.9,
+        "fair_odds": 3.59,
+        "fair_prob": 0.2786,
+        "ev": -0.1921
+       },
+       "draw": {
+        "price": 3.4,
+        "fair_odds": 4.39,
+        "fair_prob": 0.2277,
+        "ev": -0.2258
+       },
+       "away": {
+        "price": 1.8,
+        "fair_odds": 2.03,
+        "fair_prob": 0.4937,
+        "ev": -0.1113
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512822.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 1:0": 2,
+       "讓分 0:1": 2,
+       "讓分 0:2": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "PSV恩荷芬 大小 1.5": 2,
+       "馬德里競技 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575295,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "Liverpool FC",
+     "away": "FC Porto",
+     "home_key": "liverpool",
+     "away_key": "porto",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 95,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 2.48,
+      "mu_away": 0.99,
+      "p_home": 0.6973,
+      "p_draw": 0.1715,
+      "p_away": 0.1312,
+      "over25": 0.673,
+      "most_likely": "2-0（10%）",
+      "home_attack_rank": 8,
+      "home_defence_rank": 18,
+      "away_attack_rank": 47,
+      "away_defence_rank": 47,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 5,
+       "played": 5,
+       "won": 4,
+       "drawn": 0,
+       "lost": 1,
+       "gf": 17,
+       "ga": 10,
+       "points": 12
+      },
+      "away": {
+       "position": 22,
+       "played": 5,
+       "won": 2,
+       "drawn": 0,
+       "lost": 3,
+       "gf": 7,
+       "ga": 7,
+       "points": 6
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.6559,
+        "fair_odds": 1.52,
+        "best": 1.54,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.1935,
+        "fair_odds": 5.17,
+        "best": 5.0,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.1506,
+        "fair_odds": 6.64,
+        "best": 6.6,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0414,
+      "draw": -0.022,
+      "away": -0.0194
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：FC Porto 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1067",
+      "home_zh": "利物浦",
+      "away_zh": "波圖",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.35,
+        "fair_odds": 1.52,
+        "fair_prob": 0.6559,
+        "ev": -0.1145
+       },
+       "draw": {
+        "price": 3.85,
+        "fair_odds": 5.17,
+        "fair_prob": 0.1935,
+        "ev": -0.255
+       },
+       "away": {
+        "price": 4.7,
+        "fair_odds": 6.64,
+        "fair_prob": 0.1506,
+        "ev": -0.2922
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512823.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 2:0": 2,
+       "讓分 1:0": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "利物浦 大小 2.5": 2,
+       "波圖 大小 0.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575315,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "Racing Club de Lens",
+     "away": "FK Bodø/Glimt",
+     "home_key": "lens",
+     "away_key": "bodo glimt",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 86,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 1.6,
+      "mu_away": 1.29,
+      "p_home": 0.4448,
+      "p_draw": 0.2477,
+      "p_away": 0.3075,
+      "over25": 0.5512,
+      "most_likely": "1-1（12%）",
+      "home_attack_rank": 55,
+      "home_defence_rank": 121,
+      "away_attack_rank": 104,
+      "away_defence_rank": 51,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 34,
+       "played": 5,
+       "won": 1,
+       "drawn": 0,
+       "lost": 4,
+       "gf": 5,
+       "ga": 19,
+       "points": 3
+      },
+      "away": {
+       "position": 20,
+       "played": 5,
+       "won": 2,
+       "drawn": 1,
+       "lost": 2,
+       "gf": 5,
+       "ga": 9,
+       "points": 7
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.4182,
+        "fair_odds": 2.39,
+        "best": 2.41,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2388,
+        "fair_odds": 4.19,
+        "best": 4.2,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.3431,
+        "fair_odds": 2.92,
+        "best": 2.95,
+        "book": "unibet_nl"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0266,
+      "draw": 0.0089,
+      "away": -0.0356
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：FK Bodø/Glimt 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1064",
+      "home_zh": "朗斯",
+      "away_zh": "博德格林特",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.1,
+        "fair_odds": 2.39,
+        "fair_prob": 0.4182,
+        "ev": -0.1218
+       },
+       "draw": {
+        "price": 3.3,
+        "fair_odds": 4.19,
+        "fair_prob": 0.2388,
+        "ev": -0.212
+       },
+       "away": {
+        "price": 2.4,
+        "fair_odds": 2.92,
+        "fair_prob": 0.3431,
+        "ev": -0.1766
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512820.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 2:0": 2,
+       "讓分 1:0": 2,
+       "讓分 0:1": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "朗斯 大小 1.5": 2,
+       "博德格林特 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575317,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "LASK Linz",
+     "away": "Fenerbahçe SK",
+     "home_key": "lask",
+     "away_key": "fenerbahce",
+     "model": {
+      "fitted": true,
+      "data_ok": false,
+      "n_matches": 4250,
+      "home_matches": 5,
+      "away_matches": 5,
+      "n_teams": 136,
+      "lambda_home": 2.82,
+      "mu_away": 2.26,
+      "p_home": 0.5073,
+      "p_draw": 0.178,
+      "p_away": 0.3147,
+      "over25": 0.8813,
+      "most_likely": "2-2（6%）",
+      "home_attack_rank": 25,
+      "home_defence_rank": 123,
+      "away_attack_rank": 35,
+      "away_defence_rank": 117,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 21,
+       "played": 5,
+       "won": 2,
+       "drawn": 0,
+       "lost": 3,
+       "gf": 10,
+       "ga": 10,
+       "points": 6
+      },
+      "away": {
+       "position": 16,
+       "played": 5,
+       "won": 2,
+       "drawn": 2,
+       "lost": 1,
+       "gf": 7,
+       "ga": 11,
+       "points": 8
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.3322,
+        "fair_odds": 3.01,
+        "best": 2.98,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.253,
+        "fair_odds": 3.95,
+        "best": 4.0,
+        "book": "matchbook"
+       },
+       "away": {
+        "fair": 0.4148,
+        "fair_odds": 2.41,
+        "best": 2.44,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.1751,
+      "draw": -0.075,
+      "away": -0.1001
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋",
+      "資料不足：LASK Linz 僅 5 場（建議 ≥ 6）",
+      "資料不足：Fenerbahçe SK 僅 5 場（建議 ≥ 6）"
+     ],
+     "tw": {
+      "game_no": "1068",
+      "home_zh": "LASK林茨",
+      "away_zh": "費內巴切",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.45,
+        "fair_odds": 3.01,
+        "fair_prob": 0.3322,
+        "ev": -0.1861
+       },
+       "draw": {
+        "price": 3.15,
+        "fair_odds": 3.95,
+        "fair_prob": 0.253,
+        "ev": -0.2031
+       },
+       "away": {
+        "price": 2.1,
+        "fair_odds": 2.41,
+        "fair_prob": 0.4148,
+        "ev": -0.1289
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512824.1",
+      "legs": {
+       "不讓分": 2,
+       "讓分 1:0": 2,
+       "讓分 0:1": 2,
+       "讓分 0:2": 2,
+       "[總分]大小 2.5": 2,
+       "[總分]大小 3.5": 2,
+       "[總分]大小 4.5": 2,
+       "兩隊是否都進球": 2,
+       "[上半場]不讓分": 2,
+       "LASK林茨 大小 1.5": 2,
+       "費內巴切 大小 1.5": 2,
+       "[上半場]大小 1.5": 2,
+       "[總分]單雙": 2,
+       "h2h": 2
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "CL",
+     "competition_name": "歐冠",
+     "match_id": 575322,
+     "kickoff_utc": "2026-12-09T20:00:00+00:00",
+     "kickoff_local": "12/10 (週四) 04:00",
+     "matchday": 6,
+     "home": "VfB Stuttgart",
+     "away": "Lille OSC",
+     "home_key": "stuttgart",
+     "away_key": "lille",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 4250,
+      "home_matches": 85,
+      "away_matches": 86,
+      "n_teams": 136,
+      "lambda_home": 1.34,
+      "mu_away": 1.03,
+      "p_home": 0.4379,
+      "p_draw": 0.2772,
+      "p_away": 0.2849,
+      "over25": 0.4226,
+      "most_likely": "1-1（13%）",
+      "home_attack_rank": 54,
+      "home_defence_rank": 74,
+      "away_attack_rank": 92,
+      "away_defence_rank": 30,
+      "home_advantage": 0.23
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 17,
+       "played": 5,
+       "won": 2,
+       "drawn": 1,
+       "lost": 2,
+       "gf": 7,
+       "ga": 6,
+       "points": 7
+      },
+      "away": {
+       "position": 29,
+       "played": 5,
+       "won": 1,
+       "drawn": 1,
+       "lost": 3,
+       "gf": 6,
+       "ga": 11,
+       "points": 4
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.5418,
+        "fair_odds": 1.85,
+        "best": 1.9,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.2278,
+        "fair_odds": 4.39,
+        "best": 4.35,
+        "book": "unibet_nl"
+       },
+       "away": {
+        "fair": 0.2304,
+        "fair_odds": 4.34,
+        "best": 4.21,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-08T02:21+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.1039,
+      "draw": 0.0494,
+      "away": 0.0545
+     },
+     "recommendation": null,
+     "notes": [
+      "跨聯賽合併模型：可靠度低於聯賽內比賽，回測尚未涵蓋"
+     ],
+     "tw": {
+      "game_no": "1062",
+      "home_zh": "斯圖加特",
+      "away_zh": "里爾",
+      "captured_at": "2026-12-08T08:00+08:00",
+      "fair_at": "2026-12-08T10:21+08:00",
+      "fair_fresh": true,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.7,
+        "fair_odds": 1.85,
+        "fair_prob": 0.5418,
+        "ev": -0.0789
+       },
+       "draw": {
+        "price": 3.4,
+        "fair_odds": 4.39,
+        "fair_prob": 0.2278,
+        "ev": -0.2255
+       },
+       "away": {
+        "price": 3.25,
+        "fair_odds": 4.34,
+        "fair_prob": 0.2304,
+        "ev": -0.2512
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3512818.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "斯圖加特 大小 1.5": 1,
+       "里爾 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "odds_unmatched": []
+   }
+  }
+ ],
+ "tw_report": {
+  "matched": 17,
+  "unmatched_cards": [
+   "AS Roma vs Sporting Clube de Portugal"
+  ],
+  "unmatched_games": [
+   "佩西克諫義里 @ PSM望加錫 (2026-12-08T08:30+00:00)",
+   "拉賈斯坦聯 @ 丹波體育 (2026-12-08T10:30+00:00)",
+   "帕多瓦 @ 貝內文托 (2026-12-08T11:30+00:00)",
+   "峇里聯 @ 馬都拉聯 (2026-12-08T12:00+00:00)",
+   "佩斯查雅加達 @ 伊森穆朗中加里曼丹 (2026-12-08T12:00+00:00)",
+   "皇家喀什米爾 @ 戈庫蘭喀拉拉 (2026-12-08T13:00+00:00)",
+   "沃茨伯格 @ 弗洛里茨多夫AC (2026-12-08T13:30+00:00)",
+   "AVS @ 阿馬蘭特俱樂部 (2026-12-08T14:00+00:00)",
+   "比薩 @ 卡拉雷斯 (2026-12-08T14:00+00:00)",
+   "曼托瓦 @ 維琴察 (2026-12-08T14:00+00:00)",
+   "艾爾古納 @ 埃及國家銀行 (2026-12-08T15:00+00:00)",
+   "瓦迪德格拉 @ 陸軍先鋒 (2026-12-08T15:00+00:00)",
+   "東孟加拉 @ 阿爾索達 (2026-12-08T16:00+00:00)",
+   "阿爾錫卜 @ 阿爾胡森 (2026-12-08T16:00+00:00)",
+   "阿爾納斯爾 @ 阿爾加拉法 (2026-12-08T16:00+00:00)",
+   "尤維斯塔比亞 @ 阿斯科利 (2026-12-08T16:15+00:00)",
+   "卡米奧蒂薩 @ 新薩拉米斯法馬古斯塔 (2026-12-08T17:00+00:00)",
+   "德班城 @ 西威勒勒 (2026-12-08T17:30+00:00)",
+   "阿爾阿赫利沙巴布 @ 阿爾阿赫利吉達 (2026-12-08T18:15+00:00)",
+   "摩德納 @ 桑普多利亞 (2026-12-08T18:30+00:00)",
+   "薩頓聯 @ 博勒姆伍德 (2026-12-08T19:00+00:00)",
+   "波士頓聯俱樂部 @ 紹森德聯 (2026-12-08T19:45+00:00)",
+   "霍恩切奇俱樂部 @ 伊斯特利 (2026-12-08T19:45+00:00)",
+   "沃金 @ 哈洛蓋特 (2026-12-08T19:45+00:00)",
+   "沃辛 @ 索利赫爾摩爾 (2026-12-08T19:45+00:00)",
+   "奧特林厄姆 @ 奧爾德肖特 (2026-12-08T19:45+00:00)",
+   "綠森林流浪者 @ 哈特爾浦聯 (2026-12-08T19:45+00:00)",
+   "卡萊爾聯 @ 基德明斯特鷂鷹 (2026-12-08T19:45+00:00)",
+   "博爾頓流浪者 @ 斯旺西城 (2026-12-08T19:45+00:00)",
+   "查爾頓競技 @ 雷克斯漢姆 (2026-12-08T19:45+00:00)",
+   "狼隊 @ 女王公園巡遊者 (2026-12-08T19:45+00:00)",
+   "卡地夫城 @ 西布朗維奇 (2026-12-08T19:45+00:00)",
+   "雪菲爾德聯 @ 米爾沃 (2026-12-08T19:45+00:00)",
+   "諾里奇城 @ 布萊克本流浪者 (2026-12-08T19:45+00:00)",
+   "沃特福德 @ 伯明翰城 (2026-12-08T20:00+00:00)",
+   "米德斯堡 @ 西漢姆聯 (2026-12-08T20:00+00:00)",
+   "里斯本體育 @ 羅馬 (2026-12-08T20:00+00:00)",
+   "利馬聯 @ 秘魯體育大學 (2026-12-08T23:00+00:00)",
+   "阿維利諾 @ 維羅納 (2026-12-09T18:00+00:00)",
+   "南蒂羅爾 @ 恩波利 (2026-12-09T19:00+00:00)"
+  ],
+  "tw_games": 85,
+  "avg_overround": 0.2025,
+  "file": "2026-12-08-0800.json",
+  "unknown_teams": [
+   "里斯本體育"
+  ],
+  "unknown_markets": {
+   "半/全場賽果": 85,
+   "[上半場]單雙": 85,
+   "第 1 球": 81,
+   "正確進球數": 75,
+   "總進球數": 75,
+   "得分較高半場": 75,
+   "[上半場]正確進球數": 75,
+   "正確比數": 75,
+   "[角球數]不讓分": 63,
+   "[上半場]正確比數": 61,
+   "[角球數]大小 9.5": 41,
+   "[角球數]大小 10.5": 14,
+   "[角球數]大小 8.5": 8
+  },
+  "pregame": {
+   "due": 0,
+   "refreshed": 0
+  },
+  "values_added": 0
+ }
+}
