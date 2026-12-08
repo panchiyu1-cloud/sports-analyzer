@@ -1768,6 +1768,191 @@ if (typeof module !== 'undefined') module.exports = M; else root.Mkt = M;
 if (typeof module !== 'undefined' && typeof globalThis !== 'undefined') globalThis.Mkt = M;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ================= 實驗帳戶：金屬突破 =================
+   2026/12/08 和使用者講定的規則（海龜一號的 1 小時版），寫死在這裡：不讀設定、不看這一頁的評級／機率／門檻／新聞。
+   目的：12/7 的回測裡「黃金、白銀的順勢突破」是唯一前後兩段都賺的線索，但只有一年、兩個連動的商品，
+   所以用事先講死的規則，在之後（還沒看過）的行情上驗一次。規則中途不改；改了就不算數。
+   只用「已經收完的 1 小時 K 線」一根一根往前推，所以不必一直開著網頁：打開時把中間的 K 線補算回來，結果完全一樣；
+   清掉瀏覽器資料也可以從頭重算出同一份紀錄。這一段是純計算（不連網路、不碰畫面），K 線由介面那一段抓來交給 Exp.feed。 */
+(function (root) {
+'use strict';
+const isNum = v => typeof v === 'number' && isFinite(v);
+const DEFAULT = {
+  id: 'metal-breakout-1',
+  t0: Date.UTC(2026, 11, 8, 16),   // 2026/12/09 00:00（臺北）：這一刻以後進場的訊號才記錄
+  warm: Date.UTC(2026, 10, 17, 16), // 往前 21 天的 K 線只用來暖機（波幅、通道、上一次突破是賺是賠），不記錄
+  inst: ['XAUUSD', 'XAGUSD'], cls: 'metal', tfMs: 3600e3,
+  entryN: 20,    // 突破前 20 根的最高（最低）點進場
+  exitN: 10,     // 反向突破前 10 根的最低（最高）點出場
+  atrN: 20,      // N＝20 根的平均真實波幅（Wilder 平滑）
+  stopN: 2,      // 停損＝進場價往反方向 2N
+  maxBars: 72,   // 最多抱 72 根（3 天）
+  minBars: 23,   // 前 23 根只暖機、不進場（和回測程式相同）
+  start: 1000, riskPct: 1,                      // 假想資金 1,000 美元；每筆最多賠當時餘額的 1%
+  cost: 0.00012, fundLong: 0.00015, fundShort: 0, // 來回成本 0.012%；做多每過一晚（紐約 17:00）0.015%。和回測同一組數字
+  target: 100,   // 滿 100 筆判定一次
+  ddStop: 0.20,  // 餘額從高點回落超過 20%：提前停止，算沒過關
+  topFrac: 0.05, topMin: 3, // 標準 ②：拿掉最賺的 5%（至少 3 筆）
+  baseStep: 4,   // 標準 ④ 的對照組：每 4 根進場一次，一律做多、一律做空各算一次，出場規則相同
+};
+
+function build(CFG) {
+  const X = { CFG };
+  const closed = t => root.Mkt.closedAt(CFG.cls, t);
+  /* 每過一次紐約 17:00 加 1：兩個時間相減就是過了幾晚（隔夜費用） */
+  const fundIdx = t => Math.floor((t + root.Mkt.nyOffset(t) * 60e3 - 17 * 3600e3) / 86400e3);
+  const hi = (w, n) => { let m = -Infinity; for (let i = w.length - n; i < w.length; i++) if (w[i].h > m) m = w[i].h; return m; };
+  const lo = (w, n) => { let m = Infinity; for (let i = w.length - n; i < w.length; i++) if (w[i].l < m) m = w[i].l; return m; };
+  const netR = (d, ep, xp, dist, tIn, tOut) => { const nights = Math.max(0, fundIdx(tOut) - fundIdx(tIn)); return { nights, r: d * (xp - ep) / dist, rNet: (d * (xp - ep) - CFG.cost * ep - nights * (d === 1 ? CFG.fundLong : CFG.fundShort) * ep) / dist }; };
+  X.closed = closed; X.fundIdx = fundIdx;
+
+  X.init = function (now) {
+    const ins = {}; for (const id of CFG.inst) ins[id] = { n: 0, firstT: 0, lastT: 0, atr: null, trSum: 0, w: [], pos: null, lastWin: false };
+    return { v: 1, id: CFG.id, created: now || 0, start: CFG.start, balance: CFG.start, peak: CFG.start, maxDd: 0, status: 'run', stopT: 0, ins, hist: [], seq: 0, judgeT: 0, verdict: null, gaps: 0, lastRun: 0 };
+  };
+  X.valid = s => !!s && s.v === 1 && s.id === CFG.id && isNum(s.balance) && isNum(s.peak) && Array.isArray(s.hist) && !!s.ins &&
+    CFG.inst.every(id => s.ins[id] && Array.isArray(s.ins[id].w) && isNum(s.ins[id].n) && isNum(s.ins[id].lastT));
+
+  /* 一筆結束。種類 kind：real＝記錄；pre＝開始記錄以前（暖機）；skip＝上一次突破是賺的，照規則這次不做；off＝帳戶已提前停止。
+     不記錄的三種仍然要走完，因為「上一次突破是賺是賠」會決定下一次做不做。 */
+  function finish(st, s, id, p, xp, why, tOut) {
+    const q = netR(p.d, p.ep, xp, Math.abs(p.ep - p.sp0), p.t, tOut);
+    s.lastWin = p.d * (xp - p.ep) > 0; s.pos = null;
+    if (p.kind !== 'real') return { inst: id, kind: p.kind, d: p.d, t: p.t, tOut, r: q.r };
+    const pnl = q.rNet * p.riskUsd; st.balance += pnl; if (st.balance > st.peak) st.peak = st.balance;
+    const dd = st.peak > 0 ? (st.peak - st.balance) / st.peak : 0; if (dd > st.maxDd) st.maxDd = dd;
+    const tr = { id: 'x' + (++st.seq), inst: id, kind: 'real', d: p.d, t: p.t, tOut, ep: p.ep, sp: p.sp0, xp, why, bars: p.bars, nights: q.nights, r: q.r, rNet: q.rNet, riskUsd: p.riskUsd, pnl, bal: st.balance };
+    st.hist.push(tr);
+    if (!st.judgeT && st.hist.length >= CFG.target) st.judgeT = tOut;
+    if (st.status === 'run' && !st.judgeT && dd > CFG.ddStop) { st.status = 'stopped'; st.stopT = tOut; }
+    return tr;
+  }
+  /* 這一根 K 線適用的出場價：原始停損，和「前 10 根的最低（最高）點」取比較近的那個 */
+  function stopFor(p, w) {
+    let stop = p.sp0, why = 'stop';
+    if (w.length >= CFG.exitN) { const ch = p.d === 1 ? lo(w, CFG.exitN) : hi(w, CFG.exitN); if ((p.d === 1 && ch > stop) || (p.d === -1 && ch < stop)) { stop = ch; why = 'chan'; } }
+    return { stop, why };
+  }
+  /* 推進一根已收完的 K 線。w＝這一根以前的最近 20 根（判斷只用以前的 K 線，沒有偷看） */
+  function step(st, id, b) {
+    const s = st.ins[id]; if (b.t <= s.lastT) return null;
+    const w = s.w, k = s.n, pc = w.length ? w[w.length - 1].c : b.c, tr = Math.max(b.h, pc) - Math.min(b.l, pc), N = s.atr, tEnd = b.t + CFG.tfMs - 1000;
+    let ev = null;
+    if (s.pos) {
+      const p = s.pos, x = stopFor(p, w); p.bars++;
+      let xp = null, why = x.why, tOut = b.t;
+      if (p.d === 1) { if (b.o <= x.stop) xp = b.o; else if (b.l <= x.stop) xp = x.stop; } // 開盤就越過：用開盤價；否則用停損價
+      else { if (b.o >= x.stop) xp = b.o; else if (b.h >= x.stop) xp = x.stop; }
+      if (xp == null && p.bars >= CFG.maxBars) { xp = b.c; why = 'time'; tOut = tEnd; }
+      if (xp != null) ev = finish(st, s, id, p, xp, why, tOut); else p.stop = x.stop;
+    } else if (k >= CFG.minBars && isNum(N) && N > 0 && w.length >= CFG.entryN) {
+      const LL = hi(w, CFG.entryN), LS = lo(w, CFG.entryN), up = b.h > LL, dn = b.l < LS;
+      if (up !== dn) { // 同一根兩邊都碰到：不做
+        const d = up ? 1 : -1, ep = up ? Math.max(b.o, LL) : Math.min(b.o, LS), sp0 = ep - d * CFG.stopN * N;
+        const kind = b.t < CFG.t0 ? 'pre' : st.status !== 'run' ? 'off' : s.lastWin ? 'skip' : 'real';
+        const p = { d, t: b.t, ep, sp0, stop: sp0, n: N, bars: 1, kind, riskUsd: kind === 'real' ? st.balance * CFG.riskPct / 100 : 0 };
+        s.pos = p;
+        const x = stopFor(p, w); // 進場那一根：K 線裡面的先後看不到，只有收盤越過停損才算當根出場
+        if ((d === 1 && b.c <= x.stop) || (d === -1 && b.c >= x.stop)) ev = finish(st, s, id, p, x.stop, x.why, tEnd); else p.stop = x.stop;
+      }
+    }
+    if (k < CFG.atrN - 1) s.trSum += tr; else if (k === CFG.atrN - 1) s.atr = (s.trSum + tr) / CFG.atrN; else s.atr = (s.atr * (CFG.atrN - 1) + tr) / CFG.atrN;
+    w.push({ t: b.t, o: b.o, h: b.h, l: b.l, c: b.c }); if (w.length > CFG.entryN) w.shift();
+    s.n = k + 1; s.lastT = b.t; if (!s.firstT) s.firstT = b.t;
+    return ev;
+  }
+  /* 交易所給的 K 線 → 規則用的 K 線：數字齊全、暖機起點以後、已經收完、IG 有交易的時段，依時間排好、不重複 */
+  X.clean = function (raw, now) {
+    const out = []; let last = -1;
+    for (const b of (raw || []).filter(b => b && isNum(b.t) && isNum(b.o) && isNum(b.h) && isNum(b.l) && isNum(b.c) && b.h >= b.l).sort((a, b) => a.t - b.t)) {
+      if (b.t === last || b.t < CFG.warm || b.t + CFG.tfMs > now || closed(b.t)) continue;
+      out.push(b); last = b.t;
+    }
+    return out;
+  };
+  /* 把新的 K 線餵進帳戶。兩個商品照時間先後合在一起推（同一個小時先黃金、後白銀），所以「當時的餘額」每台裝置算出來都一樣。
+     回傳這次處理了幾根、結束了哪些交易、中間有沒有缺 K 線。 */
+  X.feed = function (st, rawById, now) {
+    const q = [], out = { fed: 0, trades: [], gap: false };
+    CFG.inst.forEach((id, ord) => {
+      const s = st.ins[id], raw = (rawById && rawById[id]) || [], arr = X.clean(raw, now).filter(b => b.t > s.lastT);
+      if (s.lastT && arr.length) { // 上次算到的那一根和這次最早的一根之間，如果有 IG 在交易的小時，就是缺了 K 線
+        for (let t = s.lastT + CFG.tfMs, g = 0; t < arr[0].t && g < 400; t += CFG.tfMs, g++) if (!closed(t)) { out.gap = true; break; }
+      }
+      for (const b of arr) q.push([b.t, ord, id, b]);
+    });
+    q.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    for (const x of q) { const ev = step(st, x[2], x[3]); out.fed++; if (ev) out.trades.push(ev); }
+    if (out.gap) st.gaps = (st.gaps || 0) + 1;
+    st.lastRun = now; return out;
+  };
+
+  const meanOf = a => (a.length ? a.reduce((t, v) => t + v, 0) / a.length : NaN);
+  /* 拿掉最賺的 5%（至少 3 筆）之後的平均；筆數不夠拿就沒有答案 */
+  X.exTop = function (rs) { const r = rs.slice().sort((a, b) => b - a), k = Math.max(CFG.topMin, Math.ceil(r.length * CFG.topFrac)); return r.length > k ? meanOf(r.slice(k)) : NaN; };
+  X.stats = function (st, upTo) {
+    const h = upTo ? st.hist.slice(0, upTo) : st.hist, n = h.length, o = { n, target: CFG.target, byInst: {} };
+    for (const id of CFG.inst) { const a = h.filter(x => x.inst === id).map(x => x.rNet); o.byInst[id] = { n: a.length, mean: meanOf(a) }; }
+    if (!n) return o;
+    const rs = h.map(x => x.rNet), w = h.filter(x => x.pnl > 0), l = h.filter(x => !(x.pnl > 0)), gw = w.reduce((t, x) => t + x.pnl, 0), gl = -l.reduce((t, x) => t + x.pnl, 0);
+    let ls = 0, maxLoss = 0; for (const x of h) { ls = x.pnl > 0 ? 0 : ls + 1; if (ls > maxLoss) maxLoss = ls; }
+    const ci = root.Sim && root.Sim.meanCI ? root.Sim.meanCI(h.map(x => ({ v: x.rNet, day: Math.floor((x.t + 8 * 3600e3) / 86400e3) }))) : { n, mean: meanOf(rs), lo: NaN, hi: NaN };
+    return Object.assign(o, { wins: w.length, winRate: w.length / n, mean: meanOf(rs), ci, exTop: X.exTop(rs), sumR: rs.reduce((t, v) => t + v, 0), pf: gl > 0 ? gw / gl : NaN, maxLoss,
+      holdH: meanOf(h.map(x => (x.tOut - x.t) / 3600e3)), pnl: h.reduce((t, x) => t + x.pnl, 0) });
+  };
+  /* 現在各商品的狀態（畫面用）：有部位就回傳部位；沒有就回傳目前的突破價位 */
+  X.view = function (st, id) {
+    const s = st.ins[id], w = s.w, ready = s.n >= CFG.minBars && isNum(s.atr) && w.length >= CFG.entryN;
+    return { n: s.n, lastT: s.lastT, atr: s.atr, pos: s.pos, ready, up: ready ? hi(w, CFG.entryN) : NaN, dn: ready ? lo(w, CFG.entryN) : NaN, skipNext: !!s.lastWin, last: w.length ? w[w.length - 1].c : NaN };
+  };
+
+  /* 標準 ④ 的對照組：同一段期間、同樣的停損與出場，改成每 4 根就照開盤價進場一次，一律做多、一律做空各算一次。
+     bars＝一個商品從暖機起點算起的全部 K 線（X.clean 整理過的）。只算在 fromT～toT 之間進場、而且已經出場的。 */
+  X.baseline = function (bars, fromT, toT) {
+    const n = bars.length, N = new Array(n).fill(NaN), res = { 1: [], '-1': [] }; let sum = 0, atr = NaN;
+    for (let i = 0; i < n; i++) { const pc = i ? bars[i - 1].c : bars[i].c, tr = Math.max(bars[i].h, pc) - Math.min(bars[i].l, pc); if (i < CFG.atrN - 1) sum += tr; else if (i === CFG.atrN - 1) atr = (sum + tr) / CFG.atrN; else atr = (atr * (CFG.atrN - 1) + tr) / CFG.atrN; N[i] = atr; }
+    let i0 = bars.findIndex(b => b.t >= fromT); if (i0 < 0) return { long: { n: 0, mean: NaN, sum: 0 }, short: { n: 0, mean: NaN, sum: 0 } };
+    i0 = Math.max(i0, CFG.minBars);
+    for (let i = i0; i < n - 1 && bars[i].t <= toT; i += CFG.baseStep) {
+      const nv = N[i - 1]; if (!isNum(nv) || nv <= 0) continue;
+      for (const d of [1, -1]) {
+        const ep = bars[i].o, dist = CFG.stopN * nv, sp = ep - d * dist; let xp = null, tOut = 0;
+        for (let j = i; j < n && xp == null; j++) {
+          const b = bars[j]; let stop = sp;
+          if (j >= CFG.exitN) { let ch = d === 1 ? Infinity : -Infinity; for (let q = j - CFG.exitN; q < j; q++) ch = d === 1 ? Math.min(ch, bars[q].l) : Math.max(ch, bars[q].h); if ((d === 1 && ch > stop) || (d === -1 && ch < stop)) stop = ch; }
+          if (d === 1) { if (b.o <= stop) xp = b.o; else if (b.l <= stop) xp = stop; } else { if (b.o >= stop) xp = b.o; else if (b.h >= stop) xp = stop; }
+          if (xp != null) tOut = b.t; else if (j - i + 1 >= CFG.maxBars) { xp = b.c; tOut = b.t + CFG.tfMs - 1000; }
+        }
+        if (xp != null) res[d].push(netR(d, ep, xp, dist, bars[i].t, tOut).rNet);
+      }
+    }
+    const pack = a => ({ n: a.length, mean: meanOf(a), sum: a.reduce((t, v) => t + v, 0) });
+    return { long: pack(res[1]), short: pack(res['-1']) };
+  };
+  /* 判定（只做一次，結果存進帳戶）：
+     提前停止 → 沒過關；滿 100 筆 → 用前 100 筆看四項：① 每筆平均大於 0 ② 拿掉最賺的 5% 仍不為負 ③ 每個商品各自為正 ④ 贏過一律做多與一律做空。
+     barsById＝各商品從暖機起點到現在的 K 線（算 ④ 用）；K 線還沒涵蓋到第 100 筆出場的時候，回傳 null，之後再算。 */
+  X.judge = function (st, barsById) {
+    if (st.verdict) return st.verdict;
+    if (st.status === 'stopped' && !st.judgeT) return (st.verdict = { at: st.stopT, early: true, pass: false, n: st.hist.length, maxDd: st.maxDd });
+    if (!st.judgeT) return null;
+    const s = X.stats(st, CFG.target), base = { long: { n: 0, sum: 0 }, short: { n: 0, sum: 0 } };
+    for (const id of CFG.inst) {
+      const bars = barsById && barsById[id]; if (!bars || !bars.length || bars[0].t > Math.max(CFG.t0, st.ins[id].firstT || 0) || bars[bars.length - 1].t < st.judgeT) return null; // 要從帳戶開始算的那一根，一路涵蓋到第 100 筆出場
+      const b = X.baseline(bars, CFG.t0, st.judgeT); base.long.n += b.long.n; base.long.sum += b.long.sum; base.short.n += b.short.n; base.short.sum += b.short.sum;
+    }
+    base.long.mean = base.long.n ? base.long.sum / base.long.n : NaN; base.short.mean = base.short.n ? base.short.sum / base.short.n : NaN;
+    const best = Math.max(base.long.mean, base.short.mean);
+    const c1 = s.mean > 0, c2 = s.exTop >= 0, c3 = CFG.inst.every(id => s.byInst[id].n > 0 && s.byInst[id].mean > 0), c4 = isNum(best) && s.mean > best;
+    return (st.verdict = { at: st.judgeT, early: false, n: s.n, mean: s.mean, exTop: s.exTop, byInst: s.byInst, base, c1, c2, c3, c4, pass: c1 && c2 && c3 && c4 });
+  };
+  X.withCfg = c => build(Object.freeze(Object.assign({}, CFG, c))); // 只給測試用：換一組起點重算（規則本身不換）
+  return X;
+}
+const Exp = build(Object.freeze(DEFAULT));
+if (typeof module !== 'undefined') module.exports = Exp; else root.Exp = Exp;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ===== 回測：把歷史 K 線逐根重播，記下「當時的判斷」和「之後實際怎麼走」（純函式，方便測試） =====
    最重要的規則是不偷看未來：每個取樣點只把「那一根收完以前」的資料交給分析程式，之後的 K 線只拿來對答案。
    新聞與關聯市場沒有歷史可重播，所以回測驗的是技術面（指標、相似圖形、多週期、型態、策略）和進場計畫。 */
@@ -3949,6 +4134,7 @@ function renderSettings() {
       <li>「週末盤」（2026/11/21）：IG 有週末市場、而且週末拿得到報價的商品（歐元／美元、英鎊／美元、美元／日圓、黃金、WTI 原油、那斯達克 100、特斯拉、SpaceX），在 IG 的週末盤期間會照常分析、列入精選，名稱旁標「週末盤」。價格取自交易所的 24 小時合約，不是 IG 的週末報價，所以價位會有落差；成本用平日的倍數估。週末盤和平日是兩個市場：平日建立的追蹤單週末不會動，週末盤建立的追蹤單收盤後接著用平日的價格判斷。開盤時間與成本倍數在設定 →「IG 週末盤」。</li>
       <li>建議數量：到上面的「資金與風險」填帳戶資金。精選卡片會顯示「建議數量」和「打到停損約賠多少」，是從每筆最多賠資金的幾 % 反推的。黃金、白銀、主要加密貨幣、標普 500、恆生、天然氣和外匯（迷你合約）會直接算出 IG 的張數；其他商品只顯示最多賠多少，請在 IG 下單畫面把數量調到停損金額不超過那個數字。</li>
       <li>持有中的提醒：追蹤中的單除了停損停利，還會提醒急轉、獲利回吐、訊號轉向、持有太久、休市前、重大數據前，以及什麼時候該把停損移到進場價。「注意」是先看一下，「建議出場」是該動作了。</li>
+      <li>實驗帳戶「金屬突破」（2026/12/08）：「模擬戰」多了<b>實驗</b>分頁。12/7 的回測裡，只有黃金、白銀的順勢突破前後兩段都賺，但證據只有一年、兩個連動的商品，所以用事先講定的規則（突破前 20 根 1 小時 K 的高低點進場、2 倍波幅停損、反向突破前 10 根或抱滿 3 天出場、每筆最多賠 1%），從 12/9 起在還沒看過的行情上驗一次：滿 100 筆依四項標準判定，中途不改規則。它不看這一頁的評級，也不必開著網頁（打開時用 1 小時 K 線補算）。它是還在驗證的假設，不是可以照做的訊號。</li>
       <li>模擬戰的紀錄（2026/11/21）：每一筆結束的模擬交易都會留著，勝率用全部成交過的交易算（以前只留最近 300 筆；現在逐筆留最近 1,000 筆，更早的併成合計，照樣算在勝率裡）。「模擬交易歷史」多了「保存與補登」：可以把紀錄複製或下載成備份、把另一個瀏覽器的紀錄合併進來、補登一筆只記得結果的交易。重設帳戶前會留一份，可以換回來；紀錄存不進瀏覽器時會明白警告。</li>
       <li>模擬戰（2026/11/20）：下面那一排多了「模擬戰」。它是一個 1,000 美元的假想帳戶，照固定規則把掃描出來的訊號自動做一遍：觀察中 → 準備中 → 交易中 → 模擬交易歷史。不會真的下單；只在這個網頁開著時運作；紀錄存在這台裝置的瀏覽器。完整規則寫在那一頁的最下面。</li>
       <li>資料來源修正（2026/11/18）：回測與匯出 K 線時，外匯改用 Yahoo 的報價（1 小時 K 最多約兩年），不再用成交稀疏的交易所外匯合約；各商品照清單順序找歷史最長、報價正常的來源，不再沿用某次連線失敗後的備援來源（黃金曾因此只抓到 12 天）。平常看盤時，停在備援來源的商品每 6 小時會從頭再試一次原本的來源。</li>
@@ -4539,7 +4725,7 @@ function renderSim() {
   const state = st.paused ? '<b>已暫停</b>：不開新倉；已經進場的單照常管理到出場。' : eq < c.ruin ? '<b>已停止</b>：帳戶剩不到 100 美元。要重來請重設帳戶。'
     : dayStop ? `<b>今天停手</b>：今天已經賠 ${usd(-day.pnl)}（超過資金的 ${c.dayStopPct}%），明天再開新倉。` : !auto ? '<b>沒有在掃描</b>：「自動更新」關著。到設定打開，模擬才會持續找機會。'
     : `<b>運作中</b>：這個網頁開著時才會動作（在這一頁或掃描頁每分鐘掃描一次，其他頁每 3 分鐘）${st.scanT ? '。上次掃描 ' + hms(st.scanT) : ''}。`;
-  const tabs = [['watch', '觀察中', st.watch.length], ['ready', '準備中', ready.length], ['open', '交易中', open.length], ['hist', '模擬交易歷史', s.n]];
+  const tabs = [['watch', '觀察中', st.watch.length], ['ready', '準備中', ready.length], ['open', '交易中', open.length], ['hist', '模擬交易歷史', s.n], ['exp', '實驗', EXP.st ? EXP.st.hist.length : 0]];
   let body = '';
   if (SIM.tab === 'watch') body = `<section class="card"><h2>觀察中 <small>有方向、但還不到可以下單</small></h2>${st.watch.length ? st.watch.map(w => simWatchCard(w, now)).join('') : `<p class="none">${st.scanT ? '目前沒有值得觀察的項目（沒有 45 分以上、有明確方向的商品）。' : '等第一次掃描完成…'}</p>`}
       <p class="hint">每次掃描完，45 分以上、有方向的商品會排在這裡，並寫明還缺什麼條件。條件齊了就移到「準備中」。</p></section>`;
@@ -4547,6 +4733,7 @@ function renderSim() {
       <p class="hint">市價單要等下一次掃描（至少 1 分鐘後）確認訊號還在才進場，價格跑太遠就取消；掛單等價格回到進場價，${c.limitBars} 根 K 線內沒到就取消。訊號消失或轉向也會取消。</p></section>`;
   else if (SIM.tab === 'open') body = `<section class="card"><h2>交易中 <small>${open.length ? `${open.length} 筆　${hms(SIM.last || now)} 檢查` : ''}</small></h2>${open.length ? open.map(p => simOpenCard(p, now)).join('') : '<p class="none">目前沒有持有中的模擬部位。</p>'}
       <p class="hint">到停利 1 先平一半、停損移到進場價；到停利 2、碰到停損、持有超過最長時間、休市前 30 分鐘，或網頁對這個方向的機率掉到 43% 以下，就全部出場。</p></section>`;
+  else if (SIM.tab === 'exp') body = expView(now);
   else body = simHist(st);
   const logs = st.log.slice(0, 12).map(e => `<li><span>${esc(simEvText(e))}</span><div class="meta"><span>${mdhm(e.t)}</span></div></li>`).join('');
   const rst = now - SIM.resetAt < 6e3, bk = SIM.bak;
@@ -4590,7 +4777,108 @@ function simCsv() { // 文字欄位開頭是 = + @ 的，前面加一撇：試�
   const url = URL.createObjectURL(new Blob(['﻿' + head.map(q).join(',') + '\n' + rows.join('\n') + '\n'], { type: 'application/octet-stream' }));
   const a = document.createElement('a'); a.href = url; a.download = `cfd-sim-${new Date().toISOString().slice(0, 10)}.csv`; a.style.display = 'none'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000);
 }
+/* ---------- 實驗帳戶「金屬突破」的畫面與補算（規則本身在上面的 Exp，這裡只負責抓 K 線、存檔、顯示） ---------- */
+const EXP = { st: null, busy: false, last: 0, ok: 0, err: '', saveErr: false, fed: 0, resetAt: 0 };
+function expLoad() {
+  let s = null; try { s = JSON.parse(localStorage.getItem('cfd.exp') || 'null'); } catch (e) { s = null; }
+  EXP.st = Exp.valid(s) ? s : Exp.init(Date.now());
+  EXP.last = Date.now() - 600e3 + 8e3; // 開網頁後約 8 秒做第一次補算（讓掃描先跑）
+}
+function expSave() { try { localStorage.setItem('cfd.exp', JSON.stringify(EXP.st)); EXP.saveErr = false; } catch (e) { EXP.saveErr = true; } } // 存不進去也沒關係：下次從 K 線重算出同一份紀錄
+/* 向 Binance 合約要 1 小時 K（這個實驗只用這一個來源，每台裝置算出來才會一樣） */
+async function expBars(id, bars) {
+  const inst = Data.byId(id);
+  if (!inst || !inst.src[0] || inst.src[0][0] !== 'binancef') throw new Error(id + ' 沒有 Binance 合約的來源');
+  const r = await Data.histFrom(inst, 0, '1h', Math.max(60, Math.min(20000, bars)));
+  return r.cd.map(b => ({ t: b.t, o: b.o, h: b.h, l: b.l, c: b.c }));
+}
+async function expRun() {
+  if (EXP.busy || Data.demo || !EXP.st) return;
+  const st = EXP.st, C = Exp.CFG, now = Date.now(); EXP.busy = true; EXP.last = now;
+  try {
+    const raw = {};
+    for (const id of C.inst) raw[id] = await expBars(id, Math.ceil((now - Math.max(C.warm, st.ins[id].lastT || 0)) / C.tfMs) + 30);
+    if (EXP.st !== st) return; // 補算途中按了「從頭重算」
+    const out = Exp.feed(st, raw, now - 10e3); EXP.fed = out.fed;
+    if ((st.judgeT || st.status === 'stopped') && !st.verdict) { // 判定只做一次；④ 要用從頭到尾的 K 線
+      const all = {}; if (st.judgeT) for (const id of C.inst) all[id] = Exp.clean(await expBars(id, Math.ceil((now - C.warm) / C.tfMs) + 30), now - 10e3);
+      if (EXP.st === st) Exp.judge(st, all);
+    }
+    EXP.err = ''; EXP.ok = now; expSave();
+    const done = out.trades.filter(t => t.kind === 'real'); // 隔很久才打開會一次補很多筆：只在一筆的時候講細節
+    if (done.length === 1) toast(`實驗帳戶：${(Data.byId(done[0].inst) || {}).name || done[0].inst}${done[0].d > 0 ? '做多' : '做空'}結束，${rTxt(done[0].rNet)}`);
+    else if (done.length > 1) toast(`實驗帳戶：補算了 ${done.length} 筆結束的交易`);
+  } catch (e) { EXP.err = String((e && e.message) || e).slice(0, 140); }
+  finally { EXP.busy = false; if (view === 'sim' && SIM.tab === 'exp') renderSim(); }
+}
+function expAct(a) {
+  if (a === 'run') { EXP.last = 0; expRun(); renderSim(); return; }
+  if (a === 'reset') { // 從頭重算：規則固定、K 線固定，算出來是同一份紀錄（用在曾經缺 K 線、或懷疑紀錄不完整的時候）
+    if (Date.now() - EXP.resetAt > 6e3) { EXP.resetAt = Date.now(); renderSim(); return; }
+    EXP.resetAt = 0; EXP.st = Exp.init(Date.now()); EXP.err = ''; expSave(); EXP.last = 0; expRun(); renderSim();
+  }
+}
+const expPx = (v, dp) => (isNum(v) ? v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : '—');
+const EXP_WHY = { stop: '停損', chan: '反向突破出場', time: '抱滿 3 天' };
+function expInst(st, id, now) {
+  const C = Exp.CFG, inst = Data.byId(id) || { name: id, dp: 2 }, v = Exp.view(st, id), dp = inst.dp, p = v.pos;
+  let body;
+  if (!v.n) body = '<p class="none">還沒有 K 線。</p>';
+  else if (p) {
+    const kind = { real: '持有中', pre: '暖機期間的單（不記錄）', skip: '這一次照規則跳過（上一次突破是賺的），只追蹤結果、不記錄', off: '帳戶已停止，不記錄' }[p.kind], fl = isNum(v.last) ? p.d * (v.last - p.ep) / Math.abs(p.ep - p.sp0) : NaN;
+    body = `<p class="pmeta"><b>${kind}</b>　${p.d > 0 ? '做多' : '做空'}　${mdhm(p.t)} 進場</p>
+      <dl class="pgrid"><div><dt>進場</dt><dd>${expPx(p.ep, dp)}</dd></div><div><dt>現在的出場價</dt><dd>${expPx(p.stop, dp)}<small>原始停損 ${expPx(p.sp0, dp)}</small></dd></div>
+        <div><dt>目前</dt><dd>${isNum(fl) ? rTxt(fl) : '—'}<small>上一根收盤 ${expPx(v.last, dp)}</small></dd></div><div><dt>已經抱</dt><dd>${p.bars} 根<small>最多 ${C.maxBars} 根${p.kind === 'real' ? '；最多賠 ' + usd2(p.riskUsd) : ''}</small></dd></div></dl>`;
+  } else if (!v.ready) body = `<p class="none">暖機中（已有 ${v.n} 根，要 ${C.minBars + 1} 根以上）。</p>`;
+  else body = `<dl class="pgrid"><div><dt>突破做多</dt><dd>${expPx(v.up, dp)}</dd></div><div><dt>跌破做空</dt><dd>${expPx(v.dn, dp)}</dd></div>
+      <div><dt>上一根收盤</dt><dd>${expPx(v.last, dp)}</dd></div><div><dt>停損距離</dt><dd>${expPx(C.stopN * v.atr, dp)}<small>2 倍平均波幅</small></dd></div></dl>
+      <p class="pmeta">${now < C.t0 ? '開始記錄以前的突破只當暖機。' : v.skipNext ? '<b>下一次突破照規則跳過</b>（上一次突破是賺的）：只追蹤結果，不記錄。' : '下一次突破會記錄。'}</p>`;
+  return `<h3 class="sb-h">${esc(inst.name)} <small>K 線算到 ${v.lastT ? mdhm(v.lastT + C.tfMs) : '—'}</small></h3>${body}`;
+}
+function expCrit(st, s) {
+  const C = Exp.CFG, V = st.verdict, mark = ok => (ok ? '✓ 過' : '✗ 沒過'), nm = id => esc((Data.byId(id) || { name: id }).name);
+  const by = o => C.inst.map(id => `${nm(id)} ${o[id] && o[id].n ? rTxt(o[id].mean) + '（' + o[id].n + ' 筆）' : '還沒有'}`).join('、');
+  if (V && V.early) return `<p class="chk-v"><b>判定：沒過關（提前停止）</b>。餘額從高點回落 ${(V.maxDd * 100).toFixed(1)}%，超過事先講定的 ${C.ddStop * 100}%，${mdhm(V.at)} 停止，當時 ${V.n} 筆。這條線索到此為止。</p>`;
+  if (V) return `<p class="chk-v"><b>判定：${V.pass ? '過關' : '沒過關'}</b>（${mdhm(V.at)}，用前 ${V.n} 筆）。${V.pass ? '四項全過。這只代表值得再跑一輪，或用很小的金額試；不是證明。' : '四項沒有全過：這條線索到此為止。'}</p>
+    <ul class="chk-l"><li>① 每筆平均大於 0：${rTxt(V.mean)}　<b>${mark(V.c1)}</b></li><li>② 拿掉最賺的 5% 後不為負：${rTxt(V.exTop)}　<b>${mark(V.c2)}</b></li>
+      <li>③ 各自為正：${by(V.byInst)}　<b>${mark(V.c3)}</b></li><li>④ 贏過同期間一律做多（${rTxt(V.base.long.mean)}）與一律做空（${rTxt(V.base.short.mean)}）　<b>${mark(V.c4)}</b></li></ul>`;
+  const wait = st.judgeT ? '已滿 100 筆，等下一次補算時判定。' : `滿 ${C.target} 筆時判定一次（現在 ${s.n} 筆）。下面是目前的數字，<b>只供觀察</b>：中途不下結論、不改規則。`;
+  return `<p class="chk-v">${wait}</p>
+    <ul class="chk-l"><li>① 每筆平均大於 0：${s.n ? rTxt(s.mean) : '還沒有'}</li><li>② 拿掉最賺的 5%（至少 3 筆）後不為負：${isNum(s.exTop) ? rTxt(s.exTop) : '筆數還不夠'}</li>
+      <li>③ 黃金、白銀各自為正：${by(s.byInst)}</li><li>④ 贏過同期間、同樣出場規則的「一律做多」與「一律做空」：滿 ${C.target} 筆時計算</li></ul>`;
+}
+function expView(now) {
+  const st = EXP.st, C = Exp.CFG; if (!st) return '';
+  const s = Exp.stats(st), ch = st.balance - st.start, rst = now - EXP.resetAt < 6e3, t0 = mdhm(C.t0);
+  const state = EXP.busy ? '<b>補算中…</b>' : EXP.err ? `<b>這次沒有補到</b>：${esc(EXP.err)}。下次會再試；規則和 K 線都是固定的，晚一點補算結果也一樣。`
+    : st.status === 'stopped' ? '<b>已提前停止</b>：餘額從高點回落超過 20%。' : st.verdict ? '<b>已判定</b>：之後的交易照常記錄，但不影響判定。'
+    : now < C.t0 ? `<b>還沒開始記錄</b>：${t0} 以後進場的才算。現在只在暖機。` : `<b>記錄中</b>：不必開著網頁，每次打開會用 1 小時 K 線把中間補算回來${EXP.ok ? '（' + hms(EXP.ok) + ' 補算過）' : ''}。`;
+  const rows = st.hist.slice(-30).reverse().map(t => `<tr><td>${esc((Data.byId(t.inst) || { name: t.inst }).name)} ${t.d > 0 ? '做多' : '做空'}</td><td>${mdhm(t.t)}</td><td>${EXP_WHY[t.why] || t.why}</td><td class="${sgn(t.pnl)}">${rTxt(t.rNet)}</td><td class="${sgn(t.pnl)}">${sUsd(t.pnl)}</td></tr>`).join('');
+  return `<section class="card"><h2>實驗：金屬突破 <small>規則事先講定、中途不改　${t0} 起記錄</small></h2>
+      <div class="sim-eq"><b class="num">${usd2(st.balance)}</b><span class="num ${sgn(ch)}">${sUsd(ch)}（${pct(ch / st.start * 100)}）</span></div>
+      <dl class="pgrid"><div><dt>已結束</dt><dd>${s.n} 筆<small>滿 ${C.target} 筆判定</small></dd></div><div><dt>勝率</dt><dd>${s.n ? (s.winRate * 100).toFixed(0) + '%' : '—'}<small>回測約 39%</small></dd></div>
+        <div><dt>每筆平均</dt><dd>${s.n ? rTxt(s.mean) : '—'}<small>${s.n >= 5 && isNum(s.ci.lo) ? '範圍 ' + rTxt(s.ci.lo) + '～' + rTxt(s.ci.hi) : '已扣成本'}</small></dd></div>
+        <div><dt>最大回落</dt><dd>${(st.maxDd * 100).toFixed(1)}%<small>上限 ${C.ddStop * 100}%${s.n ? '；最長連賠 ' + s.maxLoss + ' 筆' : ''}</small></dd></div></dl>
+      <p class="sim-state">${state}</p>
+      ${st.gaps ? `<p class="t-note">曾經有 ${st.gaps} 次沒有接上 K 線（中間缺了幾根）。按「從頭重算」會用完整的 K 線重新算出整份紀錄。</p>` : ''}
+      ${C.inst.map(id => expInst(st, id, now)).join('')}
+      <h3 class="sb-h">判定 <small>事先講定的四項</small></h3>${expCrit(st, s)}
+      <h3 class="sb-h">交易紀錄 <small>${s.n ? `最近 ${Math.min(30, s.n)} 筆，共 ${s.n} 筆` : ''}</small></h3>
+      ${rows ? `<table class="sb"><tr><th></th><th>進場</th><th>出場</th><th>結果</th><th>損益</th></tr>${rows}</table>` : `<p class="none">還沒有結束的交易。回測裡大約每天一筆、平均抱一天。</p>`}
+      <p class="pmeta"><button class="btn sm" data-exp="run"${EXP.busy ? ' disabled' : ''}>現在補算</button> <button class="btn sm" data-exp="reset">${rst ? '再按一次：從頭重算' : '從頭重算'}</button></p>
+      <details data-k="exp-rule" ${op('exp-rule')}><summary>規則（2026/12/08 講定）</summary><ul class="plain">
+        <li>只做<b>黃金、白銀</b>，各自獨立，同時最多各一筆。假想資金 ${usd2(C.start)}，和上面的模擬帳戶分開。</li>
+        <li>只看已經收完的 <b>1 小時 K 線</b>（Binance 合約的報價；IG 休市的時段不算）。不看這一頁的評級、機率、門檻、新聞。</li>
+        <li><b>進場</b>：突破前 ${C.entryN} 根的最高點做多、跌破前 ${C.entryN} 根的最低點做空，碰到就進；同一根兩邊都碰到不做。上一次突破如果是賺的，這一次跳過（只追蹤結果）。</li>
+        <li><b>停損</b>：進場價往反方向 ${C.stopN} 倍平均波幅（${C.atrN} 根）。<b>出場</b>：做多跌破前 ${C.exitN} 根的最低點、做空突破前 ${C.exitN} 根的最高點；或碰到停損；或抱滿 ${C.maxBars} 根（3 天）。沒有固定停利。</li>
+        <li><b>金額</b>：每筆最多賠當時餘額的 ${C.riskPct}%。成本用回測同一組數字：來回 ${(C.cost * 100).toFixed(3)}%，做多每過一晚 ${(C.fundLong * 100).toFixed(3)}%。</li>
+        <li><b>判定</b>：滿 ${C.target} 筆判定一次，四項全過才算過關；餘額從高點回落超過 ${C.ddStop * 100}% 就提前停止，算沒過關。過關只代表值得再跑一輪或用很小的金額試，沒過關就結束這條線索。</li>
+        <li><b>要有的心理準備</b>：回測裡勝率約四成、最長連賠 13 筆、平均抱一天左右；賺的是少數幾筆大的。這不是「現在可以照做」的訊號，是一個還在驗證的假設。</li>
+        <li>價位是 Binance 合約的，和 IG 會差一點；這裡要驗的是規則，不是報價。清掉瀏覽器資料也沒關係：規則和 K 線都固定，重算會得到同一份紀錄。</li></ul></details>
+    </section>`;
+}
 function simClick(t, d) { // 模擬戰頁面上的按鈕；有處理就回傳 true
+  if (d.exp) { expAct(d.exp); return true; }
   if (d.simtab) { SIM.tab = d.simtab; SIM.histN = 150; renderSim(); return true; }
   if (t.id === 'sim-pause') { SIM.st.paused = !SIM.st.paused; simSave(); renderSim(); return true; }
   if (t.id === 'sim-csv') { simCsv(); return true; }
@@ -4754,6 +5042,7 @@ function tick() {
   if (now - TR.last > 5e3) monitor(); // 追蹤單不受「自動更新」與背景影響
   if (now - SIM.last > (view === 'sim' ? 5e3 : 15e3)) simMonitor(); // 模擬戰：掛單與持有中的單一樣要盯著
   liveWant();
+  if (!document.hidden && !Data.demo && EXP.st && !EXP.busy && now - EXP.last > (view === 'sim' && SIM.tab === 'exp' ? 120e3 : 600e3)) expRun(); // 實驗帳戶：每 10 分鐘補算一次（在它那一頁每 2 分鐘）；和「自動更新」無關
   IG.bg = TR.list.some(Track.active); IG.prio = [S.inst, ...TR.list.filter(Track.active).map(p => p.instId), ...(S.cls === 'top' ? topList().map(r => r.inst.id) : [])]; IG.tick();
   if (document.hidden || !S.auto || Data.demo) return;
   if (view === 'detail' && det.inst && !det.loading && now - det.last > (E.TF[S.tf] <= 300e3 ? 8e3 : 15e3)) loadDetail(false);
@@ -4766,11 +5055,11 @@ function tick() {
 function boot() {
   const h = (location.hash || '').replace('#', '');
   if (h === 'demo') Data.demo = true;
-  IG.init(); btRestore(); klRestore(); applyTheme(); fillSelect(); tfChips('#scan-tf', S.scanTf); tfChips('#d-tf', S.tf); clsChips(); badge(); simLoad(); simBadge();
+  IG.init(); btRestore(); klRestore(); applyTheme(); fillSelect(); tfChips('#scan-tf', S.scanTf); tfChips('#d-tf', S.tf); clsChips(); badge(); simLoad(); expLoad(); simBadge();
   banner(); show(VIEWS.includes(h) ? h : 'scan');
   refreshNews(true); setInterval(tick, 1000); tick();
 }
-window.__app = { S, det, scan, show, setDemo, TR, PP, addTrack, monitor, mktState, topList, livePrice, sizeOf, corrOf, sameBet, runScan, renderScan, renderTrack, paperLog, scoreboard, bt, runBt, btUrl: () => btUrl, SIM, simScan, simMonitor, renderSim };
+window.__app = { EXP, expRun, S, det, scan, show, setDemo, TR, PP, addTrack, monitor, mktState, topList, livePrice, sizeOf, corrOf, sameBet, runScan, renderScan, renderTrack, paperLog, scoreboard, bt, runBt, btUrl: () => btUrl, SIM, simScan, simMonitor, renderSim };
 boot();
 })();
 

@@ -747,3 +747,18 @@ scripts/backtest_combos.py     combinations of them (組合篩選) -> data/combo
   streak, mean R with a day-clustered range, equity curve) and it and the 成績單 have 分數有沒有用 (`Sim.rateCheck`: the
   owner's own records keep testing the score; a verdict only from 100 trades). No analysis, score, gate or trading rule
   changed (`t_v8.js` compares every old function's source). Do not word the page beyond this without data it has not seen.
+- 實驗帳戶「金屬突破」 (owner, 2026-12-08: every rule confirmed before any code; module `Exp` in docs/cfd/index.html, tab 實驗
+  of the 模擬戰 page). A second paper account, US$1,000, gold and silver only: the Turtle 20/10 rules of the 2026-12-07
+  retest on completed 1-hour bars of Binance's perpetuals (IG-closed hours dropped): stop entry at the 20-bar high / low,
+  the breakout after a winning one is skipped, stop 2 x ATR20, exit at the 10-bar opposite extreme or after 72 bars, 1% of
+  the balance at risk, the backtest's costs (0.012% round trip, 0.015% a night when long). It ignores the page's ratings.
+  Entries count from 2026-12-09 00:00 Taipei (`t0`, 21 days of warm-up before it). The record is a pure function of the
+  bars: the page catches up whenever it is opened (`expRun`, `Data.histFrom` source 0 only), another device or a cleared
+  browser rebuilds the same record, and `Exp.feed` equals the Python engine trade for trade on a year of bars (t_v9.js).
+  Judged once at 100 trades on four criteria declared beforehand (mean > 0; still >= 0 without the top 5%; each metal > 0;
+  better than always-long and always-short with the same exits); stopped early, as failed, at a 20% drawdown. Resampling
+  the backtest's own trades: with no edge about 5% of runs pass the first three criteria, with the backtest's edge about
+  57%; the 20% line is hit in 1-2% of runs with that edge and about 35% with none. So a pass is fairly strong, a fail is
+  not proof of no edge. NEVER change `Exp.CFG`, the criteria or `t0` while it runs, and never tune anything on its
+  interim numbers: the point is rules fixed before the data. A change the owner asks for is a new experiment (new id,
+  new start), and the page must say so.
