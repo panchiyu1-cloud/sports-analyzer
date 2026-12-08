@@ -8,3 +8,12 @@
     node cfd/bt_selftest.js                                                # 130 項：回測重播的自我檢查（讀 docs/cfd/index.html）
 
 說明記在使用者的 claude.ai 專案（經濟分析）《差價交易分析網頁-評級說法、績效卡、分數檢驗（2026-12-08，已上線）》。
+
+## 2026/12/08 晚上：實驗帳戶「金屬突破」（main 提交 33202c1，前一版 blob 2391554）
+
+    python3 cfd/page/patch_v9.py <舊版 index.html> <新版 index.html>      # 讀同資料夾的 exp_core.js（規則）、exp_ui.js（畫面）、patch_v9_ui.py
+    python3 cfd/page/ref_t1.py <cfd-long-data 資料夾> ref.json             # 用 cfd/long/ 的 Python 回測引擎產生對照答案（黃金、白銀一年）
+    node cfd/page/t_v9.js <新版> <舊版> ref.json                           # 60 項：網頁的規則和 Python 回測逐筆相同、續算、暖機、餘額、判定、提前停止
+    node cfd/page/t_v9_browser.js <新版> ref.json <截圖資料夾>              # 19 項：假的 Binance 來源與時鐘，網頁自己補算＝直接計算（需要 Playwright）
+
+實驗進行中：不要改 exp_core.js 裡的規則、判定標準與開始時間（見 main 的 CLAUDE.md）。

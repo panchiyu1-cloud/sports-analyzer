@@ -47,7 +47,7 @@ let pass = 0, fail = 0; const ok = (c, name) => { if (c) pass++; else { fail++; 
   /* ---- 說明（還在示範資料的分頁） ---- */
   await page.evaluate(() => window.__app.show('settings')); await page.waitForTimeout(500);
   const help = await page.evaluate(() => Array.from(document.querySelectorAll('ul.plain li')).map(e => e.textContent).filter(t => /2026\/12\/08/.test(t)));
-  ok(help.length === 1 && /績效卡/.test(help[0]) && /沒有改任何分析、評分、門檻與進出場規則/.test(help[0]), 'settings: the 2026/12/08 entry explains the change');
+  { const h8 = help.filter(t => /績效卡/.test(t)); ok(h8.length === 1 && /沒有改任何分析、評分、門檻與進出場規則/.test(h8[0]), 'settings: the 2026/12/08 entry explains the change'); } // 同一天後來又多了「實驗帳戶」那一條
   const demoSim = await page.evaluate(() => { const A = window.__app; A.SIM.tab = 'hist'; A.show('sim'); return document.body.innerText.includes('模擬戰不運作') && !document.querySelector('.perf-svg'); });
   ok(demoSim, 'demo data: the paper account stays off, as before');
 
