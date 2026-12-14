@@ -1,0 +1,829 @@
+{
+ "generated_at": "2026-12-14T03:54:17+00:00",
+ "date": "2026-12-14",
+ "credits_remaining": 275,
+ "odds_markets": [
+  "h2h"
+ ],
+ "competitions": [
+  {
+   "code": "PL",
+   "name": "英超",
+   "model": {
+    "n_matches": 909,
+    "n_teams": 25,
+    "home_advantage": 0.199,
+    "rho": -0.117,
+    "as_of": "2026-12-14"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "PL",
+     "competition_name": "英超",
+     "match_id": 560684,
+     "kickoff_utc": "2026-12-14T20:00:00+00:00",
+     "kickoff_local": "12/15 (週二) 04:00",
+     "matchday": 15,
+     "home": "Hull City AFC",
+     "away": "Tottenham Hotspur FC",
+     "home_key": "hull",
+     "away_key": "tottenham",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 909,
+      "home_matches": 14,
+      "away_matches": 90,
+      "n_teams": 25,
+      "lambda_home": 1.19,
+      "mu_away": 0.73,
+      "p_home": 0.4539,
+      "p_draw": 0.3348,
+      "p_away": 0.2113,
+      "over25": 0.3001,
+      "most_likely": "0-0（16%）",
+      "home_attack_rank": 10,
+      "home_defence_rank": 5,
+      "away_attack_rank": 17,
+      "away_defence_rank": 6,
+      "home_advantage": 0.199
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 11,
+       "played": 14,
+       "won": 5,
+       "drawn": 6,
+       "lost": 3,
+       "gf": 19,
+       "ga": 14,
+       "points": 21
+      },
+      "away": {
+       "position": 12,
+       "played": 14,
+       "won": 5,
+       "drawn": 5,
+       "lost": 4,
+       "gf": 16,
+       "ga": 13,
+       "points": 20
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.2097,
+        "fair_odds": 4.77,
+        "best": 4.72,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2553,
+        "fair_odds": 3.92,
+        "best": 3.85,
+        "book": "unibet_se"
+       },
+       "away": {
+        "fair": 0.535,
+        "fair_odds": 1.87,
+        "best": 1.89,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-14T03:54+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.2442,
+      "draw": 0.0795,
+      "away": -0.3237
+     },
+     "recommendation": null,
+     "notes": [
+      "模型分歧「主勝 Hull City AFC」不列入：Hull City AFC 在頂級聯賽只有 14 場資料（需 ≥ 20 場）"
+     ],
+     "tw": {
+      "game_no": "1122",
+      "home_zh": "赫爾城",
+      "away_zh": "托特納姆熱刺",
+      "captured_at": "2026-12-14T08:00+08:00",
+      "fair_at": "2026-12-14T11:54+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 3.65,
+        "fair_odds": 4.77,
+        "fair_prob": 0.2097,
+        "ev": -0.2346
+       },
+       "draw": {
+        "price": 3.1,
+        "fair_odds": 3.92,
+        "fair_prob": 0.2553,
+        "ev": -0.2086
+       },
+       "away": {
+        "price": 1.65,
+        "fair_odds": 1.87,
+        "fair_prob": 0.535,
+        "ev": -0.1172
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3514045.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "讓分 0:2": 1,
+       "[總分]大小 1.5": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "赫爾城 大小 0.5": 1,
+       "托特納姆熱刺 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "burnley",
+     "leicester",
+     "southampton",
+     "west ham",
+     "wolves"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "PD",
+   "name": "西甲",
+   "model": {
+    "n_matches": 922,
+    "n_teams": 26,
+    "home_advantage": 0.165,
+    "rho": -0.118,
+    "as_of": "2026-12-14"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "PD",
+     "competition_name": "西甲",
+     "match_id": 564778,
+     "kickoff_utc": "2026-12-14T20:00:00+00:00",
+     "kickoff_local": "12/15 (週二) 04:00",
+     "matchday": 16,
+     "home": "RCD Espanyol de Barcelona",
+     "away": "RC Celta de Vigo",
+     "home_key": "espanyol",
+     "away_key": "celta vigo",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 922,
+      "home_matches": 91,
+      "away_matches": 91,
+      "n_teams": 26,
+      "lambda_home": 0.92,
+      "mu_away": 0.79,
+      "p_home": 0.3521,
+      "p_draw": 0.3696,
+      "p_away": 0.2783,
+      "over25": 0.2443,
+      "most_likely": "0-0（20%）",
+      "home_attack_rank": 21,
+      "home_defence_rank": 3,
+      "away_attack_rank": 17,
+      "away_defence_rank": 5,
+      "home_advantage": 0.165
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 14,
+       "played": 15,
+       "won": 4,
+       "drawn": 5,
+       "lost": 6,
+       "gf": 16,
+       "ga": 16,
+       "points": 17
+      },
+      "away": {
+       "position": 16,
+       "played": 15,
+       "won": 2,
+       "drawn": 7,
+       "lost": 6,
+       "gf": 13,
+       "ga": 18,
+       "points": 13
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-02-14",
+       "home": "espanyol",
+       "away": "celta vigo",
+       "score": "2-2"
+      },
+      {
+       "date": "2025-11-30",
+       "home": "celta vigo",
+       "away": "espanyol",
+       "score": "0-1"
+      },
+      {
+       "date": "2025-04-12",
+       "home": "celta vigo",
+       "away": "espanyol",
+       "score": "0-2"
+      },
+      {
+       "date": "2024-11-30",
+       "home": "espanyol",
+       "away": "celta vigo",
+       "score": "3-1"
+      }
+     ],
+     "market": {
+      "books": 20,
+      "h2h": {
+       "home": {
+        "fair": 0.3708,
+        "fair_odds": 2.7,
+        "best": 2.72,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.3025,
+        "fair_odds": 3.31,
+        "best": 3.29,
+        "book": "onexbet"
+       },
+       "away": {
+        "fair": 0.3267,
+        "fair_odds": 3.06,
+        "best": 3.05,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-14T03:54+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.0187,
+      "draw": 0.0671,
+      "away": -0.0484
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1120",
+      "home_zh": "西班牙人",
+      "away_zh": "塞爾塔維戈",
+      "captured_at": "2026-12-14T08:00+08:00",
+      "fair_at": "2026-12-14T11:54+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.25,
+        "fair_odds": 2.7,
+        "fair_prob": 0.3708,
+        "ev": -0.1657
+       },
+       "draw": {
+        "price": 2.75,
+        "fair_odds": 3.31,
+        "fair_prob": 0.3025,
+        "ev": -0.1681
+       },
+       "away": {
+        "price": 2.5,
+        "fair_odds": 3.06,
+        "fair_prob": 0.3267,
+        "ev": -0.1833
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3514044.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 1.5": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "西班牙人 大小 1.5": 1,
+       "塞爾塔維戈 大小 1.5": 1,
+       "[上半場]大小 0.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "girona",
+     "las palmas",
+     "leganes",
+     "mallorca",
+     "oviedo",
+     "valladolid"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "BL1",
+   "name": "德甲",
+   "model": {
+    "n_matches": 729,
+    "n_teams": 23,
+    "home_advantage": 0.305,
+    "rho": -0.022,
+    "as_of": "2026-12-14"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "bochum",
+     "heidenheim",
+     "holstein kiel",
+     "st pauli",
+     "wolfsburg"
+    ]
+   }
+  },
+  {
+   "code": "SA",
+   "name": "義甲",
+   "model": {
+    "n_matches": 908,
+    "n_teams": 24,
+    "home_advantage": 0.184,
+    "rho": 0.107,
+    "as_of": "2026-12-14"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "SA",
+     "competition_name": "義甲",
+     "match_id": 558497,
+     "kickoff_utc": "2026-12-14T17:30:00+00:00",
+     "kickoff_local": "12/15 (週二) 01:30",
+     "matchday": 15,
+     "home": "Atalanta BC",
+     "away": "Genoa CFC",
+     "home_key": "atalanta",
+     "away_key": "genoa",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 908,
+      "home_matches": 90,
+      "away_matches": 90,
+      "n_teams": 24,
+      "lambda_home": 1.79,
+      "mu_away": 1.11,
+      "p_home": 0.5444,
+      "p_draw": 0.2092,
+      "p_away": 0.2464,
+      "over25": 0.5528,
+      "most_likely": "1-0（11%）",
+      "home_attack_rank": 6,
+      "home_defence_rank": 14,
+      "away_attack_rank": 15,
+      "away_defence_rank": 9,
+      "home_advantage": 0.184
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 10,
+       "played": 14,
+       "won": 5,
+       "drawn": 4,
+       "lost": 5,
+       "gf": 25,
+       "ga": 27,
+       "points": 19
+      },
+      "away": {
+       "position": 11,
+       "played": 14,
+       "won": 5,
+       "drawn": 2,
+       "lost": 7,
+       "gf": 15,
+       "ga": 22,
+       "points": 17
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-05-02",
+       "home": "atalanta",
+       "away": "genoa",
+       "score": "0-0"
+      },
+      {
+       "date": "2025-12-21",
+       "home": "genoa",
+       "away": "atalanta",
+       "score": "0-1"
+      },
+      {
+       "date": "2025-05-17",
+       "home": "genoa",
+       "away": "atalanta",
+       "score": "2-3"
+      },
+      {
+       "date": "2024-10-05",
+       "home": "atalanta",
+       "away": "genoa",
+       "score": "5-1"
+      }
+     ],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.5337,
+        "fair_odds": 1.87,
+        "best": 1.87,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2431,
+        "fair_odds": 4.11,
+        "best": 4.0,
+        "book": "tipico_de"
+       },
+       "away": {
+        "fair": 0.2232,
+        "fair_odds": 4.48,
+        "best": 4.5,
+        "book": "unibet_se"
+       },
+       "odds_at": "2026-12-14T03:54+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0107,
+      "draw": -0.0339,
+      "away": 0.0232
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1050",
+      "home_zh": "亞特蘭大",
+      "away_zh": "熱那亞",
+      "captured_at": "2026-12-14T08:00+08:00",
+      "fair_at": "2026-12-14T11:54+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.65,
+        "fair_odds": 1.87,
+        "fair_prob": 0.5337,
+        "ev": -0.1194
+       },
+       "draw": {
+        "price": 3.25,
+        "fair_odds": 4.11,
+        "fair_prob": 0.2431,
+        "ev": -0.2099
+       },
+       "away": {
+        "price": 3.5,
+        "fair_odds": 4.48,
+        "fair_prob": 0.2232,
+        "ev": -0.2188
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3513997.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 1.5": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "亞特蘭大 大小 1.5": 1,
+       "熱那亞 大小 0.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "SA",
+     "competition_name": "義甲",
+     "match_id": 558496,
+     "kickoff_utc": "2026-12-14T19:45:00+00:00",
+     "kickoff_local": "12/15 (週二) 03:45",
+     "matchday": 15,
+     "home": "Juventus FC",
+     "away": "AC Monza",
+     "home_key": "juventus",
+     "away_key": "monza",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 908,
+      "home_matches": 90,
+      "away_matches": 52,
+      "n_teams": 24,
+      "lambda_home": 2.41,
+      "mu_away": 1.16,
+      "p_home": 0.6585,
+      "p_draw": 0.1654,
+      "p_away": 0.1761,
+      "over25": 0.6921,
+      "most_likely": "2-1（9%）",
+      "home_attack_rank": 7,
+      "home_defence_rank": 6,
+      "away_attack_rank": 9,
+      "away_defence_rank": 22,
+      "home_advantage": 0.184
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 7,
+       "played": 14,
+       "won": 7,
+       "drawn": 3,
+       "lost": 4,
+       "gf": 23,
+       "ga": 15,
+       "points": 24
+      },
+      "away": {
+       "position": 14,
+       "played": 14,
+       "won": 4,
+       "drawn": 1,
+       "lost": 9,
+       "gf": 22,
+       "ga": 29,
+       "points": 13
+      }
+     },
+     "h2h": [
+      {
+       "date": "2025-04-27",
+       "home": "juventus",
+       "away": "monza",
+       "score": "2-0"
+      },
+      {
+       "date": "2024-12-22",
+       "home": "monza",
+       "away": "juventus",
+       "score": "1-2"
+      }
+     ],
+     "market": {
+      "books": 23,
+      "h2h": {
+       "home": {
+        "fair": 0.7075,
+        "fair_odds": 1.41,
+        "best": 1.44,
+        "book": "gtbets"
+       },
+       "draw": {
+        "fair": 0.1809,
+        "fair_odds": 5.53,
+        "best": 5.25,
+        "book": "coolbet"
+       },
+       "away": {
+        "fair": 0.1116,
+        "fair_odds": 8.96,
+        "best": 9.2,
+        "book": "matchbook"
+       },
+       "odds_at": "2026-12-14T03:54+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": -0.049,
+      "draw": -0.0155,
+      "away": 0.0645
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1117",
+      "home_zh": "尤文圖斯",
+      "away_zh": "蒙扎",
+      "captured_at": "2026-12-14T08:00+08:00",
+      "fair_at": "2026-12-14T11:54+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.28,
+        "fair_odds": 1.41,
+        "fair_prob": 0.7075,
+        "ev": -0.0944
+       },
+       "draw": {
+        "price": 3.95,
+        "fair_odds": 5.53,
+        "fair_prob": 0.1809,
+        "ev": -0.2854
+       },
+       "away": {
+        "price": 5.95,
+        "fair_odds": 8.96,
+        "fair_prob": 0.1116,
+        "ev": -0.336
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3514042.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "[總分]大小 1.5": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "尤文圖斯 大小 2.5": 1,
+       "蒙扎 大小 0.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "cremonese",
+     "empoli",
+     "pisa",
+     "verona"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "FL1",
+   "name": "法甲",
+   "model": {
+    "n_matches": 738,
+    "n_teams": 23,
+    "home_advantage": 0.189,
+    "rho": 0.015,
+    "as_of": "2026-12-14"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "metz",
+     "montpellier",
+     "nantes",
+     "reims",
+     "saint etienne"
+    ]
+   }
+  },
+  {
+   "code": "CL",
+   "name": "歐冠",
+   "model": null,
+   "cards": [],
+   "signals": [],
+   "name_check": {}
+  }
+ ],
+ "tw_report": {
+  "matched": 4,
+  "unmatched_cards": [],
+  "unmatched_games": [
+   "藍十字 @ 瓜達拉哈拉 (2026-12-14T02:05+00:00)",
+   "阿雷馬 @ PSIM日惹 (2026-12-14T08:30+00:00)",
+   "楠榜巴揚卡拉警察 @ 佩斯塔丹格朗 (2026-12-14T08:30+00:00)",
+   "班加羅爾聯 @ 拉賈斯坦聯 (2026-12-14T09:30+00:00)",
+   "哲帕拉 @ 佩西克諫義里 (2026-12-14T12:00+00:00)",
+   "PSS斯萊曼 @ 佩西比萬隆 (2026-12-14T12:00+00:00)",
+   "旁遮普 @ 喀拉拉爆破手 (2026-12-14T14:00+00:00)",
+   "蘇伊士彼特捷德 @ ZED足球會 (2026-12-14T15:00+00:00)",
+   "扎馬雷克 @ 索莫哈 (2026-12-14T15:00+00:00)",
+   "埃森萊爾埃羅克體育 @ 凡城體育 (2026-12-14T17:00+00:00)",
+   "克裡特島 OFI @ 基菲西亞 (2026-12-14T17:00+00:00)",
+   "貝西克塔斯 @ 加濟安泰普 (2026-12-14T17:00+00:00)",
+   "史塔熱舒夫 @ 格沃古夫英勇 (2026-12-14T17:00+00:00)",
+   "薩格勒布發電機 @ 薩格勒布火車頭 (2026-12-14T17:00+00:00)",
+   "卡米奧蒂薩 @ 帕福斯 (2026-12-14T17:00+00:00)",
+   "普洛耶什蒂石油 @ 加拉茨鋼鐵 (2026-12-14T17:30+00:00)",
+   "盧賓扎格列比 @ 格利維采皮亞斯特 (2026-12-14T18:00+00:00)",
+   "維澤拉 @ 本菲卡B隊 (2026-12-14T18:00+00:00)",
+   "布拉格斯巴達 @ 特普利采 (2026-12-14T18:00+00:00)",
+   "托雷恩斯 @ 費爾蓋拉斯 (2026-12-14T18:45+00:00)",
+   "FC安道爾 @ 埃登斯 (2026-12-14T19:30+00:00)",
+   "蒙彼利埃 @ 索肖-蒙貝利亞德 (2026-12-14T19:45+00:00)",
+   "布拉加 @ 本菲卡 (2026-12-14T20:15+00:00)",
+   "波圖B隊 @ 查韋斯 (2026-12-14T20:45+00:00)",
+   "布里斯本獅吼 @ 阿德雷德聯 (2026-12-15T08:30+00:00)",
+   "柏雷素爾 @ 大阪飛腳 (2026-12-16T10:00+00:00)",
+   "町田澤維亞 @ 鹿島鹿角 (2026-12-16T10:00+00:00)"
+  ],
+  "tw_games": 31,
+  "avg_overround": 0.2032,
+  "file": "2026-12-14-0800.json",
+  "unknown_teams": [],
+  "unknown_markets": {
+   "半/全場賽果": 31,
+   "[上半場]單雙": 31,
+   "第 1 球": 28,
+   "正確進球數": 22,
+   "總進球數": 22,
+   "得分較高半場": 22,
+   "[上半場]正確進球數": 22,
+   "正確比數": 22,
+   "[角球數]不讓分": 12,
+   "[上半場]正確比數": 11,
+   "[角球數]大小 9.5": 8
+  },
+  "pregame": {
+   "due": 0,
+   "refreshed": 0
+  },
+  "values_added": 0
+ }
+}
