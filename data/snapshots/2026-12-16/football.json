@@ -1,0 +1,669 @@
+{
+ "generated_at": "2026-12-16T06:02:51+00:00",
+ "date": "2026-12-16",
+ "credits_remaining": 260,
+ "odds_markets": [
+  "h2h"
+ ],
+ "competitions": [
+  {
+   "code": "PL",
+   "name": "英超",
+   "model": {
+    "n_matches": 910,
+    "n_teams": 25,
+    "home_advantage": 0.206,
+    "rho": -0.116,
+    "as_of": "2026-12-16"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "burnley",
+     "leicester",
+     "southampton",
+     "west ham",
+     "wolves"
+    ]
+   }
+  },
+  {
+   "code": "PD",
+   "name": "西甲",
+   "model": {
+    "n_matches": 923,
+    "n_teams": 26,
+    "home_advantage": 0.164,
+    "rho": -0.127,
+    "as_of": "2026-12-16"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "girona",
+     "las palmas",
+     "leganes",
+     "mallorca",
+     "oviedo",
+     "valladolid"
+    ]
+   }
+  },
+  {
+   "code": "BL1",
+   "name": "德甲",
+   "model": {
+    "n_matches": 729,
+    "n_teams": 23,
+    "home_advantage": 0.305,
+    "rho": -0.022,
+    "as_of": "2026-12-16"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "BL1",
+     "competition_name": "德甲",
+     "match_id": 565894,
+     "kickoff_utc": "2026-12-18T19:30:00+00:00",
+     "kickoff_local": "12/19 (週六) 03:30",
+     "matchday": 14,
+     "home": "FC Bayern München",
+     "away": "SV Werder Bremen",
+     "home_key": "bayern munich",
+     "away_key": "werder bremen",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 729,
+      "home_matches": 81,
+      "away_matches": 81,
+      "n_teams": 23,
+      "lambda_home": 3.16,
+      "mu_away": 0.9,
+      "p_home": 0.8113,
+      "p_draw": 0.1169,
+      "p_away": 0.0718,
+      "over25": 0.7708,
+      "most_likely": "3-0（9%）",
+      "home_attack_rank": 1,
+      "home_defence_rank": 2,
+      "away_attack_rank": 12,
+      "away_defence_rank": 9,
+      "home_advantage": 0.305
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 4,
+       "played": 13,
+       "won": 7,
+       "drawn": 5,
+       "lost": 1,
+       "gf": 32,
+       "ga": 13,
+       "points": 26
+      },
+      "away": {
+       "position": 7,
+       "played": 13,
+       "won": 5,
+       "drawn": 4,
+       "lost": 4,
+       "gf": 25,
+       "ga": 23,
+       "points": 19
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-02-14",
+       "home": "werder bremen",
+       "away": "bayern munich",
+       "score": "0-3"
+      },
+      {
+       "date": "2025-09-26",
+       "home": "bayern munich",
+       "away": "werder bremen",
+       "score": "4-0"
+      },
+      {
+       "date": "2025-02-07",
+       "home": "bayern munich",
+       "away": "werder bremen",
+       "score": "3-0"
+      },
+      {
+       "date": "2024-09-21",
+       "home": "werder bremen",
+       "away": "bayern munich",
+       "score": "0-5"
+      }
+     ],
+     "market": {
+      "books": 22,
+      "h2h": {
+       "home": {
+        "fair": 0.7422,
+        "fair_odds": 1.35,
+        "best": 1.36,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.1457,
+        "fair_odds": 6.86,
+        "best": 6.6,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.1121,
+        "fair_odds": 8.92,
+        "best": 8.8,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-16T06:02+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0691,
+      "draw": -0.0288,
+      "away": -0.0403
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1018",
+      "home_zh": "拜仁慕尼黑",
+      "away_zh": "文達不來梅",
+      "captured_at": "2026-12-16T08:00+08:00",
+      "fair_at": "2026-12-16T14:02+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.23,
+        "fair_odds": 1.35,
+        "fair_prob": 0.7422,
+        "ev": -0.0871
+       },
+       "draw": {
+        "price": 4.75,
+        "fair_odds": 6.86,
+        "fair_prob": 0.1457,
+        "ev": -0.3079
+       },
+       "away": {
+        "price": 5.65,
+        "fair_odds": 8.92,
+        "fair_prob": 0.1121,
+        "ev": -0.3666
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3514833.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 3:0": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "拜仁慕尼黑 大小 2.5": 1,
+       "文達不來梅 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "bochum",
+     "heidenheim",
+     "holstein kiel",
+     "st pauli",
+     "wolfsburg"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "SA",
+   "name": "義甲",
+   "model": {
+    "n_matches": 910,
+    "n_teams": 24,
+    "home_advantage": 0.185,
+    "rho": 0.107,
+    "as_of": "2026-12-16"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "SA",
+     "competition_name": "義甲",
+     "match_id": 558482,
+     "kickoff_utc": "2026-12-18T17:30:00+00:00",
+     "kickoff_local": "12/19 (週六) 01:30",
+     "matchday": 16,
+     "home": "Frosinone Calcio",
+     "away": "SS Lazio",
+     "home_key": "frosinone",
+     "away_key": "lazio",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 910,
+      "home_matches": 15,
+      "away_matches": 91,
+      "n_teams": 24,
+      "lambda_home": 1.99,
+      "mu_away": 2.41,
+      "p_home": 0.3338,
+      "p_draw": 0.1806,
+      "p_away": 0.4856,
+      "over25": 0.8151,
+      "most_likely": "1-2（7%）",
+      "home_attack_rank": 2,
+      "home_defence_rank": 23,
+      "away_attack_rank": 4,
+      "away_defence_rank": 5,
+      "home_advantage": 0.185
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 6,
+       "played": 15,
+       "won": 8,
+       "drawn": 3,
+       "lost": 4,
+       "gf": 35,
+       "ga": 26,
+       "points": 27
+      },
+      "away": {
+       "position": 1,
+       "played": 15,
+       "won": 12,
+       "drawn": 3,
+       "lost": 0,
+       "gf": 34,
+       "ga": 13,
+       "points": 39
+      }
+     },
+     "h2h": [],
+     "market": {
+      "books": 25,
+      "h2h": {
+       "home": {
+        "fair": 0.3291,
+        "fair_odds": 3.04,
+        "best": 3.04,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2418,
+        "fair_odds": 4.14,
+        "best": 4.1,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.4292,
+        "fair_odds": 2.33,
+        "best": 2.33,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-16T06:02+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0047,
+      "draw": -0.0612,
+      "away": 0.0564
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1008",
+      "home_zh": "弗羅西諾內",
+      "away_zh": "拉齊歐",
+      "captured_at": "2026-12-16T08:00+08:00",
+      "fair_at": "2026-12-16T14:02+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 2.5,
+        "fair_odds": 3.04,
+        "fair_prob": 0.3291,
+        "ev": -0.1773
+       },
+       "draw": {
+        "price": 3.35,
+        "fair_odds": 4.14,
+        "fair_prob": 0.2418,
+        "ev": -0.19
+       },
+       "away": {
+        "price": 2.0,
+        "fair_odds": 2.33,
+        "fair_prob": 0.4292,
+        "ev": -0.1416
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3514810.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "讓分 0:2": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "弗羅西諾內 大小 1.5": 1,
+       "拉齊歐 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    },
+    {
+     "sport": "football",
+     "competition": "SA",
+     "competition_name": "義甲",
+     "match_id": 558486,
+     "kickoff_utc": "2026-12-18T19:45:00+00:00",
+     "kickoff_local": "12/19 (週六) 03:45",
+     "matchday": 16,
+     "home": "US Lecce",
+     "away": "FC Internazionale Milano",
+     "home_key": "lecce",
+     "away_key": "inter",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 910,
+      "home_matches": 91,
+      "away_matches": 91,
+      "n_teams": 24,
+      "lambda_home": 0.99,
+      "mu_away": 2.82,
+      "p_home": 0.1115,
+      "p_draw": 0.13,
+      "p_away": 0.7585,
+      "over25": 0.7332,
+      "most_likely": "0-2（9%）",
+      "home_attack_rank": 18,
+      "home_defence_rank": 16,
+      "away_attack_rank": 1,
+      "away_defence_rank": 11,
+      "home_advantage": 0.185
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 15,
+       "played": 15,
+       "won": 4,
+       "drawn": 1,
+       "lost": 10,
+       "gf": 14,
+       "ga": 28,
+       "points": 13
+      },
+      "away": {
+       "position": 2,
+       "played": 15,
+       "won": 10,
+       "drawn": 4,
+       "lost": 1,
+       "gf": 43,
+       "ga": 24,
+       "points": 34
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-02-21",
+       "home": "lecce",
+       "away": "inter",
+       "score": "0-2"
+      },
+      {
+       "date": "2026-01-14",
+       "home": "inter",
+       "away": "lecce",
+       "score": "1-0"
+      },
+      {
+       "date": "2025-01-26",
+       "home": "lecce",
+       "away": "inter",
+       "score": "0-4"
+      },
+      {
+       "date": "2024-08-24",
+       "home": "inter",
+       "away": "lecce",
+       "score": "2-0"
+      }
+     ],
+     "market": {
+      "books": 24,
+      "h2h": {
+       "home": {
+        "fair": 0.0939,
+        "fair_odds": 10.65,
+        "best": 10.0,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.1455,
+        "fair_odds": 6.87,
+        "best": 6.6,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.7606,
+        "fair_odds": 1.31,
+        "best": 1.34,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-16T06:02+00:00"
+      },
+      "totals": null,
+      "spread": null
+     },
+     "edges": {
+      "home": 0.0176,
+      "draw": -0.0155,
+      "away": -0.0021
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1024",
+      "home_zh": "萊切",
+      "away_zh": "國際米蘭",
+      "captured_at": "2026-12-16T08:00+08:00",
+      "fair_at": "2026-12-16T14:02+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 6.5,
+        "fair_odds": 10.65,
+        "fair_prob": 0.0939,
+        "ev": -0.3897
+       },
+       "draw": {
+        "price": 4.6,
+        "fair_odds": 6.87,
+        "fair_prob": 0.1455,
+        "ev": -0.3307
+       },
+       "away": {
+        "price": 1.21,
+        "fair_odds": 1.31,
+        "fair_prob": 0.7606,
+        "ev": -0.0797
+       }
+      },
+      "totals": null,
+      "spread": null,
+      "values": [],
+      "id": "3514836.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 0:1": 1,
+       "讓分 0:2": 1,
+       "讓分 0:3": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "萊切 大小 0.5": 1,
+       "國際米蘭 大小 2.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1
+      },
+      "derived": []
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "cremonese",
+     "empoli",
+     "pisa",
+     "verona"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "FL1",
+   "name": "法甲",
+   "model": {
+    "n_matches": 738,
+    "n_teams": 23,
+    "home_advantage": 0.189,
+    "rho": 0.015,
+    "as_of": "2026-12-16"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "metz",
+     "montpellier",
+     "nantes",
+     "reims",
+     "saint etienne"
+    ]
+   }
+  },
+  {
+   "code": "CL",
+   "name": "歐冠",
+   "model": null,
+   "cards": [],
+   "signals": [],
+   "name_check": {}
+  }
+ ],
+ "tw_report": {
+  "matched": 3,
+  "unmatched_cards": [],
+  "unmatched_games": [
+   "馬都拉聯 @ 佩斯查雅加達 (2026-12-16T08:30+00:00)",
+   "柏雷素爾 @ 大阪飛腳 (2026-12-16T10:00+00:00)",
+   "町田澤維亞 @ 鹿島鹿角 (2026-12-16T10:00+00:00)",
+   "峴港SHB @ 乂安藍江 (2026-12-16T11:00+00:00)",
+   "北寧 @ 南定 (2026-12-16T11:00+00:00)",
+   "國際喀什 @ 清奈 (2026-12-16T11:30+00:00)",
+   "奧蘭多海盜 @ 理查茲灣 (2026-12-16T13:30+00:00)",
+   "德里體育 @ 奧里薩邦 (2026-12-16T14:00+00:00)",
+   "阿爾科盧德 @ 阿爾法特 (2026-12-16T14:30+00:00)",
+   "尼奧姆 @ 阿爾沙巴布利雅德 (2026-12-16T14:45+00:00)",
+   "現代體育 @ 阿拉伯承包商 (2026-12-16T15:00+00:00)",
+   "阿爾納斯爾 @ 阿爾費哈 (2026-12-16T16:00+00:00)",
+   "金箭 @ 波羅克瓦尼城 (2026-12-16T16:00+00:00)",
+   "AEK雅典 @ 阿特羅米托斯 (2026-12-16T17:00+00:00)",
+   "斯塞新波貢 @ 喬治羅尼亞 (2026-12-16T19:00+00:00)",
+   "桑德蘭 @ 水晶宮 (2026-12-16T19:30+00:00)",
+   "佛倫提那 @ 拿坡里 (2026-12-16T20:00+00:00)",
+   "伯恩茅斯 @ 利物浦 (2026-12-16T20:00+00:00)",
+   "伯斯光榮 @ 雪梨FC (2026-12-18T08:40+00:00)",
+   "荷爾斯坦基爾 @ 科特布斯 (2026-12-18T17:30+00:00)",
+   "奧斯納布呂克 @ 紐倫堡 (2026-12-18T17:30+00:00)",
+   "威廉二世 @ 泰爾斯塔 (2026-12-18T19:00+00:00)",
+   "克雷莫內斯 @ 維羅納 (2026-12-18T19:30+00:00)",
+   "雪菲爾德聯 @ 西布朗維奇 (2026-12-18T20:00+00:00)"
+  ],
+  "tw_games": 27,
+  "avg_overround": 0.1989,
+  "file": "2026-12-16-0800.json",
+  "unknown_teams": [],
+  "unknown_markets": {
+   "半/全場賽果": 26,
+   "[上半場]單雙": 26,
+   "第 1 球": 25,
+   "正確進球數": 21,
+   "總進球數": 21,
+   "得分較高半場": 21,
+   "[上半場]正確進球數": 21,
+   "正確比數": 21,
+   "[角球數]不讓分": 18,
+   "[上半場]正確比數": 11,
+   "[角球數]大小 9.5": 9,
+   "[角球數]大小 10.5": 8
+  },
+  "pregame": {
+   "due": 0,
+   "refreshed": 0
+  },
+  "values_added": 0
+ }
+}
