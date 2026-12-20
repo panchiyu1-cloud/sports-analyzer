@@ -1,0 +1,360 @@
+{# Keep the pre-window study, calibrated estimates and later quotes in separate cohorts. #}
+<style>
+#v19 .lede{max-width:none}
+#v19 .modes19{display:flex;gap:6px;margin-bottom:12px}
+#v19 .modes19 button{flex:1;padding:7px 2px;font-size:.92rem;font-weight:650}
+#v19 .lead19{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:20px;align-items:center}
+#v19 .twin19{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+#v19 .twin19>div{padding:12px 14px;background:#091c32;border-radius:12px;border:1px solid #2b4d70}
+#v19 .twin19 b{display:block;font-size:clamp(1.32rem,3.3vw,1.9rem);line-height:1.42;letter-spacing:-.022em}
+#v19 .twin19 .num19{font-weight:650;font-size:.94rem}
+#v19 .twin19 small{font-size:.82rem}
+#v19 .key19{color:var(--aqua)}
+#v19 .legend19{display:flex;gap:6px 16px;font-size:.85rem;flex-wrap:wrap;align-items:center;margin:7px 0}
+#v19 .legend19 span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:2px;margin-right:6px}
+#v19 .right19{color:#b2c8ff}
+#v19 .years19{display:grid;gap:2px}
+#v19 .yr19{display:grid;grid-template-columns:39px minmax(55px,1fr) 62px 62px;gap:10px;align-items:center;font-size:.88rem;border-top:1px solid #214362;padding:6px 0;text-align:right}
+#v19 button.yr19{width:100%;background:transparent;border:0;border-top:1px solid #31516b;border-radius:0;font-size:.85rem;padding:6px 0;min-height:37px}
+#v19 button.yr19:hover{background:#143554}
+#v19 .yr19>span:first-child{text-align:left}
+#v19 .yr19 .rail{height:6px;margin:4px 0;background:#1b3956;border-radius:3px}
+#v19 .yr19 .rail i{background:var(--aqua);border-radius:3px}
+#v19 .yr19 .rail:last-child i{background:#b2c8ff}
+#v19 .sub19{font-size:.88rem;color:#c1d4e9}
+#v19 .big19{font-weight:760;line-height:1.35;letter-spacing:.01em;font-size:clamp(1.28rem,4vw,1.85rem);margin:7px 0}
+#v19 .line h2{flex:1 0 min(156px,100%)}
+#v19 .controls label{display:flex;align-items:center;gap:10px;color:var(--dim);min-width:0;flex:1 1 auto}
+#v19 .controls select{flex:1;min-width:0;font-size:1rem}
+#v19 .pill19{font-size:.86rem;padding:3px 10px;border-radius:10px;background:#092543;color:#afcced}
+#v19 .line19{border-top:1px solid #2b4966;padding:11px 0}
+#v19 .row19{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+#v19 details{overflow-wrap:anywhere}
+#v19 .line19:first-child{border-top:none}
+#v19 .chart19 b{color:#dceeff}
+#v19 .compare19{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+#v19 .compare19 div{padding:12px;background:#081c33;border-radius:11px}
+#v19 .compare19 strong{display:block;font-size:1.25rem}
+#v19 .box19{padding:12px 14px;background:#081d33;border:1px solid #30516b;border-radius:12px;margin-top:12px}
+#v19 .legend19 i{width:1px;height:.9rem;background:#4e6785}
+#v19 button:focus-visible,#v19 select:focus-visible{outline:2px solid var(--aqua)}
+#v19 .mini19{font-size:.87rem;padding:6px 11px}
+@media(max-width:820px){
+ #v19 .lead19{grid-template-columns:minmax(0,1fr);gap:14px}
+ #v19 .controls label{flex-basis:100%;white-space:nowrap;font-size:.92rem}
+ #v19 .twin19>div{padding:10px 11px}
+ #v19 .band{padding:12px}
+ #v19 .yr19{gap:7px;font-size:.84rem;grid-template-columns:37px minmax(30px,1fr) 55px 55px}
+ #v19 .compare19 div{padding:8px}
+ #v19 .compare19 strong{font-size:1.02rem}
+ #v19 .compare19 small{font-size:.78rem}
+ #v19 .compare19{gap:5px}
+ #v19 .lede{font-size:.92rem}
+ #v19 .big19{font-size:1.25rem}
+ #v19 .controls select{padding:9px 4px}
+}
+</style>
+<section id="v19" class="f15 lab16 tabpanel active" role="tabpanel">
+ <div class="modes19">
+  <button aria-controls="back19" aria-pressed="true" type="button">逐年回測</button>
+  <button aria-controls="calibration19" aria-pressed="false" type="button">機率校準</button>
+  <button aria-controls="forward19" aria-pressed="false" type="button">2027 追蹤</button>
+ </div>
+ <div id="back19">
+ {% if t19_study %}
+  <div class="plate board lead19">
+   <div>
+    <div class="line"><span class="eyebrow">MLB　/　弱隊 +1.5</span><span class="chip15 n">觀察中</span></div>
+    <h2 class="big19">76.47% 能跨季重現嗎？</h2>
+    <p class="lede">2021 到 2025 年，反向組每年的命中率都低於兩項全過組。2026 年才反超，暫時保留原 C 組規則。</p>
+    <div class="twin19" id="recap19"></div>
+    <p class="n15" style="margin-top:10px">C 組要求先發修正 FIP 較低、關鍵牛棚負荷較輕。反向組仍選同一支弱隊，限近期先發與守分資料都齊全，且至少一項未過。</p>
+   </div>
+   <div class="band chart19">
+    <div class="row19"><b>各年命中率</b><span class="pill19">0–100%</span></div>
+    <div class="legend19"><span class="key19">反向組</span><span class="right19">兩項全過組</span></div>
+    <div class="years19" id="years19"></div>
+    <small>2026 主樣本排除 7/28 至 8/5。點選年份可查看當季比較。</small>
+   </div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>比較四個研究問題</h2><button class="mini19" id="save19" type="button">匯出全部 CSV</button></div>
+   <div class="controls">
+    <label>期間<select id="period19">
+     <option value="pooled">2024–26 · 三季合計</option>
+     <option value="prior">2021–25 · 前五季</option>
+     <option value="archive">2021–26 · 六季合計</option>
+     {% for year in range(2026,2020,-1) %}<option value="{{ year }}">{{ year }}{{ ' · 主樣本' if year==2026 else '' }}</option>{% endfor %}
+     <option value="full">2026 全季 · 含重疊時段</option>
+    </select></label>
+    <label>條件<select id="rule19">
+     <option value="reverse">C · 反向組</option><option value="complete">C · 資料完整</option>
+     <option value="drop">A · 受讓機率下降</option><option value="edge">A · 校準後預估報酬 ≥ 3%</option>
+    </select></label>
+   </div>
+   <p class="sub19" id="meaning19"></p>
+   <div id="outcome19" aria-live="polite"></div>
+   <div class="scroll15"><table id="metrics19"><thead><tr><th>分組</th><th>命中 / 場次</th><th>平均賠率</th><th>市場預期</th><th>最大回撤</th><th>最長連敗</th></tr></thead><tbody></tbody></table></div>
+   <p class="n15">表格可左右滑動。命中指弱隊勝或只輸一分。每場投入一單位，用該場受讓收盤價結算。最大回撤為累計損益從高點到後續低點的最大落差，單位與投入相同。</p>
+   <div id="evidence19" class="box19"></div>
+   <details><summary>檢定方法與樣本限制</summary>
+    <p class="n15">只有 2024–26 三季合計做四項探索性比較。每邊至少 50 場、30 個比賽日、命中與未中各 10 場。以官方比賽日分群，做雙尾 t 近似。命中率差、ROI 差、觀察組 ROI 對零三個問題各用 Holm 校正四項。95% 區間是未校正的單項估計。2026 的 51 場是在檢視過賽果後才注意到，整體資料不能視為全新盲測。</p>
+    <p class="n15">六季共 3,627 場。除選擇 2026 全季外，跨季及 2026 主樣本均排除曾另外分析的 26 場。舊期至 2025/8/16 使用多家盤口篩選後的一家，之後為 ESPN 資料中的 ESPN BET 與 2026 DraftKings。歷史收盤及實際先發名單無法證明賽前十分鐘可取得。缺價、換熱門方或缺資料不當作未過。</p>
+   </details>
+  </div>
+  <div class="plate">
+   <div class="label">額外核對 · 固定歷史期間</div>
+   <h2>換成更相近的比賽，再比一次</h2>
+   <details><summary>2026 年資料完整的 C 組，為什麼會從正轉負？</summary>
+    <p class="sub19">76 場資料完整組的 ROI 為 +4.82%。限縮到同年月、賠率落在同一個 0.10 區間且有缺漏組可比的 69 場，ROI 降為 +0.25%。再依兩組合計的月份與賠率分布加權，完整組為 −1.36%，缺漏組為 −21.24%。</p>
+    <p class="n15">8 個可比較區間中有 3 個區間的一方只有一場，這項估計很容易變動。23 場缺資料的比賽中，有 19 場的先發在回看期內未滿五次先發。</p>
+   </details>
+   <details><summary>2024–26 年受讓機率下跌後，市場低估弱隊了嗎？</summary>
+    <p class="sub19">37 場受讓機率下降至少 2 個百分點，命中率 56.76%，ROI −11.25%。找同年、同一家、收盤機率差不超過 0.5 個百分點的最近對照，加權命中率為 58.48%，ROI −8.40%。結果未支持低估假設。</p>
+    <p class="n15">只觀察收盤 G 已達標的比賽，無法代表所有開盤機會。舊版 G 也包含熱門獨贏機率，與本次只看受讓機率的條件不同。</p>
+   </details>
+  </div>
+  <div class="plate">
+   <div class="label">原始對照 · 與上方期間同步</div>
+   <h2>先發與牛棚條件的表現</h2>
+   <div id="control19"></div>
+   <p class="n15">A 為收盤 G ≤ −6 個百分點的弱隊方向。C 沿用既有球員資格。C 的未過組只包含有資料可判定的場次。</p>
+   <div class="modes"><a href="#v18" data-open15="v18">查看 P、H 定義與四窗盤口</a><a href="#v16" data-open15="v16">原版五組追蹤</a></div>
+   {{ credit() }}
+  </div>
+ {% else %}<div class="plate">目前無法讀取歷史彙總。<a href="#v18" data-open15="v18">查看原版受讓研究</a></div>{% endif %}
+ </div>
+ <div id="calibration19" hidden>
+  <div class="plate board">
+   <div class="eyebrow">同一批比賽　/　逐年預測</div>
+   <h2 class="big19">模型說七成，實際中幾場？</h2>
+   <p class="lede">四種方法只比較都有預測的場次。用前幾季的結果修正下一季的 Monte Carlo 機率，每年開始前固定參數。</p>
+   <div class="controls"><label>期間<select id="calPeriod19"><option value="pooled">2024–26 · 三季合計</option><option value="2026">2026 主樣本</option><option value="2025">2025</option><option value="2024">2024</option><option value="full">2026 全季</option></select></label>
+    <button type="button" id="saveCal19">匯出分段 CSV</button></div>
+   <div id="calSummary19"></div>
+   <div class="scroll15"><table id="scores19"><thead><tr><th>方法</th><th>平均預測</th><th>Brier</th><th>對數損失</th><th>預測減實際</th></tr></thead><tbody></tbody></table></div>
+   <p class="n15">Brier 是逐場機率與 0 或 1 賽果之差的平方平均。對數損失對過度自信的錯誤扣分較重。兩者越低越好，與投注報酬分開評估。</p>
+   <div id="calChange19" class="hint16"></div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>分段核對</h2><select aria-label="預測方法" id="prob19"><option value="mc_prob">原始 Monte Carlo</option><option value="cal19">校準後 MC</option><option value="fair">市場去水</option><option value="model_e">E 投打混合模型</option></select></div>
+   <div class="legend19"><span class="key19">平均預測</span><span class="right19">實際命中</span></div>
+   <div id="bins19"></div>
+   <p class="n15">分段含下限、不含上限，省略無樣本的區間。場次很少的分段容易隨個別賽果波動。</p>
+   <details><summary>查看每年使用的資料與參數</summary>
+    <div class="scroll15"><table id="fits19"><thead><tr><th>預測年</th><th>訓練至</th><th>樣本</th><th>截距</th><th>斜率</th></tr></thead><tbody></tbody></table></div>
+    <p class="n15">用邏輯迴歸調整模擬機率。斜率接近零時，高低預測會集中到相近的機率，未必更能區分場次。2021–23 為第一輪校準和 E 模型的訓練期。原 MC 使用各場既有的歷史預測。2027 年只用截至 2026 全季的固定參數作觀察。</p>
+   </details>
+  </div>
+ </div>
+ <div id="forward19" hidden>
+  <div class="plate board">
+   <div class="line"><div class="eyebrow">2027　/　新賽季觀察</div><span class="chip15 n">不更動正式規則</span></div>
+   <h2 class="big19">用新比賽檢驗四個假設</h2>
+   <p class="lede">沿用兩輪同向的弱隊 +1.5 與原本的賽果核對。四窗實驗另需同一家業者、四次皆有當窗新價。其他條件用後窗國際最佳報價。每場模擬一單位。</p>
+   <div id="watch19"></div>
+   <div class="modes"><a href="#v18" data-open15="v18">四窗資料與缺漏</a><a href="#v17" data-open15="v17">賽後診斷</a></div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>逐場紀錄</h2><button id="saveLive19" type="button">匯出紀錄 CSV</button></div>
+   <div id="log19" class="details16"></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{
+'use strict';
+const history19={{ t19_study|tojson }},live={{ t19_games|tojson }};
+const periods=history19.periods||{}, $=id=>document.getElementById(id),valid=Number.isFinite;
+const keys=['reverse','complete','drop','edge'];
+const title={reverse:'C 反向組',complete:'C 資料完整',drop:'受讓機率下降',edge:'預估報酬達 3%'};
+const pair={reverse:['反向組','全過組'],complete:['資料齊全','有缺漏'],drop:['降幅達標','其餘場次'],edge:['達 3%','低於 3%']};
+const meanings={
+ reverse:'C 組中，先發與守分兩項都能判定時，將至少一項未過的比賽跟兩項都通過的比賽相比。缺一項就排除。',
+ complete:'將 C 組中先發與守分資料都齊全的場次，跟至少缺一項的場次相比。缺資料可能跟季初或投手資歷有關。',
+ drop:'限 A 組同一家、熱門方與讓分方向一致。看弱隊 +1.5 的去水機率從開盤到收盤下跌至少 2 個百分點後，實際命中率是否超過收盤預期。',
+ edge:'限 A 組有年度校準機率者。將校準機率乘上十進位賠率再減一，觀察預估報酬達 3% 的場次。訓練期不計成績。'
+};
+const models={fair:'市場去水',mc_prob:'原始 MC',cal19:'校準後 MC',model_e:'E 混合'};
+const fmt=(x,k=2)=>valid(x)?x.toFixed(k):'—';
+const pc=(x,sign=false)=>valid(x)?(sign&&x>0?'+':'')+fmt(100*x)+'%':'—';
+const pp=x=>valid(x)?pc(x,true).slice(0,-1):'—';
+const cls=x=>x>0?'up':x<0?'down':'';
+const wins=r=>r.n?r.wins+' / '+r.n:'—';
+const interval=v=>v?pc(v[0],true)+' 至 '+pc(v[1],true):'—';
+function el(p,type,t='',c=''){const a=document.createElement(type);a.textContent=t;a.className=c;p.append(a);return a}
+function reset(id){const p=$(id);p.replaceChildren();return p}
+function table(id){const b=$(id).tBodies[0];b.replaceChildren();return b}
+function row(b,cells){const tr=b.insertRow();for(const c of cells)tr.insertCell().textContent=c;return tr}
+function exportCSV(name,rows){
+ const quote=v=>{let s=String(v??'').trim();if(/^[=+@-]/.test(s)&&!/^[-+]?\d+(\.\d+)?%?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const data=rows.map(r=>r.map(quote).join(',')).join('\r\n');
+ const u=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=u;link.download='T10_v19_'+name+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+const buttons=document.querySelectorAll('#v19 .modes19 button');
+for(const b of buttons)b.onclick=()=>{
+ for(const t of buttons){$(t.getAttribute('aria-controls')).hidden=t!==b;t.setAttribute('aria-pressed',String(t===b))}
+};
+function bars(target,x,y){
+ const p=el(target,'div');p.setAttribute('aria-hidden','true');
+ for(const v of [x,y]){const rail=el(p,'div','','rail');el(rail,'i').style.width=(v*100)+'%'}
+}
+function overview(){
+ const box=reset('recap19');
+ for(const [key,name] of [['prior','2021–25'],['2026','2026 主樣本']]){
+  const r=periods[key].rows[0].yes,div=el(box,'div');
+  el(div,'small',name+' · 反向組');el(div,'b',pc(r.hit));
+  el(div,'small',wins(r)+' 命中');el(div,'div','ROI '+pc(r.roi,true),'num19 '+cls(r.roi));
+ }
+ const chart=reset('years19');
+ for(let year=2021;year<=2026;year++){
+  const r=periods[year].rows[0];
+  const line=el(chart,'button','','yr19');line.type='button';
+  line.setAttribute('aria-label',year+' 年，反向組 '+wins(r.yes)+'，兩項全過組 '+wins(r.no)+'。查看比較');
+  el(line,'span',year);bars(line,r.yes.hit,r.no.hit);el(line,'span',pc(r.yes.hit),'key19');el(line,'span',pc(r.no.hit),'right19');
+  line.onclick=()=>{$('rule19').value='reverse';$('period19').value=String(year);renderStudy();$('period19').scrollIntoView({block:'center'})};
+ }
+}
+function tiles(p,values){
+ const grid=el(p,'div','','compare19');
+ for(const [label,s] of values){
+  const tile=el(grid,'div');el(tile,'small',label);el(tile,'strong',pc(s.hit));el(tile,'small',wins(s));
+  el(tile,'small','ROI');el(tile,'b',pc(s.roi,true),cls(s.roi));
+ }
+}
+function renderStudy(){
+ const period=$('period19').value,key=$('rule19').value,p=periods[period],r=p.rows.find(a=>a.rule===key);
+ const all=key==='reverse'||key==='complete'?p.C:p.all;
+ const main=reset('outcome19'),ev=reset('evidence19'),stats=table('metrics19');
+ $('meaning19').textContent=meanings[key];
+ const groups=[[pair[key][0],r.yes],[pair[key][1],r.no],['合計',r.base]];
+ if(r.base.n){
+  tiles(main,groups);
+  el(main,'small',all.n+' 場中可比較 '+r.base.n+' 場，未納入 '+r.missing+' 場。觀察組相對對照組，命中率差 '+pp(r.hit_gap.value)+' 個百分點，ROI 差 '+pp(r.roi_gap.value)+' 個百分點。');
+  for(const [name,s] of groups)row(stats,[name,wins(s),fmt(s.price,3),pc(s.fair),fmt(s.dd),s.streak??'—']);
+  if(key==='drop'){
+   const s=r.yes,z=p.C_drop.yes;
+   el(main,'div','降幅達標組的平均預期由 '+pc(s.open_fair)+' 降至 '+pc(s.fair)+'，實際命中率 '+pc(s.hit)+'。','hint16');
+   el(main,'small','其中同時通過 C 組的場次為 '+z.n+' 場'+(z.n?'，命中 '+z.wins+' 場':'')+'。此交集只列場數，不用小樣本選規則。');
+  }
+  if(key==='edge'&&['prior','archive'].includes(period))el(main,'small','這項條件僅自 2024 年起有預測，未納入數含訓練期。','warm');
+  if(period==='pooled'&&valid(r.hit_gap.holm)){
+   el(ev,'strong','三季合計 · '+pair[key][0]+'的 ROI 95% 區間');
+   el(ev,'div',interval(r.return.ci),'warn16');
+   el(ev,'small','校正後 p 值　命中率差 '+fmt(r.hit_gap.holm,3)+'　ROI 差 '+fmt(r.roi_gap.holm,3)+'　觀察組 ROI 對零 '+fmt(r.return.holm,3)+'。未達 0.05 顯著門檻。');
+  }else{
+   el(ev,'strong',period==='pooled'?'觀察組未滿檢定門檻':'此期間只看描述統計','warn16');
+   el(ev,'small',period==='pooled'?'樣本數過少，無法由這組結果判斷市場反應過度。':'各年使用同一套條件。比較結論請切回 2024–26 三季合計。');
+  }
+ }else{
+  el(main,'p','這段時間只用來訓練，沒有可驗證的校準後預測。','hint16');
+  el(ev,'small','請切換到 2024 年以後。');
+ }
+ $('metrics19').parentElement.hidden=!r.base.n;
+ const control=reset('control19');
+ tiles(control,[['A 全體',p.all],['C 通過',p.C],['C 未過',p.c_no]]);
+ el(control,'small','無法判定 C 的有 '+p.missing_c+' 場。'+(p.c_interval?'C 組 ROI 單項 95% 區間為 '+interval(p.c_interval)+'。':''));
+}
+function exportStudy(){
+ const fields=['n','dates','wins','hit','roi','net','price','fair','residual','dd','streak'];
+ const tests=['hit_gap','roi_gap','return'];
+ let data=[['period','rule','group','not_included',...fields,...tests.flatMap(k=>[k,k+'_low',k+'_high',k+'_p',k+'_holm'])]];
+ for(const [period,p] of Object.entries(periods)){
+  for(const r of p.rows)for(const key of ['base','yes','no']){
+   data.push([period,title[r.rule],key==='base'?'可比較合計':pair[r.rule][key==='yes'?0:1],r.missing,...fields.map(f=>r[key][f]),...tests.flatMap(k=>[r[k].value,r[k].ci?.[0],r[k].ci?.[1],r[k].p,r[k].holm])]);
+  }
+ }
+ exportCSV('periods',data);
+}
+function calibration(){
+ const p=periods[$('calPeriod19').value],c=p.calibration,model=$('prob19').value;
+ const box=reset('calSummary19'),tbody=table('scores19'),list=reset('bins19');
+ el(box,'strong',wins(c)+' 命中 · 實際 '+pc(c.hit));
+ el(box,'small',p.all.n+' 場中有 '+c.n+' 場可做四種預測的同場比較。');
+ const high=c.rows.mc_prob.bins.find(b=>b.lo===0.7);
+ if(high)el(box,'div','原始 MC 預測 70% 到未滿 75% 的 '+high.n+' 場，平均預測 '+pc(high.expected)+'，實際中 '+high.wins+' 場（'+pc(high.observed)+'）。樣本少，請連同其他分段判讀。','box19');
+ for(const [k,label] of Object.entries(models)){
+  const r=c.rows[k],tr=row(tbody,[label,pc(r.expected),fmt(r.brier,5),fmt(r.logloss,5),pp(r.expected-c.hit)+' 點']);
+  if(k===model)tr.className='base15';
+ }
+ const gap=c.cal_minus_raw;
+ $('calChange19').textContent='校準後 Brier '+(gap.value<0?'減少 ':'增加 ')+fmt(Math.abs(gap.value),5)+'，與原始模擬的差值區間為 '+fmt(gap.ci[0],5)+' 至 '+fmt(gap.ci[1],5)+'。'+(gap.ci[0]<=0&&gap.ci[1]>=0?'區間跨過零，仍無法確定改善。':'')+' 這是同場、按日分群的單項 95% 區間。';
+ for(const r of c.rows[model].bins){
+  const div=el(list,'div','','line19'),head=el(div,'div','','row19');
+  el(head,'b',Math.round(100*r.lo)+'% 至 '+Math.round(100*r.hi)+'%');
+  el(head,'small',wins(r)+' 命中');
+  const line=el(div,'div','','yr19');line.style.gridTemplateColumns='1fr 68px 68px';
+  bars(line,r.expected,r.observed);el(line,'span',pc(r.expected),'key19');el(line,'span',pc(r.observed),'right19');
+ }
+}
+function setupCal(){
+ const fit=table('fits19');
+ for(const f of history19.fits)row(fit,[f.year,f.last,f.n,fmt(f.intercept,5),fmt(f.slope,5)]);
+ $('prob19').onchange=calibration;$('calPeriod19').onchange=calibration;
+ $('saveCal19').onclick=()=>{
+  const k=$('calPeriod19').value,d=periods[k].calibration;
+  const data=[['period','model','brier','logloss','from','until','games','hits','expected','observed']];
+  for(const [name,r] of Object.entries(d.rows))for(const b of r.bins)data.push([k,models[name],r.brier,r.logloss,b.lo,b.hi,b.n,b.wins,b.expected,b.observed]);
+  exportCSV('calibration_'+k,data);
+ };
+ calibration();
+}
+if(periods.pooled){
+ overview();renderStudy();setupCal();
+ $('save19').onclick=exportStudy;
+ $('period19').onchange=renderStudy;$('rule19').onchange=renderStudy;
+}else buttons[1].disabled=true;
+function forward(){
+ const watch=reset('watch19'),list=reset('log19'),save=$('saveLive19');
+ const final=live.filter(r=>typeof r.hit==='boolean');
+ save.disabled=live.length===0;
+ el(watch,'p','已鎖定 '+live.length+' 場　·　已核對終場 '+final.length+' 場','hint16');
+ if(!live.length){
+  el(watch,'small','等待 2027 年的實際報價和球員紀錄。未累積到有效賽果前，命中率和 ROI 留空。');
+  el(list,'small','目前沒有 2027 年的弱隊雙窗紀錄。');
+ }
+ function flag(r,k){
+  if(k==='drop')return r.drop19;
+  if(k==='edge')return valid(r.edge19)?r.edge19>=.03:null;
+  if(r.C!==true)return null;
+  return k==='reverse'?r.reverse:r.ready19;
+ }
+ function settle(rows,key){
+  const n=rows.length,wins=rows.filter(r=>r.hit).length;
+  const profit=rows.reduce((s,r)=>s+(r.hit?r[key]:0)-1,0);
+  return {n,wins,hit:n?wins/n:null,roi:n?profit/n:null};
+ }
+ for(const k of keys){
+  const price=k==='drop'?'price18':'intl_price',panel=el(watch,'div','','line19');
+  const available=live.filter(r=>typeof flag(r,k)==='boolean');
+  const done=available.filter(r=>typeof r.hit==='boolean'&&r[price]>1);
+  const label=k==='drop'?'四窗 · T−60 到後窗，受讓機率降至少 2 點':title[k];
+  el(panel,'strong',label);
+  el(panel,'small','可判定 '+available.length+' 場，已結算且有報價 '+done.length+' 場。');
+  if(done.length)tiles(panel,[[pair[k][0],settle(done.filter(r=>flag(r,k)),price)],[pair[k][1],settle(done.filter(r=>!flag(r,k)),price)],['合計',settle(done,price)]]);
+ }
+ const matched=final.filter(r=>[r.fair,r.mc_prob,r.cal19,r.prob].every(valid));
+ const board=el(watch,'div','','box19');el(board,'strong','四種預測都可評分的場次　'+matched.length);
+ if(matched.length)for(const [k,name] of Object.entries(models)){
+  const key=k==='model_e'?'prob':k;
+  el(board,'small',name+'　Brier '+fmt(matched.reduce((sum,r)=>sum+(r[key]-Number(r.hit))**2,0)/matched.length,5));
+ }
+ for(const r of live){
+  const card=el(list,'details','','line19');
+  el(card,'summary',r.local+'　'+r.team+' +1.5　'+(r.hit==null?'待結算':r.hit?'命中':'未中'));
+  el(card,'div',r.away+' @ '+r.home+'　'+(r.score||''));
+  el(card,'small','市場 '+pc(r.fair)+'　MC '+pc(r.mc_prob)+'　校準後 '+pc(r.cal19)+'　E '+pc(r.prob));
+  el(card,'small','國際後窗 '+fmt(r.intl_price,3)+'　校準後預估報酬 '+pc(r.edge19,true));
+  el(card,'small',r.C===true?(r.reverse==null?'C 通過，先發或守分資料不足':r.reverse?'C 通過，反向組':'C 通過，先發與守分皆過'):r.C===false?'C 未過':'缺 C 資料');
+  el(card,'small',r.drop19==null?r.why18||'同莊四窗不完整':r.book18+'　受讓機率變動 '+pp(r.delta_q19)+' 點，後窗報價 '+fmt(r.price18,3));
+  if(r.reasons18?.length)el(card,'small',r.reasons18.join(' · '),'warn16');
+ }
+ save.onclick=()=>{
+  const fields=['game_pk','kickoff_utc','local','home','away','team','first_at','intl_at','intl_book','intl_price','C','P','H','PH','ready19','reverse','fair','mc_prob','cal19','prob','edge19','delta_q19','drop19','book18','price18','score','hit','reasons18','why18'];
+  exportCSV('2027',[fields,...live.map(r=>fields.map(k=>r[k]))]);
+ };
+}
+forward();
+})();
+</script>

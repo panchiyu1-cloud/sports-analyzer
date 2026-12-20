@@ -36,7 +36,7 @@ from . import moves as moves_mod
 from . import notify, review_store, tw_ledger
 from . import sensor as sensor_mod
 from .analysis import fade as fade_mod
-from .analysis import flow18, pregame, review, t10_v14, t10_v15, t10_v16, t10_v17, t10_v18
+from .analysis import flow18, pregame, review, t10_v14, t10_v15, t10_v16, t10_v17, t10_v18, t10_v19
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
 from .analysis.mlb import g_value_block, t10_value_block
@@ -1405,7 +1405,25 @@ def render_latest() -> Path:
             history18 = json.loads(study18.read_text(encoding="utf8"))
     except (OSError, ValueError):
         log.exception("T-10 v1.8 replay unavailable")
+    live19, history19 = [], {}
+    study19 = DATA_DIR / "mlb19_study.json"
+    try:
+        if study19.is_file():
+            history19 = json.loads(study19.read_text(encoding="utf8"))
+            if history19.get("version") != "1.9.0":
+                raise ValueError("Unexpected v1.9 archive")
+    except (OSError, ValueError, AttributeError):
+        log.exception("T-10 v1.9 replay unavailable")
+        history19 = {}
+    try:
+        frozen = next((f for f in history19.get("fits", []) if f["year"] == 2027), {})
+        future = [r for r in live18 if str(r.get("kickoff_utc", "")).startswith("2027-")]
+        live19 = t10_v19.dashboard(future, paths18, frozen)
+    except Exception:
+        log.exception("T-10 v1.9 diagnostics unavailable. Retaining earlier versions.")
     site = Site(
+        t19_games=live19,
+        t19_study=history19,
         t18_games=live18,
         t18_paths=paths18,
         t18_study=history18,

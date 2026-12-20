@@ -105,6 +105,8 @@ class Site:
     t15_study: dict[str, Any] = field(default_factory=dict)
     t15_games: list[dict[str, Any]] = field(default_factory=list)
     t16_games: list[dict[str, Any]] = field(default_factory=list)
+    t19_games: list[dict[str, Any]] = field(default_factory=list)
+    t19_study: dict[str, Any] = field(default_factory=dict)
     t18_games: list[dict[str, Any]] = field(default_factory=list)
     t18_paths: list[dict[str, Any]] = field(default_factory=list)
     t18_study: dict[str, Any] = field(default_factory=dict)
@@ -893,7 +895,9 @@ def t10_page(site: Site, by_match: Mapping[tuple[str, str], list]) -> dict[str, 
     ]
     history = t10_history(site, by_match)
     return {
-        **_base(site, "t10", "T-10 v1.8 受讓研究與賽前追蹤"),
+        **_base(site, "t10", "T-10 v1.9 跨季驗證與機率校準"),
+        "t19_games": site.t19_games,
+        "t19_study": site.t19_study,
         "t18_games": site.t18_games,
         "t18_paths": site.t18_paths,
         "t18_study": site.t18_study,
