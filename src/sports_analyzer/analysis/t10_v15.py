@@ -93,7 +93,7 @@ def assess(quote: Row, raw: Row, coeff: Row, now: datetime) -> Row:
     return out
 
 
-def capture(folder: Path, cards: list[Row], at: datetime) -> None:
+def capture(folder: Path, cards: list[Row], at: datetime) -> list[tuple[Row, Row, Row]]:
     """Only fresh, in-window quotes trigger fetching. Price collection already finished."""
     due = []
     for c in cards:
@@ -103,7 +103,7 @@ def capture(folder: Path, cards: list[Row], at: datetime) -> None:
             if q and q["intl"]:
                 due.append((c, q))
     if not due:
-        return
+        return []
     path = folder / JOURNAL
     known = {(_key(r), r["phase"], r["intl_at"]) for r in _read(path)}
     pending = {}
@@ -112,18 +112,22 @@ def capture(folder: Path, cards: list[Row], at: datetime) -> None:
         if candidate not in known:
             pending[candidate] = (c, q)
     if not pending:
-        return
+        return []
     coeff = json.loads((DATA_DIR / "mlb15_model.json").read_text(encoding="utf8"))
     raw = players15.fetch_players([c for c, _ in pending.values()])
     rows = []
+    batch = []
     for _, q in pending.values():
         result = assess(q, raw.get(q["game_pk"], {}), coeff, _now())
+        if result["status"] == "ready":
+            batch.append((q, raw[q["game_pk"]], result))
         rows.append(
             json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
         )
     folder.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf8") as stream:
         stream.writelines(rows)
+    return batch
 
 
 def _names(r: Row) -> tuple:

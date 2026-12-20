@@ -22,7 +22,7 @@ Query = tuple[str, Row]
 SIDES = {"home": "主隊", "away": "客隊"}
 FEED = "https://statsapi.mlb.com/api/v1.1/game/{}/feed/live"
 FEED_FIELDS = (
-    "gamePk,metaData,timeStamp,gameData,game,pk,type,season,datetime,officialDate,dateTime,"
+    "gamePk,metaData,timeStamp,gameData,game,pk,type,season,venue,datetime,officialDate,dateTime,"
     "status,detailedState,teams,home,away,name,id,fullName,probablePitchers,liveData,plays,"
     "allPlays,pitchIndex,about,isComplete,linescore,scheduledInnings,boxscore,team,players,person,battingOrder,"
     "gameStatus,isSubstitute,isOnBench,pitchers"
@@ -223,6 +223,7 @@ def _roster(card: Row, feed: Row, result: Row) -> date:
         if team["name"] != card[side] or team["id"] != box["team"]["id"]:
             raise ValueError("team mismatch")
     result.update(
+        venue_id=(data.get("venue") or {}).get("id"),
         official_date=day.isoformat(),
         as_of=_days(day)[0],
         game_type=kind,
@@ -249,6 +250,7 @@ def _enrich(feed: Row, raw: dict[str, Row], day: date, result: Row) -> None:
     for side, label in SIDES.items():
         box = feed["liveData"]["boxscore"]["teams"][side]
         team = result[side]
+        team["team_id"] = box["team"]["id"]
         try:
             (pitcher,) = box["pitchers"]
             if pitcher != feed["gameData"]["probablePitchers"][side]["id"]:

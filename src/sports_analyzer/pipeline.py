@@ -35,7 +35,7 @@ from . import moves as moves_mod
 from . import notify, review_store, tw_ledger
 from . import sensor as sensor_mod
 from .analysis import fade as fade_mod
-from .analysis import pregame, review, t10_v14, t10_v15
+from .analysis import pregame, review, t10_v14, t10_v15, t10_v16, t10_v17
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
 from .analysis.mlb import g_value_block, t10_value_block
@@ -1206,6 +1206,22 @@ def run_review(
             "mlb",
         )
         report["mlb"] = {"due": len(mdue), "added": added, "settled": settled}
+    # Postgame only. A diagnostic failure must not affect official settlement.
+    if mrows or not new_only:
+        try:
+            t14 = t10_v14.dashboard(
+                t10_v14.read(SNAPSHOT_DIR), review_store.read(MLB_REVIEWS_PATH), now
+            )
+            if t14["tracked"]:
+                folder = MLB_REVIEWS_PATH.parent
+                journal = folder / t10_v17.JOURNAL
+                before = journal.stat().st_size if journal.exists() else 0
+                t15 = t10_v15.dashboard(SNAPSHOT_DIR, t14, now)
+                t10_v17.dashboard(folder, t14, t15, now, fetch=True)
+                if journal.is_file() and journal.stat().st_size > before:
+                    report.setdefault("mlb", {})["updated"] = 1
+        except Exception:
+            log.exception("T-10 postgame detail unavailable. Official results retained.")
     log.info("review mlb: %s", report.get("mlb", {"due": len(mdue)}))
 
     nsnaps = _recent_snapshots("nba", now.date(), days)
@@ -1364,8 +1380,19 @@ def render_latest() -> Path:
         with other.open(encoding="utf-8-sig", newline="") as stream:
             v14["other"] = list(csv.DictReader(stream))
     research = DATA_DIR / "mlb15.json"
+    t15 = t10_v15.dashboard(SNAPSHOT_DIR, v14, now)
+    t16, t17 = [], []
+    try:
+        t16 = t10_v16.dashboard(SNAPSHOT_DIR, v14, t15, now)
+        t17 = t10_v17.dashboard(MLB_REVIEWS_PATH.parent, v14, t15, now)
+    except Exception:
+        log.exception("T-10 detail unavailable. Retaining the v1.5 dashboard")
+    study16 = DATA_DIR / "mlb16_study.json"
     site = Site(
-        t15_games=t10_v15.dashboard(SNAPSHOT_DIR, v14, now),
+        t16_games=t16,
+        t17_reviews=t17,
+        t16_study=json.loads(study16.read_text(encoding="utf8")) if study16.is_file() else {},
+        t15_games=t15,
         t15_study=json.loads(research.read_text(encoding="utf8")) if research.exists() else {},
         v14=v14,
         now=now,
@@ -1651,9 +1678,14 @@ def _write_snapshot(day: date, sport: str, payload: dict[str, Any]) -> Path:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     if sport == "mlb":
         try:
-            t10_v15.capture(folder, payload.get("games", []), observed)
+            batch = t10_v15.capture(folder, payload.get("games", []), observed)
         except Exception:
             log.exception("T-10 v1.5 player capture failed. Original prices retained.")
+        else:
+            try:
+                t10_v16.capture(folder, batch)
+            except Exception:
+                log.exception("T-10 v1.6 player update failed. Previous journals retained.")
     log.info("snapshot written: %s", path.relative_to(SNAPSHOT_DIR.parent.parent))
     return path
 

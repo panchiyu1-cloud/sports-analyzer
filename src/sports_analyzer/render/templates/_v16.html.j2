@@ -1,0 +1,126 @@
+{# Data is embedded with Jinja's escaping. DOM updates only use textContent. #}
+{% set study16=t16_study or {} %}
+<style>
+.lab16 .eyebrow{color:#7fe6d3;font-size:.8rem;font-weight:700;letter-spacing:.08em}
+.lab16 .display{font-weight:750;font-size:clamp(1.2rem,3.5vw,1.65rem);letter-spacing:.01em;line-height:1.42}
+.lab16 .board{background:linear-gradient(110deg,#113450 0%,#0d213a 65%);border:1px solid #326080}
+.lab16 .ribbon{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:15px}
+.lab16 .band{background:#081a30;border:1px solid #244865;border-radius:12px;padding:14px 16px;min-width:0}
+.lab16 .barrow{display:grid;grid-template-columns:minmax(92px,auto) 1fr 68px;gap:10px;align-items:center;font-size:.9rem;line-height:2}
+.lab16 .barrow b{text-align:right}
+.lab16 .barrow .rail{height:8px;margin:0}
+.lab16 .facts{display:flex;flex-wrap:wrap;gap:6px 20px;color:#bcd4ec;font-size:.88rem;margin-top:8px}
+.lab16 .titleline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lab16 .pin15 td:first-child{font-weight:650;color:#dbedf9}
+.lab16 .lede{font-size:.92rem;line-height:1.65;color:#c0d3ed;margin:6px 0}
+.lab16 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lab16 .modes a{padding:8px 13px;border-radius:9px;border:1px solid #527397;text-decoration:none;color:#cfe7ff;font-size:.91rem;font-weight:700}
+.lab16 .modes a:first-child{color:#a9f3e0;background:#113e46;border-color:#339c90}
+.lab16 .method{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #2b4660}
+.lab16 .method:first-child{border-top:0}
+.lab16 .method>span{font:700 1rem/31px var(--sans);border-radius:8px;text-align:center;background:#123f50;color:#8ff1dd}
+.lab16 .method strong{font-size:.95rem}
+.lab16 .method small{margin-top:3px}
+.lab16 .warn16{color:#f7cf8e}
+.lab16 .detail16{border-top:1px solid #29415c;padding:10px 0;overflow-wrap:anywhere}
+.lab16 .detail16 summary{font-size:.92rem}
+.lab16 .hint16{border-left:3px solid #76deca;padding:5px 12px;margin:12px 0;background:#12354a}
+.lab16 .details16{max-height:620px;overflow:auto}
+.lab16 .details16:empty{display:none}
+.lab16 .scroll15{max-height:none}
+.lab16 .stamp16{min-width:84px;text-align:right;color:#9dcaed}
+.lab16 select{font-size:16px}
+.lab16 .sep16{margin-top:14px;border-top:1px solid #244968;padding-top:14px}
+.lab16 .fig16{font-size:1.75rem;font-weight:780;color:#8ce8d5}
+@media(max-width:770px){.lab16 .ribbon{grid-template-columns:minmax(0,1fr);gap:10px}.lab16 .band{padding:12px}.lab16 .barrow{font-size:.82rem;grid-template-columns:88px 1fr 58px;gap:5px}.lab16 .pin15 :is(td,th):first-child{min-width:92px;max-width:98px}.lab16 .modes a{font-size:.86rem;padding:7px 10px}.lab16 .facts{gap:3px 10px}.lab16 .filters16>*{min-width:0;max-width:100%}}
+</style>
+{% macro dir16(id) -%}<select id="{{ id }}" aria-label="市場方向"><option value="DOG">冷門受讓 +1.5</option><option value="FAV">熱門獨贏 · 全部</option><option value="FAV140">熱門獨贏 · 賠率 ≥1.40</option></select>{%- endmacro %}
+{% macro table16(id) %}
+<div class="scroll15" tabindex="0" aria-label="績效比較，可以左右滑動"><table class="pin15" id="{{ id }}">
+<thead><tr><th>組別</th><th>命中／場次</th><th>命中率</th><th>ROI</th><th>計價場次</th><th>平均賠率</th><th>最大回撤</th><th>最長連敗</th><th>可判定</th></tr></thead><tbody></tbody></table></div>
+{% endmacro %}
+<section class="f15 lab16 tabpanel active" role="tabpanel" id="v16">
+ <div class="plate board">
+  <div class="line"><div class="eyebrow">v1.6　/　MLB 例行賽</div><small>只作模擬 · 每場 1 單位</small></div>
+  <h2 class="display">五組策略並行追蹤</h2>
+  <p class="lede">前窗 T−12 至 T−10、後窗 T−9 至 T−7。兩輪至少間隔 120 秒。只用實際留存的賽前報價與名單。</p>
+  <div class="stats">
+   <div><small>國際兩窗同向</small><b>{{ t16_games|length }} 場</b></div>
+   <div><small>已核對終場</small><b>{{ t16_games|selectattr('hit','boolean')|list|length }} 場</b></div>
+   <div><small>C 組可判定</small><b>{{ t16_games|selectattr('C','boolean')|list|length }} 場</b></div>
+   <div><small>臺彩可計價</small><b>{{ t16_games|selectattr('tw_price','number')|list|length }} 場</b></div>
+  </div>
+  {% if not t16_games %}<p class="lede">尚無符合雙窗條件的新比賽。歷史回測獨立列在下一頁，不併入這裡。</p>{% endif %}
+  <div class="modes"><a href="#v16study" data-open15="v16study">查看延伸回測 →</a><a href="#v17" data-open15="v17">賽後診斷</a><a href="#journal" data-open15="journal">報價與缺漏</a></div>
+ </div>
+ <div class="plate">
+  <div class="line"><h2>各組如何判定</h2><small>同一場可以符合多組</small></div>
+  <div class="ribbon"><div>
+   {% for letter,title,detail in [('A','原始 T-10','兩輪 G 同向且達 ±6 個百分點。正區追蹤熱門獨贏，負區追蹤冷門受讓。'),('B','v1.5 四項交集','調整 ERA 較低、全隊牛棚負荷較低、整體 OPS 較高，且模擬機率高出市場至少 2 個百分點。'),('C','先發 FIP ＋ 關鍵牛棚','目標方先發近 365 天的修正 FIP 較低，四名關鍵後援前三日的用球負荷較輕。'),('D','C 組加上左右投打線','C 組通過，打線面對對手投球手別的加權 OPS 也較高。'),('E','市場、投打與球場合併','依 2021–23 年的模型分布固定門檻。冷門約 66.10%，熱門約 67.31%。')] %}
+    <div class="method"><span>{{ letter }}</span><div><strong>{{ title }}</strong><small>{{ detail }}</small></div></div>
+   {% endfor %}
+  </div>
+  <div class="band"><div class="eyebrow">主要比較　/　C 與 B</div><h3>新版多選的場次有幫助嗎？</h3>
+  <p class="lede">先比較兩套都能判定的比賽，再看只有一套通過的場次。若未取得完整名單或兩窗不符，保留缺漏原因。</p>
+  <div id="liveCompare16"></div>
+  <details><summary>現場版與歷史版的差異</summary>
+   <small>現場版以過去 28 天中繼成功與救援機會挑選後援，並以飛球出局與全壘打估算 xFIP。歷史版使用逐球登板情境與飛球紀錄。兩者分開統計。B 至 E 需要 v1.5 雙窗名單一致，C 至 E 另外要求兩輪能計算該項，以後窗為判定值。</small></details>
+  </div></div>
+ </div>
+ <div class="plate">
+  <div class="line"><h2>前瞻績效</h2><button id="save16">匯出逐場 CSV</button></div>
+  <div class="controls filters16">{{ dir16('side16') }}<select id="book16" aria-label="價格來源"><option value="intl">國際兩窗</option><option value="tw">臺彩同步入選</option></select><select id="last16" aria-label="場次範圍"><option value="0">全部已結算</option>{% for n in [30,50,100] %}<option value="{{ n }}">最近 {{ n }} 場</option>{% endfor %}</select></div>
+  <p class="n15" id="note16" aria-live="polite"></p>
+  <div id="liveScores16">{{ table16('live16') }}</div>
+  <p class="n15">先按市場取最近已結算場次，再比較各組。國際採後窗當次最高報價，缺價只算方向。臺彩另要求雙窗同步、同區、可單場與預估 EV ≥ 3%。回撤以單位計，連敗以場計。</p>
+  <div class="sep16"><h3>機率與實際命中率</h3><div id="cal16"></div></div>
+ </div>
+ <div class="plate"><div class="line"><h2>逐場紀錄</h2><small>包含待賽與缺漏</small></div><div class="controls"><input type="search" id="find16" aria-label="搜尋比賽" placeholder="搜尋球隊、日期或編號"><select id="group16" aria-label="比對組別"><option value="">所有場次</option>{% for k in 'ABCDE' %}<option value="{{ k }}">{{ k }} 組通過</option>{% endfor %}<option value="BC">B、C 都通過</option><option value="C!B">只過 C，未過 B</option><option value="B!C">只過 B，未過 C</option><option value="missing">資料未齊</option></select></div>
+ <small id="listInfo16"></small><div id="list16" class="details16"></div></div>
+</section>
+
+<section class="f15 lab16 tabpanel" role="tabpanel" id="v16study">
+ <div class="plate board">
+  <div class="line"><span class="eyebrow">歷史驗證　/　固定舊參數</span><small>每場 1 單位 · 不併入即時績效</small></div>
+  <h2 class="display">換一段球季，結果還成立嗎？</h2>
+  {% if study16 %}
+   <div class="controls filters16">{{ dir16('studySide16') }}<select id="period16" aria-label="歷史期間">
+    {% for key,name in [('2026','2026 扣除曾檢視日期'),('2026all','2026 全季'),('2025','2025 尾段 8/17 起'),('prior','2024 至 2025/8/16'),('early','2021–23 探索期')] %}{% if key in study16.periods %}<option value="{{ key }}">{{ name }}</option>{% endif %}{% endfor %}
+   </select><button id="saveStudy16">匯出比較 CSV</button></div>
+   <p class="n15" id="bookNote16"></p>
+   <div class="ribbon"><div class="band" id="bars16"></div><div class="band" id="delta16" aria-live="polite"></div></div>
+  {% else %}<p class="lede">尚無歷史彙總。</p>{% endif %}
+ </div>
+ {% if study16 %}
+ <div class="plate">
+  <div class="line"><h2>五組與交集</h2><small>點選組別看明細</small></div>
+  {{ table16('history16') }}
+  <div id="focus16" class="band"></div>
+  <small style="margin-top:10px">可判定指有足夠資料檢查該組的場次。分母排除缺資料。交集以 B、C 都可判定的場次計算，各列不可相加。</small>
+ </div>
+ <div class="plate"><h2>延伸資料如何篩選</h2>
+ <div class="stats"><div><small>2025 尾段與 2026</small><b>{{ study16.games }}</b></div><div><small>獨贏與 ±1.5 齊全</small><b>{{ study16.matched }}</b></div><div><small>有效方向</small><b>{{ study16.direction }}</b></div><div><small>曾檢視日期內的方向</small><b>{{ study16.omitted }}</b></div></div>
+ <details><summary>排除場次、來源與區間計算</summary>
+ {% for reason,n in study16.status.items() %}<div class="line"><small>{{ reason }}</small><b>{{ n }} 場</b></div>{% endfor %}
+ <p class="lede">2025/8/17–9/28 使用 ESPN BET，2026/3/25–9/27 使用 DraftKings，取自 ESPN 賽事檔的收盤欄位。以官方比賽日及主客隊唯一配對，再核對比分。預設排除先前看過的 2026/7/28–8/5，另可切換完整球季。</p>
+ <small>延伸資料採單一來源，A 保留所有有效方向。較早研究先檢查多家市場再選一家計價，且 A 已排除 v1.5 球員缺漏。各期請以同欄位齊全的場次比較。實際打序及收盤價皆為歷史近似，無法確認賽前 10 分鐘可得。用球賽日分群估計均值或重疊組差值的近似 95% 區間，未做多重比較校正。小樣本僅供觀察。</small></details>
+ {{ credit() }}
+ </div>
+ {% endif %}
+</section>
+
+<section class="f15 lab16 tabpanel" role="tabpanel" id="v17">
+ <div class="plate board">
+  <div class="eyebrow">v1.7　/　MLB 官方終場</div><h2 class="display">賽後診斷</h2>
+  <p class="lede">比對官方場次、雙方、時間、終場及逐局分數。每場可有多個標籤，描述發生過的情況，無法單憑標籤判定輸球原因。</p>
+  <div class="stats"><div><small>兩窗方向已結算</small><b>{{ t17_reviews|length }}</b></div><div><small>完整核對</small><b>{{ t17_reviews|selectattr('status','equalto','ready')|list|length }}</b></div><div><small>部分資料</small><b>{{ t17_reviews|selectattr('status','equalto','partial')|list|length }}</b></div><div><small>待核對</small><b>{{ t17_reviews|selectattr('status','equalto','unavailable')|list|length }}</b></div></div>
+  <div class="controls"><select id="out17" aria-label="檢討結果"><option value="loss">只看未命中</option><option value="win">只看命中</option><option value="all">全部終場</option></select><select id="tag17" aria-label="檢討標籤"><option value="">所有標籤</option></select><button id="save17">匯出診斷 CSV</button></div>
+  <p id="note17" class="n15"></p>
+  <div id="list17" class="details16"></div>
+ </div>
+ <div class="plate"><h2>賽後會檢查哪些情況？</h2>
+ <div class="ribbon"><div><h3>先發與牛棚</h3><p class="lede">前五局結束落後至少 3 分、先發投手失至少 4 分或未滿五局、第七局起後援失至少 2 分。</p><h3>打線與守備</h3><p class="lede">前九局得分比賽前預估低至少 2 分、團隊有非自責分。另列失誤數，不把所有非自責分歸給失誤。</p></div>
+ <div><h3>延長賽與盤口</h3><p class="lede">進入延長賽、兩窗 G 變動至少 2 個百分點。逐場列出比分與核對缺口。</p><h3>歷史比分對照</h3><p class="lede">新增 2,949 場可配對賽事中，六局結束平手或差一分的 1,026 場，有 484 場最終差距至少兩分。這是雙方比分差，無法直接換算成受讓命中率。</p></div></div>
+ <div class="modes"><a href="#v16study" data-open15="v16study">看歷史未命中標籤</a><a href="reviews.html#mlb">原站全部檢討</a></div>{{ credit() }}</div>
+</section>
+{% include "_tracker16.js.j2" %}

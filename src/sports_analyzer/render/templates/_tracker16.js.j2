@@ -1,0 +1,180 @@
+<script>
+(function(){
+ 'use strict';
+ const records={{ t16_games|tojson }}, study={{ t16_study|tojson }}, checks={{ t17_reviews|tojson }};
+ const $=id=>document.getElementById(id), num=Number.isFinite, fmt=(x,n=2)=>num(x)?x.toFixed(n):'—',
+ pct=(x,sign=false)=>num(x)?(sign&&x>0?'+':'')+fmt(x*100)+'%':'—',
+ pp=x=>num(x)?(x>0?'+':'')+fmt(x*100):'—',
+ names={A:'A 原始 G',B:'B 舊四項',C:'C 先發＋牛棚',D:'D 加左右投',E:'E 合併模型',BC:'B、C 都過','B!C':'B 過 C 未過','C!B':'C 過 B 未過',neither:'兩組都未過'};
+ const bool=x=>typeof x==='boolean', mean=(rows,f)=>rows.length?rows.reduce((s,x)=>s+f(x),0)/rows.length:null;
+ function add(parent,tag,text,cls=''){
+   const node=document.createElement(tag);
+   if(cls)node.className=cls;
+   node.textContent=text;parent.append(node);return node;
+ }
+ function bars(node,rows){
+  node.replaceChildren();
+  for(const r of rows.slice(0,5)){
+   const line=add(node,'div','','barrow');add(line,'span',names[r.key]);
+   const rail=add(line,'div','','rail');const mark=add(rail,'i','');
+   mark.style.width=pct(r.hit??0);
+   if(r.key==='C')mark.style.background='#65e1c5';
+   add(line,'b',pct(r.hit),r.key==='C'?'up':'');
+  }
+ }
+ function save(name,rows){
+   const escape=x=>{
+     let v=String(x??'').trim();
+     if(/^[=+@-]/.test(v)&&!/^[-+]?\d+(\.\d+)?%?$/.test(v))v="'"+v;
+     return '"'+v.replace(/"/g,'""')+'"';
+   };
+   const body=rows.map(r=>r.map(escape).join(',')).join('\r\n');
+   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',body],{type:'text/csv;charset=utf-8'}));
+   a.download='T10_'+name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ }
+ const headers=['組別','命中','場次','命中率','ROI','計價場次','平均賠率','最大回撤','最長連敗','可判定'];
+ const cells=r=>[names[r.key],r.wins,r.n,pct(r.hit),pct(r.roi,true),r.paid??r.n,fmt(r.price,3),fmt(r.dd),r.streak??'—',r.available];
+ function grid(id,rows,choose){
+   const body=$(id).tBodies[0];body.replaceChildren();
+   for(const r of rows){
+     const tr=body.insertRow(), first=tr.insertCell();
+     if(choose){
+       const btn=add(first,'button',names[r.key]);btn.type='button';
+       btn.onclick=()=>{choose(r);for(const t of body.rows)t.classList.toggle('base15',t===tr);};
+     } else first.textContent=names[r.key];
+     if(r.key==='C')tr.classList.add('base15');
+     tr.insertCell().textContent=r.wins+' / '+r.n;
+     for(const v of cells(r).slice(3))tr.insertCell().textContent=v;
+     if(num(r.roi))tr.cells[3].className=r.roi>0?'up':r.roi<0?'down':'';
+   }
+ }
+ function passes(r,k){
+    if(k==='missing')return ['B','C','D','E'].some(n=>!bool(r[n]));
+    if(k.length===1)return r[k];
+    if(!bool(r.B)||!bool(r.C))return null;
+    return ({BC:r.B&&r.C,'C!B':r.C&&!r.B,'B!C':r.B&&!r.C,neither:!r.B&&!r.C})[k];
+ }
+ function metrics(pool,key,price){
+   const chosen=pool.filter(r=>passes(r,key)===true);
+   const priced=chosen.filter(r=>num(r[price]));
+   let dd=0,net=0,peak=0,streak=0,sequence=0;
+   for(const r of chosen){
+    sequence=r.hit?0:sequence+1;streak=Math.max(streak,sequence);
+    if(!num(r[price]))continue;
+    net+=r.hit?r[price]-1:-1;peak=Math.max(peak,net);dd=Math.max(dd,peak-net);
+   }
+   return {key,n:chosen.length,wins:chosen.filter(r=>r.hit).length,available:pool.filter(r=>bool(passes(r,key))).length,
+     paid:priced.length,hit:mean(chosen,r=>+r.hit),roi:priced.length?net/priced.length:null,
+     price:mean(priced,r=>r[price]),dd:priced.length?dd:null,streak:chosen.length?streak:null};
+ }
+ const info=(node,text)=>add(node,'p',text,'lede');
+ function live(){
+   const side=$('side16').value,book=$('book16').value,n=+$('last16').value,price=book+'_price';
+   const filtered=records.filter(r=>(side==="FAV140"?r.zone==="FAV"&&r[price]>=1.40:r.zone===side)&&(book==='intl'||num(r.tw_price)));
+   const query=$('find16').value.trim().toLowerCase(),group=$('group16').value;
+   const subset=filtered.filter(r=>(!group||passes(r,group))&&[r.away,r.home,r.game_pk,r.local].join(' ').toLowerCase().includes(query));
+   let pool=filtered.filter(r=>bool(r.hit)).sort((a,b)=>Date.parse(a.kickoff_utc)-Date.parse(b.kickoff_utc)||Number(a.game_pk)-Number(b.game_pk));
+   if(n)pool=pool.slice(-n);
+   const rowset=Object.keys(names).map(k=>metrics(pool,k,price));
+   $('liveScores16').hidden=!pool.length;
+   $('note16').textContent=pool.length?'比較 '+pool.length+' 場，已鎖定價格 '+rowset[0].paid+' 場。':'這個市場還沒有符合條件的已結算場次。';
+   const cmp=$('liveCompare16');cmp.replaceChildren();
+   if(pool.length){grid('live16',rowset);bars(cmp,rowset)}
+   const cal=$('cal16');cal.replaceChildren();
+   for(const [key,label] of [['fair','市場去水'],['mc_prob','Monte Carlo'],['prob','合併模型']]){
+     const m=pool.filter(r=>num(r[key]));
+     const pred=mean(m,r=>r[key]),hit=mean(m,r=>+r.hit);
+     const box=add(cal,'div','','facts');add(box,'b',label+' · '+m.length+' 場');
+     add(box,'span','預估 '+pct(pred));add(box,'span','實際 '+pct(hit));
+     add(box,'span','差距 '+(m.length?pp(hit-pred)+' 個百分點':'—'));
+     add(box,'span','Brier '+fmt(mean(m,r=>(r[key]-Number(r.hit))**2),4));
+   }
+   add(cal,'small','各列使用有該預測的全部已結算場次。Brier 為預估機率與實際結果的平均平方差，越低越好。');
+   $('listInfo16').textContent='逐場清單依所選方向、價格來源和下方搜尋篩選，共 '+subset.length+' 場。最近場數只影響上方績效。';
+   const list=$('list16');list.replaceChildren();
+   for(const r of subset){
+    const box=add(list,'details','','detail16');
+    add(box,'summary',r.local+'　'+r.away+' @ '+r.home+'　'+(bool(r.hit)?(r.hit?'命中 ':'未命中 ')+r.score:'等待終場'));
+    const chips=add(box,'div','','row15');
+    for(const k of 'ABCDE')add(chips,'span',k+' '+(r[k]===true?'通過':r[k]===false?'未過':'缺資料'),'chip15 '+(r[k]?'y':'n'));
+    info(box,r.team+'　G '+pp(r.g_first)+' → '+pp(r.g)+'　國際 '+fmt(r.intl_price,3)+' '+(r.intl_book||'')+'　臺彩 '+fmt(r.tw_price,3));
+    add(box,'small','目標方優勢值　FIP '+fmt(r.fip,3)+'　牛棚 '+fmt(r.pen)+'　手別 OPS '+fmt(r.split,3)+'　合併機率 '+pct(r.prob));
+    add(box,'small','兩窗報價 UTC　'+r.first_at+'　'+r.intl_at);
+    add(box,'small',[r.tw_reason,...r.reasons].filter(Boolean).join(' · '));
+   }
+   $('save16').disabled=!subset.length;
+   $('save16').onclick=()=>{
+    const cols=['game_pk','kickoff_utc','home','away','zone','team','first_at','intl_at','g_first','g','A','B','C','D','E','fair','mc_prob','prob','intl_price','intl_book','tw_price','tw_reason','hit','score','observed_a','observed_b','fip','pen','split','reasons'];
+    save('v16_'+side+'_'+book,[cols,...subset.map(r=>cols.map(k=>r[k]))]);
+   };
+ }
+ function historical(){
+    const year=$('period16').value,side=$('studySide16').value;
+    const d=study.periods[year][side],rows=d.rows;
+    const description={
+      '2026':'DraftKings 收盤 · 已排除 7/28–8/5，避免重複檢查舊樣本。',
+      '2026all':'DraftKings 收盤 · 含先前檢視時段，只供敏感度比較。',
+      '2025':'ESPN BET 收盤 · 2025/8/17–9/28，僅季末。',
+      'prior':'歷史多家檢查後取單一收盤價 · 2024/4/2–2025/8/16。',
+      'early':'歷史多家檢查後取單一收盤價 · 2021–23 年已用於模型訓練。'
+    };
+    $('bookNote16').textContent=description[year]+' 原始方向 '+rows[0].n+' 場。';
+    bars($('bars16'),rows);
+    const cmp=$('delta16');cmp.replaceChildren();add(cmp,'div','C 組相較 B 組　/　命中率差','eyebrow');
+    const delta=d.comparison.hit;
+    if(delta){
+      add(cmp,'div',pp(delta[0])+' 個百分點','fig16');
+      add(cmp,'small',num(delta[1])?'95% 區間 '+pp(delta[1])+' 至 '+pp(delta[2])+' 個百分點。'+(delta[1]<=0&&delta[2]>=0?'仍包含零。':'僅供探索。'):'樣本不足以計算區間。');
+      info(cmp,'ROI 相差 '+pp(d.comparison.roi[0])+' 個百分點。');
+    }else info(cmp,'至少一組沒有通過場次，暫時無法比較。');
+    add(cmp,'small','限 B、C 都能判定的樣本，考慮重疊場次。');
+    function choose(r){
+      const el=$('focus16');el.replaceChildren();
+      add(el,'h3',study.labels[r.key]+'　·　'+r.wins+' / '+r.n);
+      info(el,'同樣具備所需資料的 '+r.available+' 場，原始命中率 '+pct(r.base)+'，ROI '+pct(r.base_roi,true)+'。');
+      if(r.n){
+       add(el,'small','本組累積 '+fmt(r.net)+' 單位。'+(num(r.interval[0])?'ROI 的 95% 區間 '+pct(r.interval[0],true)+' 至 '+pct(r.interval[1],true)+'。':'區間資料不足。')+(r.n<50?' 樣本未滿 50 場。':''));
+       if(num(r.pred))add(el,'small','平均模型機率 '+pct(r.pred)+' · 實際 '+pct(r.hit)+' · Brier '+fmt(r.brier,4));
+      }
+      const misses=d.failures[r.key];
+      if(misses&&misses.losses){
+        add(el,'p','未命中 '+misses.losses+' 場　/　逐場情況可重疊','hint16');
+        const facts=add(el,'div','','facts');
+        for(const [label,n]of Object.entries(misses.tagged).sort((a,b)=>b[1]-a[1]))add(facts,'span',label+'　'+n+' 場');
+        if(!facts.children.length)add(facts,'span','沒有符合標籤的情況。');
+        add(el,'small','歷史資料未含兩窗變化。沒有得分預估時，不判定打線落差。');
+      }
+    }
+    grid('history16',rows,choose);choose(rows[2]);
+    $('saveStudy16').onclick=()=>save('study_'+year+'_'+side,[headers,...rows.map(cells)]);
+ }
+ function review(){
+   const outcome=$('out17').value,tag=$('tag17').value;
+   const shown=checks.filter(r=>(outcome==='all'||r.hit===(outcome==='win'))&&(!tag||r.tags.includes(tag)));
+   $('note17').textContent=checks.length?'符合篩選 '+shown.length+' 場。比分均以客隊在前。':'尚無正式雙窗終場。賽後核對完成後，這裡會顯示逐場資料。';
+   const container=$('list17');container.replaceChildren();
+   for(const r of shown){
+     const box=add(container,'details','','detail16');
+     add(box,'summary',r.local+'　'+r.away+' @ '+r.home+'　'+r.score+'　'+(r.hit?'命中':'未命中'));
+     info(box,'目標 '+r[r.side]+' '+(r.zone==='DOG'?'+1.5':'獨贏')+'　'+(r.tags.join(' · ')||(r.status==='unavailable'?'待核對':'無符合標籤')));
+     const fields=add(box,'div','','facts');
+     for(const [k,name] of Object.entries({innings:'總局數',early_for:'前五局得分',early_against:'前五局失分',starter_outs:'先發出局數',starter_runs:'先發失分',bullpen_runs:'後援失分',late_bullpen_runs:'七局起後援失分',expected_runs:'預估得分',runs_9:'前九局得分',errors:'失誤',unearned:'非自責分',g_change_pp:'G 變化百分點'})){
+       if(num(r.facts[k]))add(fields,'span',name+' '+r.facts[k]);
+     }
+     add(box,'small',r.reasons.join(' · '));
+     const link=add(box,'a','官方終場紀錄 ↗');link.href='https://www.mlb.com/gameday/'+encodeURIComponent(r.game_pk);link.rel='noopener';link.target='_blank';
+   }
+   $('save17').disabled=!shown.length;
+   $('save17').onclick=()=>{
+    const keys=['game_pk','local','away','home','zone','side','score','hit','status','tags','reasons','fetched_at','source'];
+    const facts=Array.from(new Set(shown.flatMap(r=>Object.keys(r.facts))));
+    save('review17',[[...keys,...facts],...shown.map(r=>[...keys.map(k=>r[k]),...facts.map(k=>r.facts[k])])]);
+   };
+ }
+ ['side16','book16','last16','group16'].forEach(id=>$(id).onchange=live);$('find16').oninput=live;
+ live();
+ if(study.periods){$('studySide16').onchange=historical;$('period16').onchange=historical;historical()}
+ for(const tag of new Set(checks.flatMap(r=>r.tags)))$('tag17').add(new Option(tag,tag));
+ $('out17').onchange=review;$('tag17').onchange=review;review();
+})();
+</script>

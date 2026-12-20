@@ -135,6 +135,19 @@ def observe(card: Row, at: datetime) -> Row | None:
     if not all(valid_updates(details.get(k, []), observed) for k in ("ml_updates", "rl_updates")):
         return skip("國際來源更新時間缺漏或晚於抓取")
     out["intl"] = True
+    # A real observed decimal offer, separate from the consensus fair price.
+    if out["zone"] in ("FAV", "DOG"):
+        block = h if out["zone"] == "FAV" else r
+        choice = block[("home", "away")[fi if out["zone"] == "FAV" else 1 - fi]]
+        offer = choice.get("best")
+        if (
+            type(offer) in (float, int)
+            and math.isfinite(offer)
+            and offer > 1
+            and isinstance(choice.get("book"), str)
+            and choice["book"].strip()
+        ):
+            out.update(intl_price=offer, intl_book=choice["book"])
     if not captured or not same_game(card, meta):
         return skip("缺同場臺彩報價")
     if (
@@ -284,6 +297,8 @@ def decide(events: list[Row], now: datetime) -> Row:
     if not stable(a, b):
         return dict(row, reason="國際方向改變或未達 ±6")
     row.update(target=LABEL[b["zone"]], strong=abs(b["g"]) >= 0.12)
+    if "intl_price" in b:
+        row.update(intl_price=b["intl_price"], intl_book=b["intl_book"])
     if not full:
         return dict(row, reason="國際兩窗同向，臺彩未完成雙窗")
     x, y = full
