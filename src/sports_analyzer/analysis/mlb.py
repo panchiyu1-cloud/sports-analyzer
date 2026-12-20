@@ -21,7 +21,7 @@ from .taiwan import fair_time, is_fresh
 
 # What G says about the game (it is the market's own view, not an edge: see
 # CLAUDE.md "T-10 backtest"). +/-6pp are the owner's original T-10 boundaries.
-G_SHAPES = {"FAV_ML": "強隊大勝型", "DOG_PLUS_1_5": "一分差型", None: "中性"}
+G_SHAPES = {"FAV_ML": "強隊大勝型", "DOG_PLUS_1_5": "冷門受讓型", None: "中性"}
 # A 運彩-vs-international gap below this is not worth a hint.
 HINT_MIN = 0.01
 
@@ -33,6 +33,7 @@ def match_event(
     candidates = [e for e in events if abs(e.commence_time - game.game_date) <= window]
     from ..teams import canonical
 
+    candidates.sort(key=lambda e: abs(e.commence_time - game.game_date))
     hk, ak = canonical(game.home), canonical(game.away)
     for e in candidates:
         if e.home_key == hk and e.away_key == ak:
@@ -111,7 +112,12 @@ def t10_value_block(card: Mapping[str, Any], cfg: ModelConfig) -> dict[str, Any]
                     None,
                 )
             )
-    rl_ok = bool(spread and tw_spread and abs(abs(spread["line"]) - 1.5) < 1e-9)
+    rl_ok = bool(
+        spread
+        and tw_spread
+        and tw_spread.get("line") == spread["line"]
+        and abs(abs(spread["line"]) - 1.5) < 1e-9
+    )
     if rl_ok:
         rl_fresh = is_fresh(spread, captured, cfg)
         for side in (fav, dog):

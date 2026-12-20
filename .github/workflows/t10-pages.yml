@@ -1,0 +1,49 @@
+name: T-10 refresh existing Pages
+# Bot commits do not necessarily start branch-based Pages builds. Only request one
+# when the latest successful build predates the latest T-10 or review file change.
+on:
+  workflow_run:
+    workflows: ["Daily analysis", "Evening football odds", "運彩 compare", "Post-match review", "T-10 v1.4 MLB clock", "盯盤 (sensor)", "延遲雷達 (radar)"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: t10-refresh-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: >-
+      github.repository == 'panchiyu1-cloud/sports-analyzer' &&
+      vars.T10_PAGES != 'false' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.event != 'pull_request'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh only an existing main/docs branch deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          mode=$(gh api "$api/pages" --jq '[.build_type,.source.branch,.source.path] | join(" ")')
+          if [ "$mode" != "legacy main /docs" ]; then
+            echo 'The current Pages source differs. No settings were changed.'
+            exit 0
+          fi
+          built=$(gh api "$api/pages/builds/latest" --jq 'select(.status=="built") | .commit')
+          if [ -z "$built" ]; then exit 0; fi
+          head=$(gh api "$api/commits/main" --jq .sha)
+          if [ "$built" = "$head" ]; then exit 0; fi
+          changed=$(gh api "$api/compare/$built...$head" --jq '.files[] | select(.filename=="docs/t10.html" or .filename=="docs/reviews.html") | .filename')
+          if [ -n "$changed" ]; then
+            gh api --method POST "$api/pages/builds" --silent
+          fi

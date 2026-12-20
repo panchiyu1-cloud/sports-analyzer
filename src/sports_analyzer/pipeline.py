@@ -15,6 +15,7 @@ data/ledger.csv, settles old signals, and renders docs/index.html.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import logging
 import math
@@ -34,7 +35,7 @@ from . import moves as moves_mod
 from . import notify, review_store, tw_ledger
 from . import sensor as sensor_mod
 from .analysis import fade as fade_mod
-from .analysis import pregame, review
+from .analysis import pregame, review, t10_v14
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
 from .analysis.mlb import g_value_block, t10_value_block
@@ -381,7 +382,7 @@ def run_mlb(
         try:
             events = odds.odds(MLB_ODDS_KEY, commence_from=first, commence_to=last, markets=markets)
         except requests.RequestException as exc:
-            log.warning("MLB odds unavailable (%s); keeping earlier prices", exc)
+            log.warning("MLB odds unavailable (%s); keeping earlier prices", type(exc).__name__)
         credits = odds.credits_remaining()
         budget_mod.save(
             ODDS_BUDGET_PATH,
@@ -434,6 +435,8 @@ def _merge_previous_games(
     old_cards = {str(c.get(key)): c for c in previous.get("games", [])}
     for card in snapshot["games"]:
         old = old_cards.get(str(card.get(key)))
+        if key == "game_pk" and old and old.get("kickoff_utc") != card.get("kickoff_utc"):
+            continue
         if not old:
             continue
         if card.get("market") is None and old.get("market"):
@@ -1159,6 +1162,16 @@ def run_review(
 
     msnaps = _recent_snapshots("mlb", now.date(), days)
     mpre = review.collect_prematch(msnaps, lambda s: s.get("games", []), "game_pk")
+    # A same-day rerun can replace the daily mlb.json after first pitch.
+    # Recover the schedule from the immutable journal, never invent legacy quotes.
+    for delta in range(days + 2):
+        day = (now.date() - timedelta(days=delta)).isoformat()
+        for r in t10_v14.read_file(SNAPSHOT_DIR / day / t10_v14.JOURNAL):
+            if not r["cancelled"]:
+                mpre.setdefault(
+                    r["game_pk"],
+                    {"card": {k: r[k] for k in ("game_pk", "kickoff_utc", "home", "away")}},
+                )
     done = {r["game_pk"] for r in review_store.read(MLB_REVIEWS_PATH)}
     mdue = {
         k: e
@@ -1170,13 +1183,20 @@ def run_review(
         client = MlbClient()
         finals = {}
         for day in sorted(
-            {_dt_utc(e["card"]["kickoff_utc"]) - US_DATE_SHIFT for e in mdue.values()}
+            {(_dt_utc(e["card"]["kickoff_utc"]) - US_DATE_SHIFT).date() for e in mdue.values()}
         ):
-            for g in client.schedule(day.date()):
+            for g in client.schedule(day):
                 finals[str(g.game_pk)] = g
         for k, e in mdue.items():
             g = finals.get(k)
             if g is None or not g.is_final:
+                continue
+            card = e["card"]
+            if (
+                g.game_date != _dt_utc(card["kickoff_utc"])
+                or g.home != card["home"]
+                or g.away != card["away"]
+            ):
                 continue
             mrows.append(review.mlb_row(e, g, client.box(g.game_pk), now))
         added, _ = review_store.upsert(MLB_REVIEWS_PATH, mrows, review_store.MLB_COLUMNS, "game_pk")
@@ -1336,7 +1356,15 @@ def render_latest() -> Path:
     fade_summary, fade_live, fade_record = _fade_data(
         football, mlb, football_reviews, mlb_reviews, signal_rows, now
     )
+    v14 = t10_v14.dashboard(t10_v14.read(SNAPSHOT_DIR), mlb_reviews, now)
+    study = DATA_DIR / "mlb14.json"
+    v14["study"] = json.loads(study.read_text(encoding="utf8")) if study.exists() else []
+    other = DATA_DIR / "t10_other.csv"
+    if other.is_file():
+        with other.open(encoding="utf-8-sig", newline="") as stream:
+            v14["other"] = list(csv.DictReader(stream))
     site = Site(
+        v14=v14,
         now=now,
         football=football,
         mlb=mlb,
@@ -1614,6 +1642,8 @@ def _write_snapshot(day: date, sport: str, payload: dict[str, Any]) -> Path:
     folder = SNAPSHOT_DIR / day.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{sport}.json"
+    if sport == "mlb":
+        t10_v14.append(folder, payload.get("games", []), datetime.now(UTC))
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     log.info("snapshot written: %s", path.relative_to(SNAPSHOT_DIR.parent.parent))
     return path

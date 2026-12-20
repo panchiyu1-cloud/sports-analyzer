@@ -135,6 +135,14 @@ def compare(
         "legs": {m.name: m.min_legs for m in game.markets if m.min_legs and m.kind != "other"},
     }
     h2h = game.market("h2h")
+    if card.get("game_pk"):
+        block["v14"] = {
+            "observed": captured_at.isoformat() if captured_at else None,
+            "scheduled": game.kickoff.isoformat(),
+            "home": game.home_key,
+            "away": game.away_key,
+            "ml_updated": h2h.updated.isoformat() if h2h and h2h.updated else None,
+        }
     if h2h and h2h.min_legs:
         block["legs"]["h2h"] = h2h.min_legs
     if h2h and mv.get("h2h"):
@@ -183,6 +191,8 @@ def compare(
         ):
             if sp.min_legs:
                 block["legs"]["spread"] = sp.min_legs
+            if "v14" in block:
+                block["v14"]["rl_updated"] = sp.updated.isoformat() if sp.updated else None
             block["spread"] = _compare_sides(
                 sp,
                 mv["spread"],
