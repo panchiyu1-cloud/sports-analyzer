@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1630">
-<title>T-10 v1.4｜比賽分析</title>
-<meta name="description" content="MLB T-10 價值版：G 值看比賽型態，運彩四種下法對國際公允價的 EV，以及每場的賽後檢討">
+<title>T-10 v1.5｜比賽分析</title>
+<meta name="description" content="T-10 v1.5 追蹤 MLB 先發、牛棚疲勞、打線強度和 Monte Carlo 模擬。比較交叉條件的歷史命中率、報酬與賽後結果。">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -347,13 +347,387 @@
 <div class="masthead">
   <div class="bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#2A93D8" stroke-width="2.4"/><path d="M9.5 6.6c3 2.6 4.7 5.9 4.7 9.4s-1.7 6.8-4.7 9.4M22.5 6.6c-3 2.6-4.7 5.9-4.7 9.4s1.7 6.8 4.7 9.4" fill="none" stroke="#CC7F1A" stroke-width="2"/></svg><span>比賽分析</span></a>
-    <span class="stamp">更新 <b>12/20 17:51</b> 台灣時間</span>
+    <span class="stamp">更新 <b>12/20 18:18</b> 台灣時間</span>
   </div>
   <nav class="nav" aria-label="分析方法">
     <a href="live/" class="nav-live">即時精選</a><a href="index.html">總覽</a><a href="value.html">運彩價值</a><a href="t10.html" aria-current="page">T-10</a><a href="nba.html">NBA</a><a href="radar.html">延遲雷達</a><a href="moves.html">盤口移動</a><a href="model.html">模型分歧</a><a href="fade.html">反者道之動</a><a href="reviews.html">全部檢討</a>  </nav>
 </div>
 <main class="wrap">
 <style>
+body[data-page=t10] .tabs {margin:12px 0 18px;scroll-margin-top:114px}
+body[data-page=t10] .tabpanel {scroll-margin-top:205px}
+.f15{--aqua:#64e2ca;--ice:#94d5ff;--edge:#2b4765;--sea:#0d213c;--dim:#abc0db;line-height:1.65;font-variant-numeric:tabular-nums}
+.f15 [hidden]{display:none!important}
+.f15 :is(h1,h2,h3,p){margin:0}
+.f15 h1{font:800 clamp(1.6rem,4vw,2.32rem)/1.25 var(--sans);letter-spacing:.015em}
+.f15 h1 span{font-size:.58em;color:var(--aqua);font-weight:700;letter-spacing:0}
+.f15 h2{font-size:1.19rem;line-height:1.45}
+.f15 h3{font-size:1rem}
+.f15 :is(small,.n15){font-size:.84rem;line-height:1.6;color:var(--dim)}
+.f15 small{display:block}
+.f15 a,.f15 summary{color:var(--ice)}
+.f15 summary{cursor:pointer;padding:7px 0}
+.f15 .intro{display:flex;align-items:center;gap:14px;padding-top:20px}
+.f15 .intro svg{flex:none;width:68px}
+.f15 .intro p{color:var(--ink-2);font-size:.93rem;margin-top:2px}
+.f15 .plate{margin:0 0 14px;border:1px solid var(--edge);border-radius:16px;background:linear-gradient(120deg,#122c4c,#0c1b32);padding:20px;min-width:0}
+.f15 .pair,.f15 .stats,.f15 .signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f15 .line{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.f15 .label{color:var(--aqua);font-size:.78rem;font-weight:750;letter-spacing:.09em;margin-bottom:4px}
+.f15 .warm{color:#f6c882}
+.f15 .stats,.f15 .signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0}
+.f15 .stats>div,.f15 .signs>div,.f15 .experiment{background:#07172b99;border-radius:10px;padding:12px 14px}
+.f15 .stats b{display:block;font-size:1.5rem;line-height:1.4}
+.f15 .signs b{display:block;padding-bottom:2px}
+.f15 .controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.f15 :is(select,button,input){font:inherit;border:1px solid #3b6285;border-radius:9px;color:var(--ink);padding:7px 12px;min-height:43px;background:#112a47;max-width:100%}
+.f15 :is(button,select){cursor:pointer}
+.f15 button:not(:disabled):hover{background:#204768}
+.f15 button:disabled{opacity:.55;cursor:default}
+.f15 button[aria-pressed=true]{background:#103e47;border-color:#51cbb9;color:#aff8e9}
+.f15 .toggle-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.f15 .toggle-group button{font-weight:650;padding:8px 3px}
+.f15 .toggle-group button[data-method]{text-align:left;padding:9px 12px;background:#0b1e36}
+.f15 .toggle-group button[data-method][aria-pressed=true]{background:#123c46}
+.f15 .toggle-group button[data-method]::after{content:"＋";float:right;color:var(--ice)}
+.f15 .toggle-group button[data-method][aria-pressed=true]::after{content:"✓";color:var(--aqua)}
+.f15 .compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:13px 0}
+.f15 .compare b{display:block;font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.45;letter-spacing:-.025em}
+.f15 .up{color:var(--aqua)}
+.f15 .down{color:#ffac9d}
+.f15 .rail{height:6px;background:#28455e;border-radius:6px;position:relative;overflow:hidden;margin:7px 0}
+.f15 .rail i{display:block;height:100%;background:var(--ice);border-radius:6px}
+.f15 .chip15{border:1px solid var(--edge);border-radius:7px;color:#c2d4eb;padding:2px 8px;font-size:.82rem}
+.f15 .chip15.y{background:#0b443f;border-color:#317469;color:#97e9d3}
+.f15 .chip15.n{color:#e1bc84}
+.f15 .row15{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:8px 0}
+.f15 .game{border-top:1px solid var(--edge);padding:10px 0;overflow-wrap:anywhere}
+.f15 .game strong{font-size:1.03rem}
+.f15 .game summary{font-size:.91rem}
+.f15 .game .lineup{line-height:1.8}
+.f15 .readout{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}
+.f15 .scroll15{overflow:auto;max-height:640px;border-radius:10px;margin:10px 0}
+.f15 table{width:100%;white-space:nowrap;border-collapse:separate;border-spacing:0;font-size:.89rem;background:#0b1c34}
+.f15 :is(td,th){padding:10px;text-align:right;border-bottom:1px solid #213b56}
+.f15 th{background:#193858;position:sticky;top:0;color:#c6d9ef;z-index:2}
+.f15 :is(td,th):first-child{text-align:left}
+.f15 tr:hover td,.f15 .base15 td{background-color:#15334e}
+.f15 .pin15 td:first-child{position:sticky;left:0;background:#102740;z-index:1;box-shadow:2px 0 0 #29415c}
+.f15 .pin15 th:first-child{left:0;z-index:3}
+.f15 .pin15 td:first-child button{padding:2px 0;min-height:32px;border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--ice);line-height:1.5}
+.f15 .pin15 td:first-child button:hover{color:var(--aqua)}
+.f15 .credit15{margin:14px 2px 4px;font-size:.8rem;color:var(--ink-2)}
+.f15 .credit15 a{font-weight:700}
+.f15 .how15{margin:8px 0 0;padding-left:1.3em;color:var(--ink-2)}
+.f15 .how15 li+li{margin-top:6px}
+.f15 #inspect15{scroll-margin-top:114px}
+@media(max-width:770px){
+ .f15 .pair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .f15 .plate{padding:14px}
+ .f15 .intro{padding-top:14px;gap:10px}
+ .f15 .intro svg{width:48px}
+ .f15 .intro p{font-size:.82rem;line-height:1.5}.f15 .intro p span{white-space:nowrap}
+ .f15 .intro h1{font-size:1.48rem}
+ .f15 .stats,.f15 .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .f15 .stats>div,.f15 .signs>div,.f15 .experiment{padding:10px}
+ .f15 .stats b{font-size:1.25rem}
+ .f15 .controls :is(select,input){font-size:16px;min-width:0;flex:1 0 auto}
+ .f15 .pin15 :is(td,th):first-child{white-space:normal;min-width:110px;max-width:110px}
+ .f15 .pin15 td:first-child button{text-align:left}
+ .f15 .pin15 :is(td,th){padding:9px 7px}
+ .f15 .pin15 td{font-size:.82rem}
+ .f15 .toggle-group button[data-method]{padding:8px}
+ .f15 .compare{gap:9px}
+ .f15 .compare small{font-size:.78rem}
+ body[data-page=t10] .tabpanel{scroll-margin-top:235px}
+}
+</style>
+<header class="f15">
+ <div class="intro">
+  <svg viewBox="0 0 76 68" aria-hidden="true">
+   <path d="M38 64 2 28Q38 -17 74 28Z" fill="#163f5c" stroke="#87cffa" stroke-width="1.8"/>
+   <path d="M38 64 16 42Q38 12 60 42Z" fill="#136061"/>
+   <path d="M38 63 21 46 38 29 55 46Z" fill="#0e3549" stroke="#9fe4d5" stroke-width="1.5"/>
+   <path d="M38 63 55 46 70 31M38 63 21 46 6 31" fill="none" stroke="#d9efff" stroke-width="1.5"/>
+   <g fill="#fff"><path d="m38 25 4 4-4 4-4-4ZM21 42l4 4-4 4-4-4ZM55 42l4 4-4 4-4-4ZM34 59h8v4l-4 3-4-3Z"/></g>
+   <circle cx="38" cy="48" r="4" fill="#72e3c2"/><path d="M10 28Q38 -6 66 28" fill="none" stroke="#5ea1c8" stroke-dasharray="3 3"/>
+  </svg>
+  <div><h1>T-10 <span>v1.5</span>　MLB</h1><p>先發、牛棚、打線與 <span>Monte Carlo 模擬</span></p></div>
+ </div>
+</header>
+<div class="tabs" role="tablist">
+<a role="tab" href="#v15" aria-controls="v15" aria-selected="true">模型追蹤</a><a role="tab" href="#v15study" aria-controls="v15study" aria-selected="false">模型回測</a><a role="tab" href="#journal" aria-controls="journal" aria-selected="false">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
+
+<section id="v15" class="f15 tabpanel active" role="tabpanel">
+ <div class="plate">
+  <div class="line">
+   <div><div class="label">MLB 例行賽　/　前瞻追蹤</div><h2>賽前分析與賽後檢討</h2></div>
+  </div>
+   <p class="n15" style="margin-top:7px">尚無 v1.5 場次。兩輪報價與球員資料到齊後，這裡會顯示預測與賽果。</p>
+ </div>
+ <div class="plate" id="inspect15">
+  <div class="line"><div><div class="label warm">歷史試算　/　國際收盤價</div><h2>多加一項條件，表現如何？</h2></div>
+   <a href="#v15study" data-open15="v15study">比較全部組合 →</a></div>
+  <p class="n15" style="margin-top:6px">2021–23 年逐年估計，凍結參數後檢驗 2024/04/02 至 2025/08/16 的 2,266 場。實際先發名單及收盤價在 T-10 當下可能尚未公開。</p>
+  <div class="pair" style="margin-top:14px">
+   <div>
+    <h3>選擇目標與必要條件</h3>
+    <div class="toggle-group" role="group" aria-label="分析方向">
+     <button type="button" data-zone="FAV" aria-pressed="false">熱門獨贏<small>G ≥ +6</small></button>
+     <button type="button" data-zone="DOG" aria-pressed="true">冷門 +1.5<small>G ≤ −6</small></button>
+    </div>
+    <div class="toggle-group" role="group" aria-label="同時通過的條件">
+     <button type="button" data-method="sp" title="調整後 ERA 較低" aria-pressed="true">先發</button>
+     <button type="button" data-method="pen" title="近三天負荷較低" aria-pressed="true">牛棚</button>
+     <button type="button" data-method="bat" title="九棒加權 OPS 較高" aria-pressed="true">打線</button>
+     <button type="button" data-method="mc" title="高於市場至少 2 個百分點" aria-pressed="true">模擬</button>
+    </div>
+    <small style="margin-top:9px">可複選，需同時符合所有勾選項目。取消全部即可查看原始 G 基準。每項條件都以目標球隊為準。</small>
+   </div>
+   <div class="experiment" aria-live="polite">
+    <div class="line"><h3 id="selected15"></h3><small id="sample15"></small></div>
+    <div class="rail"><i id="bar15"></i></div>
+    <small id="coverage15"></small>
+    <div class="compare">
+      <div><small>命中率</small><b id="hit15">—</b><span id="lift_hit15"></span><small id="base_hit15"></small></div>
+      <div><small>模擬 ROI</small><b id="roi15">—</b><span id="lift_roi15"></span><small id="base_roi15"></small></div>
+    </div>
+    <small class="readout" id="finding15"></small>
+    <small id="years15"></small>
+   </div>
+  </div>
+  <noscript>開啟 JavaScript 後即可互動比較各組條件。</noscript>
+ </div>
+ <div class="plate">
+  <div class="label">判讀方式　/　目標球隊</div>
+  <h2>四個條件怎麼算？</h2>
+  <div class="signs"><div><b>先發</b><small>調整後 ERA 較低</small></div><div><b>牛棚</b><small>近三天負荷較低</small></div><div><b>打線</b><small>九棒加權 OPS 較高</small></div><div><b>模擬</b><small>高於市場至少 2 個百分點</small></div></div>
+  <p class="n15">先發 ERA 代表每九局平均責失分。打線 OPS 為上壘率加長打率。模擬同時使用這些球員指標，四項條件彼此相關。G 以百分點表示，等於熱門隊獨贏機率加上至少贏兩分機率，再減去 100%。</p>
+  <details class="readout"><summary>查看取樣限制、加權方式與模擬規則</summary>
+   <ul class="how15">
+    <li>投手和打者都只看本季截至比賽前一天的統計。兩隊各需先發投手至少取得 9 個出局數，先發九棒中至少七人各累積 10 打席。歷史回測若確認新人為 0 打席，可套用參考值。實際抓取若缺統計列，則跳過該場。</li>
+    <li>為減少少量出賽的波動，先發投手加入 40 局、ERA 4.25 的參考值。打者上壘率以 100 次上壘機會、上壘率 .320 為參考，長打率則以 90 打數、長打率 .410 為參考。第一棒權重 1.12，每棒遞減 0.03 至第九棒 0.88。</li>
+    <li>牛棚疲勞用後援投手取得的出局數估計。昨天乘 1、前天乘 0.65、三天前乘 0.35 後加總。這個指標未直接測量球數與個別投手恢復情形。</li>
+    <li>Monte Carlo 以負二項分布模擬雙方前九局得分，平手時依訓練期的延長賽勝差抽樣。每場模擬 10 萬次，目標機率比國際去水機率高至少 2 個百分點，才通過模擬條件。</li>
+   </ul>
+  </details>
+  <p class="n15">想查賽前兩輪報價與臺彩價格，可開啟 <a href="#journal" data-open15="journal">v1.4 逐場追蹤</a>。所有損益都是模擬結果。</p>
+ </div>
+<p class="credit15">歷史球員資料來自 <a href="https://www.retrosheet.org/downloads/csvdownloads.html" rel="noopener">Retrosheet</a>。<span lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</span></p>
+</section>
+<section class="f15 tabpanel" id="v15study" role="tabpanel">
+ <div class="plate">
+  <div class="label warm">2024–25　/　歷史驗證</div>
+  <h2>哪些條件能同時提高命中率與 ROI？</h2>
+  <div class="stats">
+   <div><small>驗證場次</small><b>2,266</b></div>
+   <div><small>命中率顯著提升</small><b>0 / 30</b></div>
+   <div><small>ROI 顯著提升</small><b>0 / 30</b></div>
+   <div><small>顯著正報酬</small><b>0 / 30</b></div>
+  </div>
+   <p>尚無組合同時通過命中率和 ROI 提升檢驗。單一組合錄得正報酬仍需用新比賽驗證。</p>
+  <p class="n15" style="margin-top:9px">2021–23 年逐年向前估計，共 3,707 場。固定截至 2023 年的模型參數，於 2024/04/02 至 2025/08/16 檢驗。歷史採實際先發名單與國際收盤價，缺少當時發布時間與臺彩同步紀錄。</p>
+ </div>
+ <div class="plate">
+  <div class="label">冷門 +1.5　/　篩選後的變化</div>
+  <h2>多加模擬條件，有沒有幫助？</h2>
+  <div class="scroll15"><table>
+   <thead><tr><th>條件</th><th>命中率</th><th>驗證 ROI</th><th>命中／通過</th><th>ROI 95% 區間</th><th>前段命中率</th><th>前段 ROI</th><th>2024 ROI</th><th>2025 ROI</th></tr></thead>
+   <tbody>    <tr><td>原始 G</td>
+    <td>62.53%</td><td>-4.36%</td><td>781 / 1249</td>
+    <td>-8.42% ～ -0.31%</td><td>64.08%</td><td>-1.02%</td>
+    <td>-3.62%</td><td>-5.42%</td></tr>
+    <tr><td>先發、牛棚、打線</td>
+    <td>66.09%</td><td>+0.29%</td><td>76 / 115</td>
+    <td>-13.09% ～ +13.66%</td><td>62.91%</td><td>-4.48%</td>
+    <td>+0.20%</td><td>+0.40%</td></tr>
+    <tr><td>三項再加模擬</td>
+    <td>66.67%</td><td>+2.02%</td><td>54 / 81</td>
+    <td>-13.55% ～ +17.59%</td><td>60.95%</td><td>-6.57%</td>
+    <td>+5.44%</td><td>-1.66%</td></tr>
+</tbody>
+  </table></div>
+  <p class="n15">三項與四項的場次重疊。兩組驗證期的 ROI 區間都包含零，前段也都虧損。四項組在 2025 年轉負，尚無證據支持把模擬列為必要條件。熱門獨贏在驗證期沒有一場通過模擬門檻，命中率和報酬都無法估計。</p>
+ </div>
+ <div class="plate">
+  <details>
+   <summary>穩健性檢查　·　改用精確機率，結果如何？</summary>
+   <p class="n15">用相同參數直接加總得分機率，與模擬平均相差 0.12 個百分點，有 10 場跨過 2 個百分點門檻。下列調整各自與原四項組比較，只作敏感度檢查。</p>
+   <div class="scroll15"><table><thead><tr><th>冷門 +1.5</th><th>命中／場次</th><th>命中率</th><th>ROI</th></tr></thead><tbody>
+   <tr><td>原四項組</td><td>54 / 81</td><td>66.67%</td><td>+2.02%</td></tr>
+   <tr><td>改用精確機率</td><td>55 / 82</td><td>67.07%</td><td>+2.61%</td></tr>
+   <tr><td>九棒均有打席</td><td>47 / 71</td><td>66.20%</td><td>+1.24%</td></tr>
+   <tr><td>另限 G ≤ −12</td><td>11 / 18</td><td>61.11%</td><td>-9.36%</td></tr>
+   </tbody></table></div>
+  </details>
+  <div class="line" style="margin-top:10px"><h2>逐組比較</h2><button type="button" id="export15">匯出篩選 CSV</button></div>
+  <div class="controls">
+   <select id="zone15" aria-label="篩選目標"><option value="">全部方向</option><option value="FAV">熱門獨贏</option><option value="DOG">冷門 +1.5</option></select>
+   <select id="filter15" aria-label="篩選組合">
+    <option value="">全部條件</option>
+<option value="sp">含先發</option><option value="pen">含牛棚</option><option value="bat">含打線</option><option value="mc">含模擬</option>    <option value="both">勝率及 ROI 皆提升</option><option value="profit">ROI 為正</option>
+    <option value="confirmed">兩項皆顯著提升</option><option value="positive">顯著正報酬</option>
+   </select>
+   <select id="sort15" aria-label="排序方法"><option value="">按方向、條件數</option><option value="hit">命中率由高到低</option><option value="roi">ROI 由高到低</option><option value="n">樣本由多到少</option></select>
+   <small id="count15" aria-live="polite"></small>
+  </div>
+  <small>點條件名稱可回到互動試算。升幅和原始 G 基準相比，單位為百分點。顯著性另以通過組和未通過組比較。表格可左右滑動。</small>
+  <div class="scroll15" tabindex="0" role="region" aria-label="各條件歷史驗證結果">
+   <table class="pin15" id="table15">
+    <thead><tr><th scope="col">方向／條件</th><th scope="col">命中率</th><th scope="col">模擬 ROI</th><th scope="col">命中／通過</th><th scope="col">覆蓋率</th><th scope="col">命中升幅</th><th scope="col">ROI 升幅</th><th scope="col">通過檢驗</th><th scope="col">ROI 95% 區間</th><th scope="col">未過場次</th><th scope="col">未過命中率</th><th scope="col">未過 ROI</th><th scope="col">命中率差</th><th scope="col">ROI 差</th><th scope="col">命中差校正 p</th><th scope="col">ROI 差校正 p</th><th scope="col">正報酬校正 p</th><th scope="col">市場預期</th><th scope="col">模型預期</th><th scope="col">2024 場次</th><th scope="col">2024 命中率</th><th scope="col">2024 ROI</th><th scope="col">2025 場次</th><th scope="col">2025 命中率</th><th scope="col">2025 ROI</th><th scope="col">前段場次</th><th scope="col">前段命中率</th><th scope="col">前段 ROI</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+  <small id="none15" hidden>沒有符合條件的組合。請改選其他篩選條件。</small>
+  <details>
+   <summary>樣本來源、報酬與統計檢驗</summary>
+   <ul class="how15">
+     <li>原始國際盤 10,522 場，與球員賽事核對後保留 10,212 場。其中 6,624 場落在正、負 G 目標區間。符合 G 分區但球員資料不足或門檻未達者 651 場。兩期共 5,973 場可比較。</li>
+    <li>熱門獨贏採 G ≥ +6，冷門受讓 1.5 分採 G ≤ −6。每個方向以同一批資料完整的比賽為分母。四項條件產生 15 種非空組合，多組可能包含同一場比賽，場次不能相加。</li>
+    <li>每場模擬 1 單位，命中賺十進位收盤賠率減 1，未中損失 1。ROI 為淨損益除以總投入。覆蓋率是通過場次占該方向可比較場次的比例。</li>
+    <li>命中率差、ROI 差各用通過組減去同方向未通過組，另檢驗通過組 ROI 能否高於 0。各項檢驗分別以 Holm 法校正 30 次比較。標示通過須前段也為正、後段校正 p &lt; 0.05。95% 區間按日分群，未校正多重比較。</li>
+    <li>兩組各需至少 50 場、30 個比賽日、10 勝與 10 負。樣本不足只看描述值。歷史庫曾用於其他研究，仍需用新賽事確認可重現性。</li>
+   </ul>
+  </details>
+ </div>
+ <div class="plate">
+  <h2>模型和市場誰估得更準？</h2>
+  <p class="n15">比較相同目標、相同場次的預估機率與實際結果。Brier 分數是預測機率和結果（命中 1、未中 0）之差的平方平均，越小越好。</p>
+  <div class="scroll15"><table>
+   <thead><tr><th>目標</th><th>場次</th><th>模型 Brier</th><th>市場 Brier</th><th>實際命中</th><th>模型預期</th><th>市場預期</th></tr></thead>
+   <tbody><tr>
+    <td>熱門獨贏</td><td>1017</td><td>0.2387</td><td>0.2255</td><td>64.50%</td><td>55.45%</td><td>66.15%</td>
+   </tr><tr>
+    <td>冷門 +1.5</td><td>1249</td><td>0.2360</td><td>0.2334</td><td>62.53%</td><td>62.79%</td><td>63.21%</td>
+   </tr><tr>
+    <td>全部</td><td>2266</td><td>0.2372</td><td>0.2298</td><td>63.42%</td><td>59.50%</td><td>64.53%</td>
+   </tr></tbody>
+  </table></div>
+  <a href="#v15" data-open15="v15">回到模型追蹤與試算 ↑</a>
+ </div>
+ <p class="credit15">歷史球員資料來自 <a href="https://www.retrosheet.org/downloads/csvdownloads.html" rel="noopener">Retrosheet</a>。<span lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</span></p>
+
+</section>
+<script>
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const all=s=>Array.from(document.querySelectorAll(s));
+ function show(panel,target){
+   document.querySelector('[aria-controls="'+panel+'"]').click();
+   (target||document.querySelector('body[data-page="t10"] .tabs')).scrollIntoView({block:'start'});
+ }
+ // Navigation inside an already-open T-10 document doesn't reload the base template.
+ window.addEventListener('hashchange',()=>{
+   const target=$(location.hash.slice(1));
+   const panel=target?.closest('.tabpanel');
+   if(panel)show(panel.id,target===panel?null:target);
+   else if(!location.hash)show('v15');
+ });
+ all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});
+ function save(name,rows){
+   const quote=value=>{
+     let t=String(value==null?'':value).trim();
+     if (/^[=+@-]/.test(t)&&!/^[-+]\d+(\.\d+)?%?$/.test(t)) t="'"+t;
+     return '"'+t.replace(/"/g,'""')+'"';
+   };
+   const csv=rows.map(r=>r.map(quote).join(',')).join('\r\n');
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+   link.download='T10_v15_'+name+'.csv';link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+ }
+ const rows=[{"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 1.0, "days": 296, "days_other": 0, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": null, "dev_delta_roi": null, "dev_hit": 0.6420215255030417, "dev_n": 2137, "dev_roi": -0.05311518567102593, "dev_valid": true, "dev_wins": 1372, "fair": 0.6615115202877673, "hit": 0.6450344149459194, "hit_hi": 0.6745037938344209, "hit_lo": 0.6155650360574179, "hit_other": null, "key": "base", "label": "\u539f\u59cb G", "lift_hit": 0.0, "lift_roi": 0.0, "n": 1017, "n_other": 0, "p_hit": null, "p_profit": null, "p_roi": null, "prob": 0.5545266961651918, "roi": -0.05674692870938111, "roi_hi": -0.013324381726465002, "roi_lo": -0.10016947569229723, "roi_other": null, "valid": true, "wins": 656, "wins_other": 0, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.653910149750416, "n": 601, "roi": -0.037483042302126346, "wins": 393}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.6322115384615384, "n": 416, "roi": -0.08457768767755446, "wins": 263}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.767944936086529, "days": 287, "days_other": 169, "delta_hit": -0.03184747932897847, "delta_hit_hi": 0.0406259747026555, "delta_hit_lo": -0.10432093336061243, "delta_roi": -0.06449051230513266, "delta_roi_hi": 0.04312236797491223, "delta_roi_lo": -0.17210339258517754, "dev_delta_hit": -0.016101842868223026, "dev_delta_roi": -0.047931861280231476, "dev_hit": 0.6389850057670127, "dev_n": 1734, "dev_roi": -0.06215427790122401, "dev_valid": true, "dev_wins": 1108, "fair": 0.6637843009423353, "hit": 0.6376440460947503, "hit_hi": 0.6718964942429062, "hit_lo": 0.6033915979465945, "hit_other": 0.6694915254237288, "key": "sp", "label": "\u5148\u767c", "lift_hit": -0.00739036885116906, "lift_roi": -0.01496534995478005, "n": 781, "n_other": 236, "p_hit": 1.0, "p_profit": 0.1527884132632548, "p_roi": 1.0, "prob": 0.5640858258642766, "roi": -0.07171227866416116, "roi_hi": -0.02151135413515029, "roi_lo": -0.12191320319317203, "roi_other": -0.007221766359028512, "valid": true, "wins": 498, "wins_other": 158, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.6584269662921348, "n": 445, "roi": -0.03390271617707505, "wins": 293}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.6101190476190477, "n": 336, "roi": -0.12178744326759365, "wins": 205}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.5309734513274337, "days": 255, "days_other": 245, "delta_hit": -0.017051013277428306, "delta_hit_hi": 0.04540028115153552, "delta_hit_lo": -0.07950230770639213, "delta_roi": -0.02388262846248298, "delta_roi_hi": 0.06844626172184437, "delta_roi_lo": -0.11621151864681031, "dev_delta_hit": -0.005187173215131624, "dev_delta_roi": -0.007029004967939942, "dev_hit": 0.6396160558464223, "dev_n": 1146, "dev_roi": -0.05637477571465181, "dev_valid": true, "dev_wins": 733, "fair": 0.660160090397714, "hit": 0.6370370370370371, "hit_hi": 0.6799691904265753, "hit_lo": 0.5941048836474988, "hit_other": 0.6540880503144654, "key": "pen", "label": "\u725b\u68da", "lift_hit": -0.00799737790888233, "lift_roi": -0.011201586800987595, "n": 540, "n_other": 477, "p_hit": 1.0, "p_profit": 0.800177738210041, "p_roi": 1.0, "prob": 0.5553889444444444, "roi": -0.0679485155103687, "roi_hi": -0.004345129006663326, "roi_lo": -0.13155190201407407, "roi_other": -0.04406588704788573, "valid": true, "wins": 344, "wins_other": 312, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.6420118343195266, "n": 338, "roi": -0.05235504270636936, "wins": 217}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.6287128712871287, "n": 202, "roi": -0.09404056406359533, "wins": 127}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.8485742379547689, "days": 293, "days_other": 123, "delta_hit": -0.005086454680892638, "delta_hit_hi": 0.07463488974434872, "delta_hit_lo": -0.084807799106134, "delta_roi": -0.024215604772050384, "delta_roi_hi": 0.0957531622966872, "delta_roi_lo": -0.14418437184078797, "dev_delta_hit": -0.0017977261193949934, "dev_delta_roi": -0.02154981901080849, "dev_hit": 0.6417666303162486, "dev_n": 1834, "dev_roi": -0.056170681768487316, "dev_valid": true, "dev_wins": 1177, "fair": 0.6631325928484918, "hit": 0.6442641946697567, "hit_hi": 0.6752415498199864, "hit_lo": 0.613286839519527, "hit_other": 0.6493506493506493, "key": "bat", "label": "\u6253\u7dda", "lift_hit": -0.000770220276162692, "lift_roi": -0.003666866405993875, "n": 863, "n_other": 154, "p_hit": 1.0, "p_profit": 0.2606186671286083, "p_roi": 1.0, "prob": 0.5606254924681344, "roi": -0.06041379511537499, "roi_hi": -0.014773610478195705, "roi_lo": -0.10605397975255426, "roi_other": -0.0361981903433246, "valid": true, "wins": 556, "wins_other": 100, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.6498054474708171, "n": 514, "roi": -0.04652615925682248, "wins": 334}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.6361031518624641, "n": 349, "roi": -0.08086721870075028, "wins": 222}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.14255519023015495, "dev_delta_roi": -0.1892083964330332, "dev_hit": 0.5, "dev_n": 8, "dev_roi": -0.24161526803224617, "dev_valid": false, "dev_wins": 4, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "mc", "label": "\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.4169124877089479, "days": 231, "days_other": 264, "delta_hit": -0.03435919055649239, "delta_hit_hi": 0.029453105071585745, "delta_hit_lo": -0.09817148618457053, "delta_roi": -0.053968860044609074, "delta_roi_hi": 0.04036186473532481, "delta_roi_lo": -0.14829958482454297, "dev_delta_hit": -0.0200323528205274, "dev_delta_roi": -0.03770459719883081, "dev_hit": 0.6306695464362851, "dev_n": 926, "dev_roi": -0.0744817122071907, "dev_valid": true, "dev_wins": 584, "fair": 0.6619275078176154, "hit": 0.625, "hit_hi": 0.6740379597154142, "hit_lo": 0.5759620402845858, "hit_other": 0.6593591905564924, "key": "sp_pen", "label": "\u5148\u767c\uff0b\u725b\u68da", "lift_hit": -0.0200344149459194, "lift_roi": -0.03146856834459506, "n": 424, "n_other": 593, "p_hit": 1.0, "p_profit": 0.4256498580201813, "p_roi": 1.0, "prob": 0.5645579952830189, "roi": -0.08821549705397617, "roi_hi": -0.015902393081013474, "roi_lo": -0.1605286010269389, "roi_other": -0.0342466370093671, "valid": true, "wins": 265, "wins_other": 391, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.63671875, "n": 256, "roi": -0.0627731485444136, "wins": 163}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.6071428571428571, "n": 168, "roi": -0.12698479002092866, "wins": 102}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.6460176991150443, "days": 279, "days_other": 220, "delta_hit": -0.029185692541856878, "delta_hit_hi": 0.033435338782501295, "delta_hit_lo": -0.09180672386621505, "delta_roi": -0.06303051343646016, "delta_roi_hi": 0.029673469265058802, "delta_roi_lo": -0.15573449613797913, "dev_delta_hit": -0.023269949038370874, "dev_delta_roi": -0.06019595729004945, "dev_hit": 0.6348238482384824, "dev_n": 1476, "dev_roi": -0.07173452482344647, "dev_valid": true, "dev_wins": 937, "fair": 0.6656227519492601, "hit": 0.634703196347032, "hit_hi": 0.6706704258557005, "hit_lo": 0.5987359668383635, "hit_other": 0.6638888888888889, "key": "sp_bat", "label": "\u5148\u767c\uff0b\u6253\u7dda", "lift_hit": -0.010331218598887415, "lift_roi": -0.022311686172198295, "n": 657, "n_other": 360, "p_hit": 1.0, "p_profit": 0.10073656721452998, "p_roi": 1.0, "prob": 0.570505403348554, "roi": -0.0790586148815794, "roi_hi": -0.026453516890740505, "roi_lo": -0.1316637128724183, "roi_other": -0.016028101445119243, "valid": true, "wins": 417, "wins_other": 239, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.6543535620052771, "n": 379, "roi": -0.043081355735508614, "wins": 248}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.6079136690647482, "n": 278, "roi": -0.12810674875338093, "wins": 169}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.14255519023015495, "dev_delta_roi": -0.1892083964330332, "dev_hit": 0.5, "dev_n": 8, "dev_roi": -0.24161526803224617, "dev_valid": false, "dev_wins": 4, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "sp_mc", "label": "\u5148\u767c\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.45427728613569324, "days": 240, "days_other": 255, "delta_hit": -0.03572013572013577, "delta_hit_hi": 0.02816312195251533, "delta_hit_lo": -0.09960339339278687, "delta_roi": -0.0584667780166392, "delta_roi_hi": 0.03558277740230109, "delta_roi_lo": -0.1525163334355795, "dev_delta_hit": -0.00166572756726302, "dev_delta_roi": -0.005956054245308089, "dev_hit": 0.6411290322580645, "dev_n": 992, "dev_roi": -0.05630642671495563, "dev_valid": true, "dev_wins": 636, "fair": 0.6624582732378778, "hit": 0.6255411255411255, "hit_hi": 0.6719391003848314, "hit_lo": 0.5791431506974196, "hit_other": 0.6612612612612613, "key": "pen_bat", "label": "\u725b\u68da\uff0b\u6253\u7dda", "lift_hit": -0.01949328940479389, "lift_roi": -0.03190664877014235, "n": 462, "n_other": 555, "p_hit": 1.0, "p_profit": 0.2910121691204358, "p_roi": 1.0, "prob": 0.5611598484848485, "roi": -0.08865357747952346, "roi_hi": -0.020340417082048645, "roi_lo": -0.15696673787699827, "roi_other": -0.030186799462884262, "valid": true, "wins": 289, "wins_other": 367, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.6258741258741258, "n": 286, "roi": -0.08013376932272567, "wins": 179}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.625, "n": 176, "roi": -0.10249826573431985, "wins": 110}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.3095573283278586, "dev_delta_roi": -0.44347301654998317, "dev_hit": 0.3333333333333333, "dev_n": 6, "dev_roi": -0.495343074425361, "dev_valid": false, "dev_wins": 2, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "pen_mc", "label": "\u725b\u68da\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.14255519023015495, "dev_delta_roi": -0.1892083964330332, "dev_hit": 0.5, "dev_n": 8, "dev_roi": -0.24161526803224617, "dev_valid": false, "dev_wins": 4, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "bat_mc", "label": "\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.35103244837758113, "days": 210, "days_other": 271, "delta_hit": -0.048675833969951565, "delta_hit_hi": 0.01815142587911417, "delta_hit_lo": -0.1155030938190173, "delta_roi": -0.08029142497566488, "delta_roi_hi": 0.017924680443517735, "delta_roi_lo": -0.1785075303948475, "dev_delta_hit": -0.02430774485077758, "dev_delta_roi": -0.04781719074545308, "dev_hit": 0.626733921815889, "dev_n": 793, "dev_roi": -0.08318832762792296, "dev_valid": true, "dev_wins": 497, "fair": 0.6644078481803443, "hit": 0.6134453781512605, "hit_hi": 0.666607997233271, "hit_lo": 0.5602827590692501, "hit_other": 0.6621212121212121, "key": "sp_pen_bat", "label": "\u5148\u767c\uff0b\u725b\u68da\uff0b\u6253\u7dda", "lift_hit": -0.031589036794658854, "lift_roi": -0.05210652948273238, "n": 357, "n_other": 660, "p_hit": 1.0, "p_profit": 0.17905136033970864, "p_roi": 1.0, "prob": 0.5714238095238094, "roi": -0.10885345819211349, "roi_hi": -0.03095053034739488, "roi_lo": -0.1867563860368321, "roi_other": -0.028562033216448606, "valid": true, "wins": 219, "wins_other": 437, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": 0.6261682242990654, "n": 214, "roi": -0.08169971505922645, "wins": 134}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": 0.5944055944055944, "n": 143, "roi": -0.14948912973363673, "wins": 85}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.3095573283278586, "dev_delta_roi": -0.44347301654998317, "dev_hit": 0.3333333333333333, "dev_n": 6, "dev_roi": -0.495343074425361, "dev_valid": false, "dev_wins": 2, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "sp_pen_mc", "label": "\u5148\u767c\uff0b\u725b\u68da\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.14255519023015495, "dev_delta_roi": -0.1892083964330332, "dev_hit": 0.5, "dev_n": 8, "dev_roi": -0.24161526803224617, "dev_valid": false, "dev_wins": 4, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "sp_bat_mc", "label": "\u5148\u767c\uff0b\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.3095573283278586, "dev_delta_roi": -0.44347301654998317, "dev_hit": 0.3333333333333333, "dev_n": 6, "dev_roi": -0.495343074425361, "dev_valid": false, "dev_wins": 2, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "pen_bat_mc", "label": "\u725b\u68da\uff0b\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6450344149459194, "base_roi": -0.05674692870938111, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.0, "days": 0, "days_other": 296, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": -0.3095573283278586, "dev_delta_roi": -0.44347301654998317, "dev_hit": 0.3333333333333333, "dev_n": 6, "dev_roi": -0.495343074425361, "dev_valid": false, "dev_wins": 2, "fair": null, "hit": null, "hit_hi": null, "hit_lo": null, "hit_other": 0.6450344149459194, "key": "sp_pen_bat_mc", "label": "\u5148\u767c\uff0b\u725b\u68da\uff0b\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": null, "lift_roi": null, "n": 0, "n_other": 1017, "p_hit": null, "p_profit": null, "p_roi": null, "prob": null, "roi": null, "roi_hi": null, "roi_lo": null, "roi_other": -0.05674692870938111, "valid": false, "wins": 0, "wins_other": 656, "year2024": {"base_hit": 0.653910149750416, "base_n": 601, "base_roi": -0.037483042302126346, "hit": null, "n": 0, "roi": null, "wins": 0}, "year2025": {"base_hit": 0.6322115384615384, "base_n": 416, "base_roi": -0.08457768767755446, "hit": null, "n": 0, "roi": null, "wins": 0}, "zone": "FAV"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 1.0, "days": 303, "days_other": 0, "delta_hit": null, "delta_hit_hi": null, "delta_hit_lo": null, "delta_roi": null, "delta_roi_hi": null, "delta_roi_lo": null, "dev_delta_hit": null, "dev_delta_roi": null, "dev_hit": 0.640764331210191, "dev_n": 1570, "dev_roi": -0.010164453995274972, "dev_valid": true, "dev_wins": 1006, "fair": 0.6321209083928162, "hit": 0.6253002401921537, "hit_hi": 0.6517798983312818, "hit_lo": 0.5988205820530256, "hit_other": null, "key": "base", "label": "\u539f\u59cb G", "lift_hit": 0.0, "lift_roi": 0.0, "n": 1249, "n_other": 0, "p_hit": null, "p_profit": null, "p_roi": null, "prob": 0.627877870296237, "roi": -0.043632236740364566, "roi_hi": -0.0030933781722177756, "roi_lo": -0.08417109530851136, "roi_other": null, "valid": true, "wins": 781, "wins_other": 0, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6302864938608458, "n": 733, "roi": -0.036222716790685616, "wins": 462}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6182170542635659, "n": 516, "roi": -0.05415777573864883, "wins": 319}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.4499599679743795, "days": 261, "days_other": 272, "delta_hit": 0.01482022512652359, "delta_hit_hi": 0.07002690069529102, "delta_hit_lo": -0.040386450442243836, "delta_roi": 0.015078753234778766, "delta_roi_hi": 0.09952207318836644, "delta_roi_lo": -0.0693645667188089, "dev_delta_hit": -0.014991761673177617, "dev_delta_roi": -0.030459956792082635, "dev_hit": 0.6321321321321322, "dev_n": 666, "dev_roi": -0.027703180708677968, "dev_valid": true, "dev_wins": 421, "fair": 0.6350506463537429, "hit": 0.6334519572953736, "hit_hi": 0.6735832404162185, "hit_lo": 0.5933206741745287, "hit_other": 0.61863173216885, "key": "sp", "label": "\u5148\u767c", "lift_hit": 0.008151717103219935, "lift_roi": 0.00829391791216414, "n": 562, "n_other": 687, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6455252669039147, "roi": -0.035338318828200425, "roi_hi": 0.02554623624513859, "roi_lo": -0.09622287390153944, "roi_other": -0.05041707206297919, "valid": true, "wins": 356, "wins_other": 425, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6369230769230769, "n": 325, "roi": -0.030456993812808034, "wins": 207}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6286919831223629, "n": 237, "roi": -0.04203211895479336, "wins": 149}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.5300240192153723, "days": 273, "days_other": 258, "delta_hit": 0.006592999377242004, "delta_hit_hi": 0.06516682599154255, "delta_hit_lo": -0.05198082723705855, "delta_roi": 0.008372129036764084, "delta_roi_hi": 0.09828536510729143, "delta_roi_lo": -0.08154110703376326, "dev_delta_hit": 0.01038921417165406, "dev_delta_roi": 0.00791130260005853, "dev_hit": 0.6459390862944162, "dev_n": 788, "dev_roi": -0.006223919833971931, "dev_valid": true, "dev_wins": 509, "fair": 0.6328195906442695, "hit": 0.6283987915407855, "hit_hi": 0.6663851041466036, "hit_lo": 0.5904124789349674, "hit_other": 0.6218057921635435, "key": "pen", "label": "\u725b\u68da", "lift_hit": 0.003098551348631795, "lift_roi": 0.00393469955530866, "n": 662, "n_other": 587, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6310010271903322, "roi": -0.039697537185055906, "roi_hi": 0.018409403197281397, "roi_lo": -0.09780447756739322, "roi_other": -0.04806966622181999, "valid": true, "wins": 416, "wins_other": 365, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6217616580310881, "n": 386, "roi": -0.04898000552222632, "wins": 240}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6376811594202898, "n": 276, "roi": -0.02671553436567988, "wins": 176}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.4435548438751001, "days": 259, "days_other": 281, "delta_hit": -0.00783835025842139, "delta_hit_hi": 0.04507166450330223, "delta_hit_lo": -0.06074836502014501, "delta_roi": -0.0200732691399525, "delta_roi_hi": 0.060943491538483746, "delta_roi_lo": -0.10109002981838874, "dev_delta_hit": 0.01491370888961252, "dev_delta_roi": 0.009258514991764649, "dev_hit": 0.6486486486486487, "dev_n": 740, "dev_roi": -0.005269825050584111, "dev_valid": true, "dev_wins": 480, "fair": 0.6358333520737494, "hit": 0.6209386281588448, "hit_hi": 0.658126837620091, "hit_lo": 0.5837504186975986, "hit_other": 0.6287769784172662, "key": "bat", "label": "\u6253\u7dda", "lift_hit": -0.00436161203330887, "lift_roi": -0.011169673380518004, "n": 554, "n_other": 695, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6482522743682311, "roi": -0.05480191012088257, "roi_hi": 0.0016358438506011014, "roi_lo": -0.11123966409236624, "roi_other": -0.03472864098093007, "valid": true, "wins": 344, "wins_other": 437, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6470588235294118, "n": 323, "roi": -0.016672915889477235, "wins": 209}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.5844155844155844, "n": 231, "roi": -0.10811647781241474, "wins": 135}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.25380304243394713, "days": 206, "days_other": 295, "delta_hit": -0.0516612285238488, "delta_hit_hi": 0.007412487522624037, "delta_hit_lo": -0.11073494457032164, "delta_roi": -0.06070005610188681, "delta_roi_hi": 0.030566916464105684, "delta_roi_lo": -0.1519670286678793, "dev_delta_hit": -0.02074904635302277, "dev_delta_roi": -0.013069158418964999, "dev_hit": 0.6255924170616114, "dev_n": 422, "dev_roi": -0.01972075582009778, "dev_valid": true, "dev_wins": 264, "fair": 0.6226315130806387, "hit": 0.5867507886435331, "hit_hi": 0.6357760689485981, "hit_lo": 0.5377255083384682, "hit_other": 0.6384120171673819, "key": "mc", "label": "\u6a21\u64ec", "lift_hit": -0.03854945154862055, "lift_roi": -0.04529419718731666, "n": 317, "n_other": 932, "p_hit": 1.0, "p_profit": 0.5326116430238913, "p_roi": 1.0, "prob": 0.663212334384858, "roi": -0.08892643392768122, "roi_hi": -0.012848118966151068, "roi_lo": -0.16500474888921138, "roi_other": -0.02822637782579442, "valid": true, "wins": 186, "wins_other": 595, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.5966850828729282, "n": 181, "roi": -0.07425461569759083, "wins": 108}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.5735294117647058, "n": 136, "roi": -0.10845289789566916, "wins": 78}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.24979983987189752, "days": 197, "days_other": 292, "delta_hit": 0.01668924280984041, "delta_hit_hi": 0.07965685416824457, "delta_hit_lo": -0.04627836854856375, "delta_roi": 0.01849991897811445, "delta_roi_hi": 0.1143852975300015, "delta_roi_lo": -0.07738545957377259, "dev_delta_hit": -0.019635330175002186, "dev_delta_roi": -0.042422327494525895, "dev_hit": 0.6253687315634219, "dev_n": 339, "dev_roi": -0.04342680122187457, "dev_valid": true, "dev_wins": 212, "fair": 0.6353842566338896, "hit": 0.6378205128205128, "hit_hi": 0.6928225268153938, "hit_lo": 0.5828184988256317, "hit_other": 0.6211312700106724, "key": "sp_pen", "label": "\u5148\u767c\uff0b\u725b\u68da", "lift_hit": 0.012520272628359086, "lift_roi": 0.013878642179738384, "n": 312, "n_other": 937, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6470684615384615, "roi": -0.029753594560626182, "roi_hi": 0.05364199313856982, "roi_lo": -0.11314918225982218, "roi_other": -0.04825351353874063, "valid": true, "wins": 199, "wins_other": 582, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6120218579234973, "n": 183, "roi": -0.06814785075256934, "wins": 112}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6744186046511628, "n": 129, "roi": 0.024712675851200152, "wins": 87}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.1633306645316253, "days": 154, "days_other": 297, "delta_hit": 0.0025705976170372624, "delta_hit_hi": 0.07551295696863983, "delta_hit_lo": -0.0703717617345653, "delta_roi": -0.006668962713581507, "delta_roi_hi": 0.10396838231199207, "delta_roi_lo": -0.1173063077391551, "dev_delta_hit": -0.01462090999728094, "dev_delta_roi": -0.03879134233518207, "dev_hit": 0.6286764705882353, "dev_n": 272, "dev_roi": -0.042235258040540145, "dev_valid": true, "dev_wins": 171, "fair": 0.6395249584448487, "hit": 0.6274509803921569, "hit_hi": 0.6950179200231421, "hit_lo": 0.5598840407611716, "hit_other": 0.6248803827751196, "key": "sp_bat", "label": "\u5148\u767c\uff0b\u6253\u7dda", "lift_hit": 0.002150740200003165, "lift_roi": -0.005579716601835608, "n": 204, "n_other": 1045, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6724474019607843, "roi": -0.049211953342200174, "roi_hi": 0.05282086330097423, "roi_lo": -0.15124476998537456, "roi_other": -0.04254299062861867, "valid": true, "wins": 128, "wins_other": 653, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6666666666666666, "n": 117, "roi": 0.006729755774383504, "wins": 78}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.5747126436781609, "n": 87, "roi": -0.12444390698174371, "wins": 50}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.1753402722177742, "days": 160, "days_other": 296, "delta_hit": -0.016283193687103847, "delta_hit_hi": 0.05451672791138762, "delta_hit_lo": -0.08708311528559531, "delta_roi": -0.01358963187661591, "delta_roi_hi": 0.09591944585970169, "delta_roi_lo": -0.12309870961293351, "dev_delta_hit": -0.03961276639414357, "dev_delta_roi": -0.05152731116801269, "dev_hit": 0.6086956521739131, "dev_n": 299, "dev_roi": -0.05187860208097187, "dev_valid": true, "dev_wins": 182, "fair": 0.6259588392075692, "hit": 0.6118721461187214, "hit_hi": 0.6758898260282344, "hit_lo": 0.5478544662092084, "hit_other": 0.6281553398058253, "key": "sp_mc", "label": "\u5148\u767c\uff0b\u6a21\u64ec", "lift_hit": -0.013428094073432262, "lift_roi": -0.011206822124030742, "n": 219, "n_other": 1030, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6686648858447489, "roi": -0.05483905886439531, "roi_hi": 0.0442763332573562, "roi_lo": -0.15395445098614682, "roi_other": -0.0412494269877794, "valid": true, "wins": 134, "wins_other": 647, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6446280991735537, "n": 121, "roi": -0.006162151503141464, "wins": 78}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.5714285714285714, "n": 98, "roi": -0.11494013836145361, "wins": 56}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.24899919935948758, "days": 194, "days_other": 296, "delta_hit": 0.015120767316380901, "delta_hit_hi": 0.07637798456436891, "delta_hit_lo": -0.04613644993160711, "delta_roi": 0.01765182779794131, "delta_roi_hi": 0.11096442797284699, "delta_roi_lo": -0.07566077237696438, "dev_delta_hit": -0.0011509242403023867, "dev_delta_roi": -0.015292003457094461, "dev_hit": 0.6398963730569949, "dev_n": 386, "dev_roi": -0.021696767430434107, "dev_valid": true, "dev_wins": 247, "fair": 0.6359960154005838, "hit": 0.6366559485530546, "hit_hi": 0.6890030581092405, "hit_lo": 0.5843088389968688, "hit_other": 0.6215351812366737, "key": "pen_bat", "label": "\u725b\u68da\uff0b\u6253\u7dda", "lift_hit": 0.01135570836090094, "lift_roi": 0.013256536809022366, "n": 311, "n_other": 938, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6496026366559484, "roi": -0.0303756999313422, "roi_hi": 0.04908878310854227, "roi_lo": -0.10984018297122668, "roi_other": -0.04802752772928351, "valid": true, "wins": 198, "wins_other": 583, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6611111111111111, "n": 180, "roi": 0.0065752572616791126, "wins": 119}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6030534351145038, "n": 131, "roi": -0.08114800752480658, "wins": 79}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.14251401120896717, "days": 139, "days_other": 299, "delta_hit": -0.02819479851865836, "delta_hit_hi": 0.04745776953131832, "delta_hit_lo": -0.10384736656863504, "delta_roi": -0.0299523172084201, "delta_roi_hi": 0.08692918519570544, "delta_roi_lo": -0.14683381961254563, "dev_delta_hit": -0.036835016835016776, "dev_delta_roi": -0.04843766466183698, "dev_hit": 0.6090909090909091, "dev_n": 220, "dev_roi": -0.05181467520131314, "dev_valid": true, "dev_wins": 134, "fair": 0.6237070264965481, "hit": 0.601123595505618, "hit_hi": 0.6688612684942273, "hit_lo": 0.5333859225170087, "hit_other": 0.6293183940242764, "key": "pen_mc", "label": "\u725b\u68da\uff0b\u6a21\u64ec", "lift_hit": -0.024176644686535687, "lift_roi": -0.02568369233804478, "n": 178, "n_other": 1071, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6648364606741574, "roi": -0.06931592907840935, "roi_hi": 0.03541214945397257, "roi_lo": -0.17404400761079125, "roi_other": -0.03936361186998925, "valid": true, "wins": 107, "wins_other": 674, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.5979381443298969, "n": 97, "roi": -0.07485759530714654, "wins": 58}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6049382716049383, "n": 81, "roi": -0.06267961273041546, "wins": 49}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.18254603682946358, "days": 170, "days_other": 298, "delta_hit": -0.05133855697029055, "delta_hit_hi": 0.013134081629940508, "delta_hit_lo": -0.11581119557052161, "delta_roi": -0.06582394602471722, "delta_roi_hi": 0.03350073096142718, "delta_roi_lo": -0.16514862301086164, "dev_delta_hit": -0.013732507055366439, "dev_delta_roi": -0.0107782654664743, "dev_hit": 0.6296296296296297, "dev_n": 297, "dev_roi": -0.018903773701530888, "dev_valid": true, "dev_wins": 187, "fair": 0.6258176264455448, "hit": 0.5833333333333334, "hit_hi": 0.6390973898779557, "hit_lo": 0.527569276788711, "hit_other": 0.6346718903036239, "key": "bat_mc", "label": "\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": -0.04196690685882032, "lift_roi": -0.053808045549428585, "n": 228, "n_other": 1021, "p_hit": 1.0, "p_profit": 0.6132643062963924, "p_roi": 1.0, "prob": 0.6686850877192981, "roi": -0.09744028228979315, "roi_hi": -0.011411367361600908, "roi_lo": -0.18346919721798538, "roi_other": -0.03161633626507592, "valid": true, "wins": 133, "wins_other": 648, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.5891472868217055, "n": 129, "roi": -0.08959806872430384, "wins": 76}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.5757575757575758, "n": 99, "roi": -0.10765892420846106, "wins": 57}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.09207365892714171, "days": 94, "days_other": 300, "delta_hit": 0.03917644352426952, "delta_hit_hi": 0.12987485811112987, "delta_hit_lo": -0.05152197106259082, "delta_roi": 0.0512156347082096, "delta_roi_hi": 0.18906952378415887, "delta_roi_lo": -0.08663825436773966, "dev_delta_hit": -0.012862336595587776, "dev_delta_roi": -0.03831286839527473, "dev_hit": 0.6291390728476821, "dev_n": 151, "dev_roi": -0.04479245415635449, "dev_valid": true, "dev_wins": 95, "fair": 0.6392203345502279, "hit": 0.6608695652173913, "hit_hi": 0.7490474240705159, "hit_lo": 0.5726917063642666, "hit_other": 0.6216931216931217, "key": "sp_pen_bat", "label": "\u5148\u767c\uff0b\u725b\u68da\uff0b\u6253\u7dda", "lift_hit": 0.035569325025237575, "lift_roi": 0.04650002382634883, "n": 115, "n_other": 1134, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6738481739130435, "roi": 0.002867787085984266, "roi_hi": 0.13661887451412205, "roi_lo": -0.13088330034215354, "roi_other": -0.04834784762222533, "valid": true, "wins": 76, "wins_other": 705, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6615384615384615, "n": 65, "roi": 0.001959319599149234, "wins": 43}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.66, "n": 50, "roi": 0.004048794818869825, "wins": 33}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.100080064051241, "days": 105, "days_other": 299, "delta_hit": 0.016334519572953732, "delta_hit_hi": 0.10830007275063783, "delta_hit_lo": -0.07563103360473036, "delta_roi": 0.03312396841694398, "delta_roi_hi": 0.1749807763706543, "delta_roi_lo": -0.10873283953676632, "dev_delta_hit": -0.07206763007853123, "dev_delta_roi": -0.11018545278095583, "dev_hit": 0.5759493670886076, "dev_n": 158, "dev_roi": -0.10926117968107729, "dev_valid": true, "dev_wins": 91, "fair": 0.6268137687552611, "hit": 0.64, "hit_hi": 0.7264950798909022, "hit_lo": 0.5535049201090978, "hit_other": 0.6236654804270463, "key": "sp_pen_mc", "label": "\u5148\u767c\uff0b\u725b\u68da\uff0b\u6a21\u64ec", "lift_hit": 0.014699759807846324, "lift_roi": 0.029808919536144944, "n": 125, "n_other": 1124, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.67056752, "roi": -0.013823317204219624, "roi_hi": 0.11968975347110068, "roi_lo": -0.14733638787953993, "roi_other": -0.046947285621163605, "valid": true, "wins": 80, "wins_other": 701, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6666666666666666, "n": 66, "roi": 0.02671945352488406, "wins": 44}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6101694915254238, "n": 59, "roi": -0.05917624717236953, "wins": 36}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.10968775020016013, "days": 112, "days_other": 298, "delta_hit": -0.013659875019692236, "delta_hit_hi": 0.07244888918026796, "delta_hit_lo": -0.09976863921965243, "delta_roi": -0.01801709086851218, "delta_roi_hi": 0.11380916602111456, "delta_roi_lo": -0.1498433477581389, "dev_delta_hit": -0.041419683629713044, "dev_delta_roi": -0.0656845333868322, "dev_hit": 0.6042780748663101, "dev_n": 187, "dev_roi": -0.06802541557106409, "dev_valid": true, "dev_wins": 113, "fair": 0.6319011539347019, "hit": 0.6131386861313869, "hit_hi": 0.693805574123205, "hit_lo": 0.5324717981395688, "hit_other": 0.6267985611510791, "key": "sp_bat_mc", "label": "\u5148\u767c\uff0b\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": -0.0121615540607668, "lift_roi": -0.016040836705993225, "n": 137, "n_other": 1112, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.678933211678832, "roi": -0.05967307344635779, "roi_hi": 0.06376943883705471, "roi_lo": -0.1831155857297703, "roi_other": -0.04165598257784561, "valid": true, "wins": 84, "wins_other": 697, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6575342465753424, "n": 73, "roi": 0.005462458697102653, "wins": 48}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.5625, "n": 64, "roi": -0.1339682897974924, "wins": 36}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.10568454763811048, "days": 109, "days_other": 300, "delta_hit": -0.021513252489080537, "delta_hit_hi": 0.06211835231510257, "delta_hit_lo": -0.10514485729326364, "delta_roi": -0.023830254409505543, "delta_roi_hi": 0.10481125960333856, "delta_roi_lo": -0.15247176842234964, "dev_delta_hit": 0.001350308641975273, "dev_delta_roi": 0.004786748775921801, "dev_hit": 0.6419753086419753, "dev_n": 162, "dev_roi": -0.005871624519798606, "dev_valid": true, "dev_wins": 104, "fair": 0.6270424173014464, "hit": 0.6060606060606061, "hit_hi": 0.6827277259005032, "hit_lo": 0.5293934862207089, "hit_other": 0.6275738585496866, "key": "pen_bat_mc", "label": "\u725b\u68da\uff0b\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": -0.01923963413154761, "lift_roi": -0.021311764752135864, "n": 132, "n_other": 1117, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6696893181818182, "roi": -0.06494400149250043, "roi_hi": 0.05300024439550785, "roi_lo": -0.1828882473805087, "roi_other": -0.04111374708299489, "valid": true, "wins": 80, "wins_other": 701, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.5972222222222222, "n": 72, "roi": -0.07974483784631044, "wins": 43}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6166666666666667, "n": 60, "roi": -0.047182997867928456, "wins": 37}, "zone": "DOG"}, {"base_hit": 0.6253002401921537, "base_roi": -0.043632236740364566, "confirmed_hit": false, "confirmed_profit": false, "confirmed_roi": false, "coverage": 0.06485188150520416, "days": 71, "days_other": 300, "delta_hit": 0.0442351598173516, "delta_hit_hi": 0.14999101099575163, "delta_hit_lo": -0.061520691361048416, "delta_roi": 0.06826311621002962, "delta_roi_hi": 0.2297587022794439, "delta_roi_lo": -0.09323246985938466, "dev_delta_hit": -0.03347960344547374, "dev_delta_roi": -0.05951666822514096, "dev_hit": 0.6095238095238096, "dev_n": 105, "dev_roi": -0.06570070810344791, "dev_valid": true, "dev_wins": 64, "fair": 0.6331638481670445, "hit": 0.6666666666666666, "hit_hi": 0.7685764836122314, "hit_lo": 0.5647568497211019, "hit_other": 0.622431506849315, "key": "sp_pen_bat_mc", "label": "\u5148\u767c\uff0b\u725b\u68da\uff0b\u6253\u7dda\uff0b\u6a21\u64ec", "lift_hit": 0.04136642647451294, "lift_roi": 0.06383612468640079, "n": 81, "n_other": 1168, "p_hit": 1.0, "p_profit": 1.0, "p_roi": 1.0, "prob": 0.6803466666666665, "roi": 0.020203887946036225, "roi_hi": 0.1759033667936845, "roi_lo": -0.13549559090161206, "roi_other": -0.048059228263993385, "valid": true, "wins": 54, "wins_other": 727, "year2024": {"base_hit": 0.6302864938608458, "base_n": 733, "base_roi": -0.036222716790685616, "hit": 0.6904761904761905, "n": 42, "roi": 0.05435815125002882, "wins": 29}, "year2025": {"base_hit": 0.6182170542635659, "base_n": 516, "base_roi": -0.05415777573864883, "hit": 0.6410256410256411, "n": 39, "roi": -0.016577626381340416, "wins": 25}, "zone": "DOG"}];
+ const zones=all('#v15 [data-zone]'),methods=all('#v15 [data-method]');
+ const pressed=b=>b.getAttribute('aria-pressed')==='true';
+ const set=(b,on)=>b.setAttribute('aria-pressed',String(on));
+ const direction={FAV:'熱門獨贏',DOG:'冷門 +1.5'};
+ const val=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
+ const pct=(n,signed=false)=>Number.isFinite(n)?(signed&&n>0?'+':'')+val(n*100)+'%':'—';
+ const pp=n=>Number.isFinite(n)?(n>0?'+':'')+val(n*100):'—';
+ const tone=n=>n>0?'up':n<0?'down':'';
+ const interval=r=>Number.isFinite(r.roi_lo)?pct(r.roi_lo,true)+' ～ '+pct(r.roi_hi,true):'—';
+ function evidence(r){
+   if(r.key==='base')return '基準';
+   if(!r.n)return '無通過場次';
+   if(!r.valid)return '樣本不足';
+   const ok=[r.confirmed_hit?'命中率差':'',r.confirmed_roi?'ROI 差':'',r.confirmed_profit?'正報酬':''].filter(Boolean);
+   return ok.length?ok.join('、'):'未通過';
+ }
+ function inspect(){
+   const zone=zones.find(pressed).dataset.zone;
+   const key=methods.filter(pressed).map(b=>b.dataset.method).join('_')||'base';
+   const r=rows.find(x=>x.zone===zone&&x.key===key);
+   if(!r)return;
+   $('selected15').textContent=direction[zone]+' · '+r.label;
+   $('sample15').textContent=r.n?r.wins+' 中 / '+r.n+' 場':'無通過場次';
+   $('bar15').style.width=pct(r.coverage);
+   $('coverage15').textContent='保留同方向場次的 '+pct(r.coverage)+'，排除 '+r.n_other+' 場';
+   for(const k of ['hit','roi']){
+     $(k+'15').textContent=pct(r[k],k==='roi');
+     const lift=r['lift_'+k],label=$('lift_'+k+'15');
+     label.className=tone(lift);
+     label.textContent=Number.isFinite(lift)&&r.key!=='base'?pp(lift)+' 個百分點':'';
+     $('base_'+k+'15').textContent='原始 G　'+pct(r['base_'+k],k==='roi');
+   }
+   $('finding15').textContent=(r.n?'ROI 95% 區間 '+interval(r)+'。':'本期無法估計。')+
+     (r.key==='base'?'同方向全部可比較場次。':'檢驗結果為「'+evidence(r)+'」。');
+   $('years15').textContent='前段 ROI '+pct(r.dev_roi,true)+'　·　2024 年 '+pct(r.year2024.roi,true)+'　·　2025 年 '+pct(r.year2025.roi,true);
+ }
+ zones.forEach(b=>b.onclick=()=>{zones.forEach(x=>set(x,x===b));inspect()});
+ methods.forEach(b=>b.onclick=()=>{set(b,!pressed(b));inspect()});
+ inspect();
+ function choose(r){
+   zones.forEach(b=>set(b,b.dataset.zone===r.zone));
+   methods.forEach(b=>set(b,r.key.split('_').includes(b.dataset.method)));
+   inspect();show('v15',$('inspect15'));
+   zones.find(pressed).focus({preventScroll:true});
+ }
+ const table=$('table15');
+ function cells(r){
+   const annual=y=>[y.n,pct(y.hit),pct(y.roi,true)];
+   return [direction[r.zone]+' · '+r.label,pct(r.hit),pct(r.roi,true),r.n?r.wins+' / '+r.n:'0 場',pct(r.coverage),
+     pp(r.lift_hit),pp(r.lift_roi),evidence(r),interval(r),r.n_other,pct(r.hit_other),pct(r.roi_other,true),
+     pp(r.delta_hit),pp(r.delta_roi),val(r.p_hit,4),val(r.p_roi,4),val(r.p_profit,4),pct(r.fair),pct(r.prob),
+     ...annual(r.year2024),...annual(r.year2025),r.dev_n,pct(r.dev_hit),pct(r.dev_roi,true)];
+ }
+ function fill(){
+   const zone=$('zone15').value, f=$('filter15').value,sort=$('sort15').value;
+   const match=r=>{
+     if(zone&&r.zone!==zone)return false;
+     if(f==='both')return r.lift_hit>0&&r.lift_roi>0;
+     if(f==='profit')return r.roi>0;
+     if(f==='confirmed')return r.confirmed_hit&&r.confirmed_roi;
+     if(f==='positive')return r.confirmed_profit;
+     return !f||r.key.split('_').includes(f);
+   };
+   const picked=rows.filter(match);
+   if(sort)picked.sort((a,b)=>(b[sort]??-Infinity)-(a[sort]??-Infinity));
+   const body=table.tBodies[0];
+   body.textContent='';
+   for(const r of picked){
+     const tr=body.insertRow();
+     if(r.key==='base')tr.className='base15';
+     const td=tr.insertCell();
+     const name=document.createElement('small'),btn=document.createElement('button');
+     name.textContent=direction[r.zone];btn.textContent=r.label;
+     btn.type='button';btn.onclick=()=>choose(r);td.append(name,btn);
+     cells(r).slice(1).forEach(txt=>{tr.insertCell().textContent=txt});
+     tr.cells[2].className=tone(r.roi);
+   }
+   table.parentElement.scrollTop=0;table.parentElement.scrollLeft=0;
+   $('none15').hidden=!!picked.length;
+   $('count15').textContent=picked.length+' / '+rows.length+' 列';
+   $('export15').disabled=!picked.length;
+   $('export15').onclick=()=>{
+     const headers=Array.from(table.tHead.rows[0].cells).map(c=>c.textContent);
+     save('study',[headers,...picked.map(cells)]);
+   };
+ }
+ ['zone15','filter15','sort15'].forEach(id=>$(id).onchange=fill);
+ fill();
+})();
+</script><style>
 .v14{font-variant-numeric:tabular-nums;line-height:1.65}
 .v14 .over{color:#83d0ff;font-size:.76rem;letter-spacing:.12em;font-weight:750}
 .v14 h1{margin:.2em 0;font:800 clamp(1.75rem,4.4vw,2.8rem)/1.25 system-ui;color:var(--ink)}
@@ -390,19 +764,16 @@
 .v14 [hidden]{display:none!important}
 body[data-page=t10] .tabs{overflow:auto}
 body[data-page=t10] .tabs a{white-space:nowrap}
-@media(max-width:720px){.v14 .split{display:block}.v14 .meter{grid-template-columns:repeat(2,1fr)}.v14 .pane{padding:14px}.v14 th,.v14 td{padding:9px 8px}.v14 select{min-width:0}.v14 .meter b{font-size:1.3rem}body[data-page=t10] .tabs{display:grid;grid-template-columns:1fr 1fr}body[data-page=t10] .tabs a{padding:9px 3px;font-size:.92rem}.v14 .cap{font-size:.9rem}.v14 .controls input{width:100%}}
+@media(max-width:720px){.v14 .split{display:block}.v14 .meter{grid-template-columns:repeat(2,1fr)}.v14 .pane{padding:14px}.v14 th,.v14 td{padding:9px 8px}.v14 select{min-width:0}.v14 .meter b{font-size:1.3rem}body[data-page=t10] .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}body[data-page=t10] .tabs a{padding:11px 1px;font-size:.85rem}body[data-page=t10] .tabs a:nth-child(n+4){border-top:1px solid var(--line)}.v14 .cap{font-size:.9rem}.v14 .controls input{width:100%}}
 </style>
-<div class="v14" style="padding-top:23px">
+<section class="v14 tabpanel" id="journal" role="tabpanel">
+<div style="margin-bottom:14px">
  <div class="over">MLB　/　T-10 v1.4　 · 　影子追蹤</div>
- <h1>賽前雙窗與賽後檢討</h1>
+ <h2>賽前雙窗與賽後檢討</h2>
  <p>記錄每場的報價與排除原因。國際盤和臺彩在兩個時間窗都合格，才進一步檢查方向與價格。所有損益均為等額模擬。</p>
- <div class="meter"><div><span>新版追蹤</span><b>0</b></div><div><span>國際兩窗齊全</span><b>0</b></div><div><span>臺彩也同步</span><b>0</b></div><div><span>已結算／影子入選</span><b>0 / 0</b></div></div>
+ <div class="meter"><div><span>v1.4 追蹤</span><b>0</b></div><div><span>國際兩窗齊全</span><b>0</b></div><div><span>臺彩也同步</span><b>0</b></div><div><span>已結算／影子入選</span><b>0 / 0</b></div></div>
 </div>
-<div class="tabs" role="tablist">
-<a role="tab" href="#journal" aria-controls="journal" aria-selected="true">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
-
-<section class="v14 tabpanel active" id="journal" role="tabpanel">
-<p class="cap">目前還沒有新版賽前紀錄。舊站 11 場保留供核對，沒有雙窗證據，全部排除於新版績效。<a href="#study" onclick="document.querySelector('[aria-controls=study]').click();return false">查看 35 組條件比較 →</a></p>
+<p class="cap">目前還沒有符合 v1.4 的賽前紀錄。舊站 11 場保留供核對，沒有雙窗證據，全部排除於 v1.4 績效。<a href="#study" onclick="document.querySelector('[aria-controls=study]').click();return false">查看 35 組條件比較 →</a></p>
 <div class="split">
  <div class="pane">
  <div class="over">01　/　資料查核</div><h2>開賽前的兩個時段</h2>
@@ -417,7 +788,7 @@ body[data-page=t10] .tabs a{white-space:nowrap}
 </div>
 <div class="pane"><h2>賽程與賽後檢討</h2>
 <div class="controls">
-<select id="vscope" aria-label="篩選紀錄"><option value="all">全部紀錄</option><option value="new">v1.4 追蹤</option><option value="up">即將開賽</option><option value="strong">正 G ≥ 12</option><option value="eligible">影子入選</option><option value="skip">新版未入選</option><option value="old">舊站對照</option></select>
+<select id="vscope" aria-label="篩選紀錄"><option value="all">全部紀錄</option><option value="new">v1.4 追蹤</option><option value="up">即將開賽</option><option value="strong">正 G ≥ 12</option><option value="eligible">影子入選</option><option value="skip">v1.4 未入選</option><option value="old">舊站對照</option></select>
 <input id="vsearch" type="search" placeholder="隊名、日期或場次編號" aria-label="搜尋賽事">
 <button id="vexport">匯出篩選 CSV</button><span id="vcount" aria-live="polite"></span></div>
 <small>左右滑動看各欄。客隊在前。型態指正區熱門贏至少兩分、負區冷門受讓過盤。目標按原始方向計分。單分差只看比分。破折號不計勝負。</small>
@@ -501,7 +872,7 @@ body[data-page=t10] .tabs a{white-space:nowrap}
 <td>10/15 06:13</td><td>10/15 06:13</td><td>—</td><td>849811</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table></div>
 <small id="vnone" hidden>沒有符合的比賽。可改選全部紀錄或清除關鍵字。</small>
-<details><summary>為什麼型態和目標可能不同？</summary><p>熱門隊贏 3–2 時，熱門獨贏命中，讓 1.5 分則沒有過盤。若冷門隊贏 10–1，受讓 +1.5 也過盤，最後分差是九分。舊站計分與新版影子紀錄分開。</p></details>
+<details><summary>為什麼型態和目標可能不同？</summary><p>熱門隊贏 3–2 時，熱門獨贏命中，讓 1.5 分則沒有過盤。若冷門隊贏 10–1，受讓 +1.5 也過盤，最後分差是九分。舊站計分與 v1.4 影子紀錄分開。</p></details>
 </div>
 <div class="pane"><h2>新資料累計　·　模擬報酬 —</h2>
 <div class="scroll"><table><thead><tr><th>分組</th><th>已核對</th><th>原始目標命中</th><th>命中率</th><th>市場預期中幾場</th><th>型態命中</th><th>真正一分差</th></tr></thead><tbody>

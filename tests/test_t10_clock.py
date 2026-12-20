@@ -24,6 +24,7 @@ LATE = START - timedelta(minutes=8)
 
 class ClockTests(unittest.TestCase):
     def setUp(self) -> None:
+        self.players = self.enterContext(patch("sports_analyzer.fetch.players15.fetch_players", return_value={}))
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.folder = Path(temporary.name)

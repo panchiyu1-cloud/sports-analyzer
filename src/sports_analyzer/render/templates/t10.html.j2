@@ -1,12 +1,13 @@
 {% extends "base.html.j2" %}
 {% import "_ui.html.j2" as ui %}
 {% import "_review.html.j2" as rv %}
-{% block description %}MLB T-10 價值版：G 值看比賽型態，運彩四種下法對國際公允價的 EV，以及每場的賽後檢討{% endblock %}
+{% block description %}T-10 v1.5 追蹤 MLB 先發、牛棚疲勞、打線強度和 Monte Carlo 模擬。比較交叉條件的歷史命中率、報酬與賽後結果。{% endblock %}
 {% block main %}
 {% set thr = (cfg.mlb_value_threshold * 100)|round|int %}
 {% set gt = (cfg.g_threshold * 100)|round|int %}
 {% set gap_h = (cfg.max_price_gap_minutes / 60)|round|int %}
 {% set hs = history.summary %}
+{% include "_v15.html.j2" %}
 {% include "_v14.html.j2" %}
 <section id="upcoming" class="tabpanel" role="tabpanel">
   <p class="howto">這裡沿用原站的早盤比價，可以檢查資料供應。舊版容許時間差 {{ gap_h }} 小時，獨立於 v1.4 的賽前雙窗。橘線為臺彩，藍線為國際市場。</p>

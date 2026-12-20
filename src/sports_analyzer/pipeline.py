@@ -35,7 +35,7 @@ from . import moves as moves_mod
 from . import notify, review_store, tw_ledger
 from . import sensor as sensor_mod
 from .analysis import fade as fade_mod
-from .analysis import pregame, review, t10_v14
+from .analysis import pregame, review, t10_v14, t10_v15
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
 from .analysis.mlb import g_value_block, t10_value_block
@@ -1363,7 +1363,10 @@ def render_latest() -> Path:
     if other.is_file():
         with other.open(encoding="utf-8-sig", newline="") as stream:
             v14["other"] = list(csv.DictReader(stream))
+    research = DATA_DIR / "mlb15.json"
     site = Site(
+        t15_games=t10_v15.dashboard(SNAPSHOT_DIR, v14, now),
+        t15_study=json.loads(research.read_text(encoding="utf8")) if research.exists() else {},
         v14=v14,
         now=now,
         football=football,
@@ -1643,8 +1646,14 @@ def _write_snapshot(day: date, sport: str, payload: dict[str, Any]) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{sport}.json"
     if sport == "mlb":
-        t10_v14.append(folder, payload.get("games", []), datetime.now(UTC))
+        observed = datetime.now(UTC)
+        t10_v14.append(folder, payload.get("games", []), observed)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    if sport == "mlb":
+        try:
+            t10_v15.capture(folder, payload.get("games", []), observed)
+        except Exception:
+            log.exception("T-10 v1.5 player capture failed. Original prices retained.")
     log.info("snapshot written: %s", path.relative_to(SNAPSHOT_DIR.parent.parent))
     return path
 

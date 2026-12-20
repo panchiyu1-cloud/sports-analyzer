@@ -94,7 +94,8 @@ def quote(row, stage):
     return dict(home=fav_home, p=p, c=c, g=g, zone=zone, ml=h, dog=a, rl=ra)
 
 
-def select(path):
+def select(path, selected_rows=None):
+    """Optionally expose the same chosen records for a game-ID join in v1.5."""
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Unexpected historical archive. Check the version before comparing.")
     game = defaultdict(list)
@@ -154,6 +155,8 @@ def select(path):
             for key, (hit, prob) in targets.items()
         }
         kept.append((date, q["zone"], tests, obs))
+        if selected_rows is not None:
+            selected_rows.append((r, q, tests))
     assert len(kept) == 10522
     assert [sum(x[1] == z for x in kept) for z in ("FAV", "DOG")] == [3554, 3259]
     return kept

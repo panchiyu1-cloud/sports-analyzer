@@ -1,0 +1,497 @@
+{# Distinct evidence types: append-only prospective records and a fixed historical replay. #}
+{% set games = t15_games or [] %}
+{% set study = t15_study or {} %}
+{% set methods = [('sp','先發','調整後 ERA 較低'),('pen','牛棚','近三天負荷較低'),('bat','打線','九棒加權 OPS 較高'),('mc','模擬','高於市場至少 2 個百分點')] %}
+{% macro pct(x) -%}{{ '%.2f%%'|format(x * 100) if x is number else '—' }}{%- endmacro %}
+{% macro ret(x) -%}{{ '%+.2f%%'|format(x * 100) if x is number else '—' }}{%- endmacro %}
+{% macro dec(x,d=2) -%}{{ '%.*f'|format(d,x) if x is number else '—' }}{%- endmacro %}
+{% macro tag(x) -%}{{ '通過' if x is true else ('未過' if x is false else '—') }}{%- endmacro %}
+<style>
+body[data-page=t10] .tabs {margin:12px 0 18px;scroll-margin-top:114px}
+body[data-page=t10] .tabpanel {scroll-margin-top:205px}
+.f15{--aqua:#64e2ca;--ice:#94d5ff;--edge:#2b4765;--sea:#0d213c;--dim:#abc0db;line-height:1.65;font-variant-numeric:tabular-nums}
+.f15 [hidden]{display:none!important}
+.f15 :is(h1,h2,h3,p){margin:0}
+.f15 h1{font:800 clamp(1.6rem,4vw,2.32rem)/1.25 var(--sans);letter-spacing:.015em}
+.f15 h1 span{font-size:.58em;color:var(--aqua);font-weight:700;letter-spacing:0}
+.f15 h2{font-size:1.19rem;line-height:1.45}
+.f15 h3{font-size:1rem}
+.f15 :is(small,.n15){font-size:.84rem;line-height:1.6;color:var(--dim)}
+.f15 small{display:block}
+.f15 a,.f15 summary{color:var(--ice)}
+.f15 summary{cursor:pointer;padding:7px 0}
+.f15 .intro{display:flex;align-items:center;gap:14px;padding-top:20px}
+.f15 .intro svg{flex:none;width:68px}
+.f15 .intro p{color:var(--ink-2);font-size:.93rem;margin-top:2px}
+.f15 .plate{margin:0 0 14px;border:1px solid var(--edge);border-radius:16px;background:linear-gradient(120deg,#122c4c,#0c1b32);padding:20px;min-width:0}
+.f15 .pair,.f15 .stats,.f15 .signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f15 .line{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.f15 .label{color:var(--aqua);font-size:.78rem;font-weight:750;letter-spacing:.09em;margin-bottom:4px}
+.f15 .warm{color:#f6c882}
+.f15 .stats,.f15 .signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0}
+.f15 .stats>div,.f15 .signs>div,.f15 .experiment{background:#07172b99;border-radius:10px;padding:12px 14px}
+.f15 .stats b{display:block;font-size:1.5rem;line-height:1.4}
+.f15 .signs b{display:block;padding-bottom:2px}
+.f15 .controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.f15 :is(select,button,input){font:inherit;border:1px solid #3b6285;border-radius:9px;color:var(--ink);padding:7px 12px;min-height:43px;background:#112a47;max-width:100%}
+.f15 :is(button,select){cursor:pointer}
+.f15 button:not(:disabled):hover{background:#204768}
+.f15 button:disabled{opacity:.55;cursor:default}
+.f15 button[aria-pressed=true]{background:#103e47;border-color:#51cbb9;color:#aff8e9}
+.f15 .toggle-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.f15 .toggle-group button{font-weight:650;padding:8px 3px}
+.f15 .toggle-group button[data-method]{text-align:left;padding:9px 12px;background:#0b1e36}
+.f15 .toggle-group button[data-method][aria-pressed=true]{background:#123c46}
+.f15 .toggle-group button[data-method]::after{content:"＋";float:right;color:var(--ice)}
+.f15 .toggle-group button[data-method][aria-pressed=true]::after{content:"✓";color:var(--aqua)}
+.f15 .compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:13px 0}
+.f15 .compare b{display:block;font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.45;letter-spacing:-.025em}
+.f15 .up{color:var(--aqua)}
+.f15 .down{color:#ffac9d}
+.f15 .rail{height:6px;background:#28455e;border-radius:6px;position:relative;overflow:hidden;margin:7px 0}
+.f15 .rail i{display:block;height:100%;background:var(--ice);border-radius:6px}
+.f15 .chip15{border:1px solid var(--edge);border-radius:7px;color:#c2d4eb;padding:2px 8px;font-size:.82rem}
+.f15 .chip15.y{background:#0b443f;border-color:#317469;color:#97e9d3}
+.f15 .chip15.n{color:#e1bc84}
+.f15 .row15{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:8px 0}
+.f15 .game{border-top:1px solid var(--edge);padding:10px 0;overflow-wrap:anywhere}
+.f15 .game strong{font-size:1.03rem}
+.f15 .game summary{font-size:.91rem}
+.f15 .game .lineup{line-height:1.8}
+.f15 .readout{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}
+.f15 .scroll15{overflow:auto;max-height:640px;border-radius:10px;margin:10px 0}
+.f15 table{width:100%;white-space:nowrap;border-collapse:separate;border-spacing:0;font-size:.89rem;background:#0b1c34}
+.f15 :is(td,th){padding:10px;text-align:right;border-bottom:1px solid #213b56}
+.f15 th{background:#193858;position:sticky;top:0;color:#c6d9ef;z-index:2}
+.f15 :is(td,th):first-child{text-align:left}
+.f15 tr:hover td,.f15 .base15 td{background-color:#15334e}
+.f15 .pin15 td:first-child{position:sticky;left:0;background:#102740;z-index:1;box-shadow:2px 0 0 #29415c}
+.f15 .pin15 th:first-child{left:0;z-index:3}
+.f15 .pin15 td:first-child button{padding:2px 0;min-height:32px;border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--ice);line-height:1.5}
+.f15 .pin15 td:first-child button:hover{color:var(--aqua)}
+.f15 .credit15{margin:14px 2px 4px;font-size:.8rem;color:var(--ink-2)}
+.f15 .credit15 a{font-weight:700}
+.f15 .how15{margin:8px 0 0;padding-left:1.3em;color:var(--ink-2)}
+.f15 .how15 li+li{margin-top:6px}
+.f15 #inspect15{scroll-margin-top:114px}
+@media(max-width:770px){
+ .f15 .pair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .f15 .plate{padding:14px}
+ .f15 .intro{padding-top:14px;gap:10px}
+ .f15 .intro svg{width:48px}
+ .f15 .intro p{font-size:.82rem;line-height:1.5}.f15 .intro p span{white-space:nowrap}
+ .f15 .intro h1{font-size:1.48rem}
+ .f15 .stats,.f15 .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .f15 .stats>div,.f15 .signs>div,.f15 .experiment{padding:10px}
+ .f15 .stats b{font-size:1.25rem}
+ .f15 .controls :is(select,input){font-size:16px;min-width:0;flex:1 0 auto}
+ .f15 .pin15 :is(td,th):first-child{white-space:normal;min-width:110px;max-width:110px}
+ .f15 .pin15 td:first-child button{text-align:left}
+ .f15 .pin15 :is(td,th){padding:9px 7px}
+ .f15 .pin15 td{font-size:.82rem}
+ .f15 .toggle-group button[data-method]{padding:8px}
+ .f15 .compare{gap:9px}
+ .f15 .compare small{font-size:.78rem}
+ body[data-page=t10] .tabpanel{scroll-margin-top:235px}
+}
+</style>
+<header class="f15">
+ <div class="intro">
+  <svg viewBox="0 0 76 68" aria-hidden="true">
+   <path d="M38 64 2 28Q38 -17 74 28Z" fill="#163f5c" stroke="#87cffa" stroke-width="1.8"/>
+   <path d="M38 64 16 42Q38 12 60 42Z" fill="#136061"/>
+   <path d="M38 63 21 46 38 29 55 46Z" fill="#0e3549" stroke="#9fe4d5" stroke-width="1.5"/>
+   <path d="M38 63 55 46 70 31M38 63 21 46 6 31" fill="none" stroke="#d9efff" stroke-width="1.5"/>
+   <g fill="#fff"><path d="m38 25 4 4-4 4-4-4ZM21 42l4 4-4 4-4-4ZM55 42l4 4-4 4-4-4ZM34 59h8v4l-4 3-4-3Z"/></g>
+   <circle cx="38" cy="48" r="4" fill="#72e3c2"/><path d="M10 28Q38 -6 66 28" fill="none" stroke="#5ea1c8" stroke-dasharray="3 3"/>
+  </svg>
+  <div><h1>T-10 <span>v1.5</span>　MLB</h1><p>先發、牛棚、打線與 <span>Monte Carlo 模擬</span></p></div>
+ </div>
+</header>
+{{ ui.tabs([("v15","模型追蹤",none),("v15study","模型回測",none),("journal","逐場追蹤",none),("study","條件交集",none),("upcoming","原站比價",cards|length),("history","原站檢討",history.n)]) }}
+{% macro credit() %}
+<p class="credit15">歷史球員資料來自 <a href="https://www.retrosheet.org/downloads/csvdownloads.html" rel="noopener">Retrosheet</a>。<span lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</span></p>
+{% endmacro %}
+<section id="v15" class="f15 tabpanel active" role="tabpanel">
+ <div class="plate">
+  <div class="line">
+   <div><div class="label">MLB 例行賽　/　前瞻追蹤</div><h2>賽前分析與賽後檢討</h2></div>
+   {% if games %}<button id="downloadGames15" type="button">匯出逐場 CSV</button>{% endif %}
+  </div>
+  {% if not games %}
+   <p class="n15" style="margin-top:7px">尚無 v1.5 場次。兩輪報價與球員資料到齊後，這裡會顯示預測與賽果。</p>
+  {% else %}
+   {% set scored = games|selectattr('locked')|selectattr('hit','boolean')|list %}
+   {% set paid = scored|selectattr('net','number')|list %}
+   <div class="stats">
+    <div><small>已追蹤／已鎖定</small><b>{{ games|length }} / {{ games|selectattr('locked')|list|length }}</b></div>
+    <div><small>命中／可計分</small><b>{{ scored|selectattr('hit')|list|length }} / {{ scored|length }}</b></div>
+    <div><small>臺彩模擬結算</small><b>{{ paid|length }} 場</b></div>
+    <div><small>臺彩模擬 ROI</small><b>{{ pct((paid|sum(attribute='net'))/paid|length) if paid else '—' }}</b></div>
+   </div>
+   <p class="n15">命中按原始 G 方向計分，客隊在前。臺彩損益只計 v1.4 已結算的模擬入選場次，每場 1 單位。v1.5 額外條件暫不更改入選規則。</p>
+   {% set dog_live = scored|selectattr('zone','equalto','DOG')|list %}
+   {% set triple = dog_live|selectattr('sp')|selectattr('pen')|selectattr('bat')|list %}
+   {% set full = triple|selectattr('mc')|list %}
+   <h3 style="margin-top:14px">冷門 +1.5　·　鎖定後已結算</h3>
+   <div class="scroll15"><table>
+    <thead><tr><th>條件</th><th>命中／場次</th><th>命中率</th><th>臺彩筆數</th><th>臺彩模擬 ROI</th></tr></thead>
+    <tbody>{% for name,group in [('全部',dog_live),('先發、牛棚、打線',triple),('三項再加模擬',full)] %}
+    {% set n=group|length %}{% set won=group|selectattr('hit')|list|length %}{% set priced=group|selectattr('net','number')|list %}
+     <tr><td>{{ name }}</td><td>{{ won }} / {{ n }}</td><td>{{ pct(won/n) if n else '—' }}</td><td>{{ priced|length }}</td><td>{{ ret((priced|sum(attribute='net'))/priced|length) if priced else '—' }}</td></tr>
+    {% endfor %}</tbody>
+   </table></div>
+   <small>各列場次重疊。臺彩模擬僅計已記錄淨損益的比賽，未取得價格的比賽也可核對命中率。</small>
+   <div class="controls">
+    <select id="gameFilter15" aria-label="篩選追蹤場次"><option value="all">全部紀錄</option><option value="locked">已鎖定</option><option value="incomplete">缺資料</option><option value="scored">已有賽果</option><option value="eligible">臺彩模擬入選</option><option value="four">四項皆通過</option></select>
+    <input id="gameSearch15" type="search" aria-label="搜尋 v1.5 場次" placeholder="隊名、投手、日期或編號">
+    <small id="gameCount15" aria-live="polite"></small>
+   </div>
+   {% for game in games %}
+    {% set m = game.model or {} %}
+    <article class="game" id="v15-{{ game.game_pk }}" data-record="{{ loop.index0 }}" data-flags="{{ 'locked' if game.locked else '' }} {{ 'incomplete' if game.status!='ready' else '' }} {{ 'scored' if game.score else '' }} {{ 'eligible' if game.eligible else '' }} {{ 'four' if game.sp and game.pen and game.bat and game.mc else '' }}">
+     <div class="line">
+      <small>{{ game.kickoff_utc|stamp }} 臺灣時間　·　#{{ game.game_pk }}</small>
+      <span class="chip15 {{ 'y' if game.locked else 'n' }}">{{ '賽前已鎖定' if game.locked else ('未鎖定' if game.status == 'ready' else '資料不足') }}</span>
+     </div>
+     <div class="line">
+      <strong>{{ game.away }} @ {{ game.home }}</strong>
+      {% if game.score %}<a href="reviews.html#m-mlb-{{ game.game_pk }}">終場 {{ game.score }}　{{ '命中' if game.hit is true else ('未中' if game.hit is false else '未計分') }}</a>{% endif %}
+     </div>
+     <div class="row15">
+      {% if game.target and game.side in ['home','away'] %}<b>{{ game[game.side] }} · {{ game.target }}</b>{% endif %}
+      <span>G {{ '%+.2f'|format(game.g*100) if game.g is number else '—' }}</span>
+      <span>市場 {{ pct(game.fair) }}</span><span>模擬 {{ pct(game.prob) }}</span>
+      {% if game.price is number %}<span>臺彩 {{ dec(game.price) }}</span>{% endif %}
+      {% if game.net is number %}<span>淨損益 {{ '%+.2f'|format(game.net) }}</span>{% endif %}
+     </div>
+     <div class="row15">{% for key,name,rule in methods %}<span title="{{ rule }}" class="chip15 {{ 'y' if game[key] is true else ('n' if game[key] is false else '') }}">{{ name }} {{ tag(game[key]) }}</span>{% endfor %}</div>
+     {% if game.reasons %}<small class="warm">{{ game.reasons|join('、') }}</small>{% endif %}
+     {% if m.home and m.away %}
+     <details>
+      <summary>投手、牛棚負荷、打序與 {{ '{:,}'.format(m.draws) if m.draws is number else '—' }} 次模擬</summary>
+      <small>延長賽機率 {{ pct(m.extra_rate) }}　·　分差一分機率 {{ pct(m.one_run) }}　·　模型資料至 {{ m.trained_through or '—' }} 年</small>
+      <div class="pair">
+       {% for side in ['away','home'] %}
+       {% set team=m[side] %}
+       <div class="experiment">
+        <b>{{ '客' if side=='away' else '主' }} · {{ game[side] }}</b>
+        <p>{{ team.starter }}　調整 ERA {{ dec(team.era) }}</p>
+        <small>前 3 日牛棚出局數 {{ team.pen_outs|join(' / ') }}（近到遠），加權 {{ dec(team.pen) }}</small>
+        <p class="lineup">打線 OPS {{ dec(team.ops,3) }}</p>
+        <small>{{ team.lineup|join('、') }}</small>
+        <div class="readout">預估 {{ dec(team.runs) }} 分　獨贏 {{ pct(m[side ~ '_win']) }}　讓 1.5 分 {{ pct(m[side ~ '_cover']) }}</div>
+       </div>
+       {% endfor %}
+      </div>
+     </details>
+     {% endif %}
+     <small>紀錄 {{ game.observed_at|stamp }}　·　{{ {'A':'前窗','B':'後窗'}.get(game.phase,'待取價') }}　·　球員統計截至 {{ game.as_of|stamp }}</small>
+    </article>
+   {% endfor %}
+   <button type="button" id="more15" hidden>查看更多場次</button>
+  {% endif %}
+ </div>
+ {% if study.rows %}
+ <div class="plate" id="inspect15">
+  <div class="line"><div><div class="label warm">歷史試算　/　國際收盤價</div><h2>多加一項條件，表現如何？</h2></div>
+   <a href="#v15study" data-open15="v15study">比較全部組合 →</a></div>
+  <p class="n15" style="margin-top:6px">2021–23 年逐年估計，凍結參數後檢驗 {{ study.start|stamp }} 至 {{ study.end|stamp }} 的 {{ '{:,}'.format(study.n) }} 場。實際先發名單及收盤價在 T-10 當下可能尚未公開。</p>
+  <div class="pair" style="margin-top:14px">
+   <div>
+    <h3>選擇目標與必要條件</h3>
+    <div class="toggle-group" role="group" aria-label="分析方向">
+     <button type="button" data-zone="FAV" aria-pressed="false">熱門獨贏<small>G ≥ +6</small></button>
+     <button type="button" data-zone="DOG" aria-pressed="true">冷門 +1.5<small>G ≤ −6</small></button>
+    </div>
+    <div class="toggle-group" role="group" aria-label="同時通過的條件">
+     {% for key,name,rule in methods %}
+     <button type="button" data-method="{{ key }}" title="{{ rule }}" aria-pressed="true">{{ name }}</button>
+     {% endfor %}
+    </div>
+    <small style="margin-top:9px">可複選，需同時符合所有勾選項目。取消全部即可查看原始 G 基準。每項條件都以目標球隊為準。</small>
+   </div>
+   <div class="experiment" aria-live="polite">
+    <div class="line"><h3 id="selected15"></h3><small id="sample15"></small></div>
+    <div class="rail"><i id="bar15"></i></div>
+    <small id="coverage15"></small>
+    <div class="compare">
+     {% for k,label in [('hit','命中率'),('roi','模擬 ROI')] %}
+      <div><small>{{ label }}</small><b id="{{ k }}15">—</b><span id="lift_{{ k }}15"></span><small id="base_{{ k }}15"></small></div>
+     {% endfor %}
+    </div>
+    <small class="readout" id="finding15"></small>
+    <small id="years15"></small>
+   </div>
+  </div>
+  <noscript>開啟 JavaScript 後即可互動比較各組條件。</noscript>
+ </div>
+ {% endif %}
+ <div class="plate">
+  <div class="label">判讀方式　/　目標球隊</div>
+  <h2>四個條件怎麼算？</h2>
+  <div class="signs">{% for key,name,rule in methods %}<div><b>{{ name }}</b><small>{{ rule }}</small></div>{% endfor %}</div>
+  <p class="n15">先發 ERA 代表每九局平均責失分。打線 OPS 為上壘率加長打率。模擬同時使用這些球員指標，四項條件彼此相關。G 以百分點表示，等於熱門隊獨贏機率加上至少贏兩分機率，再減去 100%。</p>
+  <details class="readout"><summary>查看取樣限制、加權方式與模擬規則</summary>
+   <ul class="how15">
+    <li>投手和打者都只看本季截至比賽前一天的統計。兩隊各需先發投手至少取得 9 個出局數，先發九棒中至少七人各累積 10 打席。歷史回測若確認新人為 0 打席，可套用參考值。實際抓取若缺統計列，則跳過該場。</li>
+    <li>為減少少量出賽的波動，先發投手加入 40 局、ERA 4.25 的參考值。打者上壘率以 100 次上壘機會、上壘率 .320 為參考，長打率則以 90 打數、長打率 .410 為參考。第一棒權重 1.12，每棒遞減 0.03 至第九棒 0.88。</li>
+    <li>牛棚疲勞用後援投手取得的出局數估計。昨天乘 1、前天乘 0.65、三天前乘 0.35 後加總。這個指標未直接測量球數與個別投手恢復情形。</li>
+    <li>Monte Carlo 以負二項分布模擬雙方前九局得分，平手時依訓練期的延長賽勝差抽樣。每場模擬 10 萬次，目標機率比國際去水機率高至少 2 個百分點，才通過模擬條件。</li>
+   </ul>
+  </details>
+  <p class="n15">想查賽前兩輪報價與臺彩價格，可開啟 <a href="#journal" data-open15="journal">v1.4 逐場追蹤</a>。所有損益都是模擬結果。</p>
+ </div>
+ {% if study.rows %}{{ credit() }}{% endif %}
+</section>
+<section class="f15 tabpanel" id="v15study" role="tabpanel">
+ {% if study.rows %}
+ {% set tests = study.rows|rejectattr('key','equalto','base')|list %}
+ {% set both = tests|selectattr('confirmed_hit')|selectattr('confirmed_roi')|list %}
+ <div class="plate">
+  <div class="label warm">2024–25　/　歷史驗證</div>
+  <h2>哪些條件能同時提高命中率與 ROI？</h2>
+  <div class="stats">
+   <div><small>驗證場次</small><b>{{ '{:,}'.format(study.n) }}</b></div>
+   <div><small>命中率顯著提升</small><b>{{ tests|selectattr('confirmed_hit')|list|length }} / {{ tests|length }}</b></div>
+   <div><small>ROI 顯著提升</small><b>{{ tests|selectattr('confirmed_roi')|list|length }} / {{ tests|length }}</b></div>
+   <div><small>顯著正報酬</small><b>{{ tests|selectattr('confirmed_profit')|list|length }} / {{ tests|length }}</b></div>
+  </div>
+  {% if both %}
+   <p>有 {{ both|length }} 組同時提高命中率和 ROI。請另查正報酬檢驗，虧損縮小也會讓 ROI 提高。</p>
+  {% else %}
+   <p>尚無組合同時通過命中率和 ROI 提升檢驗。單一組合錄得正報酬仍需用新比賽驗證。</p>
+  {% endif %}
+  <p class="n15" style="margin-top:9px">2021–23 年逐年向前估計，共 {{ '{:,}'.format(study.dev_n) }} 場。固定截至 2023 年的模型參數，於 {{ study.start|stamp }} 至 {{ study.end|stamp }} 檢驗。歷史採實際先發名單與國際收盤價，缺少當時發布時間與臺彩同步紀錄。</p>
+ </div>
+ {% set dog = study.rows|selectattr("zone","equalto","DOG")|list %}
+ <div class="plate">
+  <div class="label">冷門 +1.5　/　篩選後的變化</div>
+  <h2>多加模擬條件，有沒有幫助？</h2>
+  <div class="scroll15"><table>
+   <thead><tr><th>條件</th><th>命中率</th><th>驗證 ROI</th><th>命中／通過</th><th>ROI 95% 區間</th><th>前段命中率</th><th>前段 ROI</th><th>2024 ROI</th><th>2025 ROI</th></tr></thead>
+   <tbody>{% for row in dog if row.key in ['base','sp_pen_bat','sp_pen_bat_mc'] %}
+    <tr><td>{{ {'base':'原始 G','sp_pen_bat':'先發、牛棚、打線','sp_pen_bat_mc':'三項再加模擬'}[row.key] }}</td>
+    <td>{{ pct(row.hit) }}</td><td>{{ ret(row.roi) }}</td><td>{{ row.wins }} / {{ row.n }}</td>
+    <td>{{ ret(row.roi_lo) }} ～ {{ ret(row.roi_hi) }}</td><td>{{ pct(row.dev_hit) }}</td><td>{{ ret(row.dev_roi) }}</td>
+    <td>{{ ret(row.year2024.roi) }}</td><td>{{ ret(row.year2025.roi) }}</td></tr>
+   {% endfor %}</tbody>
+  </table></div>
+  <p class="n15">三項與四項的場次重疊。兩組驗證期的 ROI 區間都包含零，前段也都虧損。四項組在 2025 年轉負，尚無證據支持把模擬列為必要條件。熱門獨贏在驗證期沒有一場通過模擬門檻，命中率和報酬都無法估計。</p>
+ </div>
+ <div class="plate">
+  {% if study.checks %}
+  <details>
+   <summary>穩健性檢查　·　改用精確機率，結果如何？</summary>
+   <p class="n15">用相同參數直接加總得分機率，與模擬平均相差 {{ dec(study.checks.mae*100) }} 個百分點，有 {{ study.checks.flips }} 場跨過 2 個百分點門檻。下列調整各自與原四項組比較，只作敏感度檢查。</p>
+   <div class="scroll15"><table><thead><tr><th>冷門 +1.5</th><th>命中／場次</th><th>命中率</th><th>ROI</th></tr></thead><tbody>
+   {% for c in study.checks.rows if c.zone=='DOG' and c.rule.startswith('four') %}
+   <tr><td>{{ {'four':'原四項組','four_exact':'改用精確機率','four_nonzero_pa':'九棒均有打席','four_12':'另限 G ≤ −12'}[c.rule] }}</td><td>{{ c.wins }} / {{ c.n }}</td><td>{{ pct(c.hit) }}</td><td>{{ ret(c.roi) }}</td></tr>
+   {% endfor %}
+   </tbody></table></div>
+  </details>
+  {% endif %}
+  <div class="line" style="margin-top:10px"><h2>逐組比較</h2><button type="button" id="export15">匯出篩選 CSV</button></div>
+  <div class="controls">
+   <select id="zone15" aria-label="篩選目標"><option value="">全部方向</option><option value="FAV">熱門獨贏</option><option value="DOG">冷門 +1.5</option></select>
+   <select id="filter15" aria-label="篩選組合">
+    <option value="">全部條件</option>
+    {% for key,name,_ in methods %}<option value="{{ key }}">含{{ name }}</option>{% endfor %}
+    <option value="both">勝率及 ROI 皆提升</option><option value="profit">ROI 為正</option>
+    <option value="confirmed">兩項皆顯著提升</option><option value="positive">顯著正報酬</option>
+   </select>
+   <select id="sort15" aria-label="排序方法"><option value="">按方向、條件數</option><option value="hit">命中率由高到低</option><option value="roi">ROI 由高到低</option><option value="n">樣本由多到少</option></select>
+   <small id="count15" aria-live="polite"></small>
+  </div>
+  <small>點條件名稱可回到互動試算。升幅和原始 G 基準相比，單位為百分點。顯著性另以通過組和未通過組比較。表格可左右滑動。</small>
+  <div class="scroll15" tabindex="0" role="region" aria-label="各條件歷史驗證結果">
+   <table class="pin15" id="table15">
+    <thead><tr>{% for head in ['方向／條件','命中率','模擬 ROI','命中／通過','覆蓋率','命中升幅','ROI 升幅','通過檢驗','ROI 95% 區間','未過場次','未過命中率','未過 ROI','命中率差','ROI 差','命中差校正 p','ROI 差校正 p','正報酬校正 p','市場預期','模型預期','2024 場次','2024 命中率','2024 ROI','2025 場次','2025 命中率','2025 ROI','前段場次','前段命中率','前段 ROI'] %}<th scope="col">{{ head }}</th>{% endfor %}</tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+  <small id="none15" hidden>沒有符合條件的組合。請改選其他篩選條件。</small>
+  <details>
+   <summary>樣本來源、報酬與統計檢驗</summary>
+   <ul class="how15">
+    {% if study.meta and study.meta.raw_n is number and study.meta.matched_n is number %}
+     <li>原始國際盤 {{ '{:,}'.format(study.meta.raw_n) }} 場，與球員賽事核對後保留 {{ '{:,}'.format(study.meta.matched_n) }} 場。{% if study.meta.direction_n is number %}其中 {{ '{:,}'.format(study.meta.direction_n) }} 場落在正、負 G 目標區間。{% endif %}{% if study.meta.missing_n is number %}符合 G 分區但球員資料不足或門檻未達者 {{ '{:,}'.format(study.meta.missing_n) }} 場。{% endif %}兩期共 {{ '{:,}'.format(study.dev_n+study.n) }} 場可比較。</li>
+    {% endif %}
+    <li>熱門獨贏採 G ≥ +6，冷門受讓 1.5 分採 G ≤ −6。每個方向以同一批資料完整的比賽為分母。四項條件產生 15 種非空組合，多組可能包含同一場比賽，場次不能相加。</li>
+    <li>每場模擬 1 單位，命中賺十進位收盤賠率減 1，未中損失 1。ROI 為淨損益除以總投入。覆蓋率是通過場次占該方向可比較場次的比例。</li>
+    <li>命中率差、ROI 差各用通過組減去同方向未通過組，另檢驗通過組 ROI 能否高於 0。各項檢驗分別以 Holm 法校正 30 次比較。標示通過須前段也為正、後段校正 p &lt; 0.05。95% 區間按日分群，未校正多重比較。</li>
+    <li>兩組各需至少 50 場、30 個比賽日、10 勝與 10 負。樣本不足只看描述值。歷史庫曾用於其他研究，仍需用新賽事確認可重現性。</li>
+   </ul>
+  </details>
+ </div>
+ <div class="plate">
+  <h2>模型和市場誰估得更準？</h2>
+  <p class="n15">比較相同目標、相同場次的預估機率與實際結果。Brier 分數是預測機率和結果（命中 1、未中 0）之差的平方平均，越小越好。</p>
+  <div class="scroll15"><table>
+   <thead><tr><th>目標</th><th>場次</th><th>模型 Brier</th><th>市場 Brier</th><th>實際命中</th><th>模型預期</th><th>市場預期</th></tr></thead>
+   <tbody>{% for row in study.calibration %}<tr>
+    <td>{{ {'FAV':'熱門獨贏','DOG':'冷門 +1.5','ALL':'全部'}[row.zone] }}</td><td>{{ row.n }}</td><td>{{ dec(row.brier_mc,4) }}</td><td>{{ dec(row.brier_market,4) }}</td><td>{{ pct(row.hit) }}</td><td>{{ pct(row.prob) }}</td><td>{{ pct(row.fair) }}</td>
+   </tr>{% endfor %}</tbody>
+  </table></div>
+  <a href="#v15" data-open15="v15">回到模型追蹤與試算 ↑</a>
+ </div>
+ {{ credit() }}
+ {% else %}
+ <p class="plate">尚無完整的歷史驗證結果。可先查看 <a href="#study" data-open15="study">v1.4 條件交集</a>。</p>
+ {% endif %}
+</section>
+<script>
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const all=s=>Array.from(document.querySelectorAll(s));
+ function show(panel,target){
+   document.querySelector('[aria-controls="'+panel+'"]').click();
+   (target||document.querySelector('body[data-page="t10"] .tabs')).scrollIntoView({block:'start'});
+ }
+ // Navigation inside an already-open T-10 document doesn't reload the base template.
+ window.addEventListener('hashchange',()=>{
+   const target=$(location.hash.slice(1));
+   const panel=target?.closest('.tabpanel');
+   if(panel)show(panel.id,target===panel?null:target);
+   else if(!location.hash)show('v15');
+ });
+ all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});
+ function save(name,rows){
+   const quote=value=>{
+     let t=String(value==null?'':value).trim();
+     if (/^[=+@-]/.test(t)&&!/^[-+]\d+(\.\d+)?%?$/.test(t)) t="'"+t;
+     return '"'+t.replace(/"/g,'""')+'"';
+   };
+   const csv=rows.map(r=>r.map(quote).join(',')).join('\r\n');
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+   link.download='T10_v15_'+name+'.csv';link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+ }
+ {% if games %}
+ const records={{ games|tojson }};
+ const items=all('#v15 .game');
+ let limit=8;
+ function search(){
+   const f=$('gameFilter15').value, q=$('gameSearch15').value.trim().toLowerCase();
+   let n=0;
+   for(const item of items){
+     item.dataset.match=String((f==='all'||item.dataset.flags.split(' ').includes(f))&&item.textContent.toLowerCase().includes(q));
+     if(item.dataset.match==='true')n++;
+     item.hidden=item.dataset.match!=='true'||n>limit;
+   }
+   $('gameCount15').textContent=n+' / '+items.length+' 場';
+   $('downloadGames15').disabled=!n;
+   $('more15').hidden=n<=limit;
+ }
+ $('more15').onclick=()=>{limit+=8;search()};
+ $('gameFilter15').onchange=search;
+ $('gameSearch15').oninput=search;
+ search();
+ $('downloadGames15').onclick=()=>{
+   const data=[['場次','開賽 UTC','客隊','主隊','狀態','原因','時間 UTC','統計日','時窗','鎖定','目標','方向','G','市場機率','模擬機率','先發','牛棚','打線','模擬','臺彩模擬入選','價格','比分','命中','損益','客先發','客 ERA','客牛棚','客 OPS','客預估分','客打線','主先發','主 ERA','主牛棚','主 OPS','主預估分','主打線']];
+   for(const item of items.filter(el=>el.dataset.match==='true')){
+     const g=records[Number(item.dataset.record)],model=g.model||{};
+     const row=[g.game_pk,g.kickoff_utc,g.away,g.home,g.status,(g.reasons||[]).join('、'),g.observed_at,g.as_of,g.phase,g.locked,g.target,g.side,g.g,g.fair,g.prob,g.sp,g.pen,g.bat,g.mc,g.eligible,g.price,g.score,g.hit,g.net];
+     for(const team of [model.away||{},model.home||{}]){
+       row.push(team.starter,team.era,team.pen,team.ops,team.runs,(team.lineup||[]).join('、'));
+     }
+     data.push(row);
+   }
+   save('games',data);
+ };
+ {% endif %}
+ {% if study.rows %}
+ const rows={{ study.rows|tojson }};
+ const zones=all('#v15 [data-zone]'),methods=all('#v15 [data-method]');
+ const pressed=b=>b.getAttribute('aria-pressed')==='true';
+ const set=(b,on)=>b.setAttribute('aria-pressed',String(on));
+ const direction={FAV:'熱門獨贏',DOG:'冷門 +1.5'};
+ const val=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
+ const pct=(n,signed=false)=>Number.isFinite(n)?(signed&&n>0?'+':'')+val(n*100)+'%':'—';
+ const pp=n=>Number.isFinite(n)?(n>0?'+':'')+val(n*100):'—';
+ const tone=n=>n>0?'up':n<0?'down':'';
+ const interval=r=>Number.isFinite(r.roi_lo)?pct(r.roi_lo,true)+' ～ '+pct(r.roi_hi,true):'—';
+ function evidence(r){
+   if(r.key==='base')return '基準';
+   if(!r.n)return '無通過場次';
+   if(!r.valid)return '樣本不足';
+   const ok=[r.confirmed_hit?'命中率差':'',r.confirmed_roi?'ROI 差':'',r.confirmed_profit?'正報酬':''].filter(Boolean);
+   return ok.length?ok.join('、'):'未通過';
+ }
+ function inspect(){
+   const zone=zones.find(pressed).dataset.zone;
+   const key=methods.filter(pressed).map(b=>b.dataset.method).join('_')||'base';
+   const r=rows.find(x=>x.zone===zone&&x.key===key);
+   if(!r)return;
+   $('selected15').textContent=direction[zone]+' · '+r.label;
+   $('sample15').textContent=r.n?r.wins+' 中 / '+r.n+' 場':'無通過場次';
+   $('bar15').style.width=pct(r.coverage);
+   $('coverage15').textContent='保留同方向場次的 '+pct(r.coverage)+'，排除 '+r.n_other+' 場';
+   for(const k of ['hit','roi']){
+     $(k+'15').textContent=pct(r[k],k==='roi');
+     const lift=r['lift_'+k],label=$('lift_'+k+'15');
+     label.className=tone(lift);
+     label.textContent=Number.isFinite(lift)&&r.key!=='base'?pp(lift)+' 個百分點':'';
+     $('base_'+k+'15').textContent='原始 G　'+pct(r['base_'+k],k==='roi');
+   }
+   $('finding15').textContent=(r.n?'ROI 95% 區間 '+interval(r)+'。':'本期無法估計。')+
+     (r.key==='base'?'同方向全部可比較場次。':'檢驗結果為「'+evidence(r)+'」。');
+   $('years15').textContent='前段 ROI '+pct(r.dev_roi,true)+'　·　2024 年 '+pct(r.year2024.roi,true)+'　·　2025 年 '+pct(r.year2025.roi,true);
+ }
+ zones.forEach(b=>b.onclick=()=>{zones.forEach(x=>set(x,x===b));inspect()});
+ methods.forEach(b=>b.onclick=()=>{set(b,!pressed(b));inspect()});
+ inspect();
+ function choose(r){
+   zones.forEach(b=>set(b,b.dataset.zone===r.zone));
+   methods.forEach(b=>set(b,r.key.split('_').includes(b.dataset.method)));
+   inspect();show('v15',$('inspect15'));
+   zones.find(pressed).focus({preventScroll:true});
+ }
+ const table=$('table15');
+ function cells(r){
+   const annual=y=>[y.n,pct(y.hit),pct(y.roi,true)];
+   return [direction[r.zone]+' · '+r.label,pct(r.hit),pct(r.roi,true),r.n?r.wins+' / '+r.n:'0 場',pct(r.coverage),
+     pp(r.lift_hit),pp(r.lift_roi),evidence(r),interval(r),r.n_other,pct(r.hit_other),pct(r.roi_other,true),
+     pp(r.delta_hit),pp(r.delta_roi),val(r.p_hit,4),val(r.p_roi,4),val(r.p_profit,4),pct(r.fair),pct(r.prob),
+     ...annual(r.year2024),...annual(r.year2025),r.dev_n,pct(r.dev_hit),pct(r.dev_roi,true)];
+ }
+ function fill(){
+   const zone=$('zone15').value, f=$('filter15').value,sort=$('sort15').value;
+   const match=r=>{
+     if(zone&&r.zone!==zone)return false;
+     if(f==='both')return r.lift_hit>0&&r.lift_roi>0;
+     if(f==='profit')return r.roi>0;
+     if(f==='confirmed')return r.confirmed_hit&&r.confirmed_roi;
+     if(f==='positive')return r.confirmed_profit;
+     return !f||r.key.split('_').includes(f);
+   };
+   const picked=rows.filter(match);
+   if(sort)picked.sort((a,b)=>(b[sort]??-Infinity)-(a[sort]??-Infinity));
+   const body=table.tBodies[0];
+   body.textContent='';
+   for(const r of picked){
+     const tr=body.insertRow();
+     if(r.key==='base')tr.className='base15';
+     const td=tr.insertCell();
+     const name=document.createElement('small'),btn=document.createElement('button');
+     name.textContent=direction[r.zone];btn.textContent=r.label;
+     btn.type='button';btn.onclick=()=>choose(r);td.append(name,btn);
+     cells(r).slice(1).forEach(txt=>{tr.insertCell().textContent=txt});
+     tr.cells[2].className=tone(r.roi);
+   }
+   table.parentElement.scrollTop=0;table.parentElement.scrollLeft=0;
+   $('none15').hidden=!!picked.length;
+   $('count15').textContent=picked.length+' / '+rows.length+' 列';
+   $('export15').disabled=!picked.length;
+   $('export15').onclick=()=>{
+     const headers=Array.from(table.tHead.rows[0].cells).map(c=>c.textContent);
+     save('study',[headers,...picked.map(cells)]);
+   };
+ }
+ ['zone15','filter15','sort15'].forEach(id=>$(id).onchange=fill);
+ fill();
+ {% endif %}
+})();
+</script>
