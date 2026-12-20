@@ -130,6 +130,23 @@ def market_view(event: OddsEvent, method: str, totals_prefer: float | None = 2.5
                 **{o: _side(c, o) for o in c.outcomes},
                 **stamp,
             }
+    if event.sport_key == "baseball_mlb" and event.fetched_at:
+        # Preserve source timestamps, separate from the time we saw the quote.
+        view["v14"] = {
+            "observed": event.fetched_at.astimezone(UTC).isoformat(),
+            "scheduled": event.commence_time.astimezone(UTC).isoformat(),
+            "home": event.home_key,
+            "away": event.away_key,
+            "method": method,
+            "ml_updates": [
+                b.updated.get("h2h") for b in event.books if {"home", "away"} <= b.h2h.keys()
+            ],
+            "rl_updates": [
+                b.updated.get("spreads")
+                for b in event.books
+                if any(s.point == spread_line for s in b.spreads)
+            ],
+        }
     return view
 
 

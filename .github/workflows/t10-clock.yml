@@ -1,0 +1,123 @@
+name: T-10 v1.4 MLB clock
+
+# Jobs sample existing MLB fixtures. Delayed starts can miss a slot: the collector
+# measures actual UTC times. Set repository variable T10_CLOCK=false to stop cron.
+on:
+  schedule:
+    - cron: "4,24,44 0-5,16-23 * 3-10 *"
+    - cron: "4,24,44 0-5,16-23 1-10 11 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONPATH: src
+
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' || (github.repository == 'panchiyu1-cloud/sports-analyzer' && vars.T10_CLOCK != 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: t10-scout
+      cancel-in-progress: false
+    outputs:
+      start: ${{ steps.plan.outputs.start }}
+      slot: ${{ steps.plan.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/sports_analyzer/
+            /data/odds_budget.json
+            /data/snapshots/*/mlb.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look ahead without locking the daily queue
+        id: plan
+        run: python -m sports_analyzer.t10_clock --gate
+
+  first:
+    needs: gate
+    if: needs.gate.outputs.start != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    concurrency:
+      group: daily
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      START: ${{ needs.gate.outputs.start }}
+      SLOT: ${{ needs.gate.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 60
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect the next available window
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m sports_analyzer.t10_clock --start "$START" --slot "$SLOT"
+      - name: Keep the observations and quota even after a delayed HTTP response
+        run: |
+          bash scripts/commit_generated.sh "chore(t10): MLB T-$SLOT" data/snapshots data/moves data/odds_budget.json docs
+
+  interval:
+    needs: [gate, first]
+    if: needs.gate.outputs.slot == '11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      go: ${{ steps.wait.outputs.go }}
+    steps:
+      - name: Release the write queue between readings
+        id: wait
+        env:
+          START: ${{ needs.gate.outputs.start }}
+        run: |
+          seconds=$((START - $(date +%s) - 480))
+          if (( seconds > 240 || seconds < -50 )); then exit 0; fi
+          if (( seconds > 45 )); then sleep "$((seconds - 45))"; fi
+          echo 'go=yes' >> "$GITHUB_OUTPUT"
+
+  second:
+    needs: [gate, interval]
+    if: needs.interval.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    concurrency:
+      group: daily
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      START: ${{ needs.gate.outputs.start }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 60
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect the second window with the latest phone upload
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m sports_analyzer.t10_clock --start "$START" --slot 8
+      - name: Keep the observations and quota
+        run: |
+          bash scripts/commit_generated.sh "chore(t10): MLB T-8" data/snapshots data/moves data/odds_budget.json docs

@@ -51,6 +51,7 @@ class BookOdds:
     h2h: dict[str, float] = field(default_factory=dict)
     spreads: tuple[SpreadLine, ...] = ()
     totals: tuple[TotalLine, ...] = ()
+    updated: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -105,8 +106,17 @@ def _parse_book(raw: dict[str, Any], home: str, away: str) -> BookOdds:
     h2h: dict[str, float] = {}
     spreads: list[SpreadLine] = []
     totals: list[TotalLine] = []
+    updated: dict[str, str] = {}
     for market in raw.get("markets", []):
         key = market.get("key")
+        stamp = market.get("last_update") or raw.get("last_update")
+        if key in ("spreads", "h2h") and stamp:
+            try:
+                dt = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+                if dt.tzinfo:
+                    updated[key] = dt.astimezone(UTC).isoformat()
+            except ValueError:
+                pass
         outcomes = market.get("outcomes", [])
         if key == "h2h":
             for o in outcomes:
@@ -140,6 +150,7 @@ def _parse_book(raw: dict[str, Any], home: str, away: str) -> BookOdds:
     return BookOdds(
         book=str(raw.get("key") or raw.get("title") or "?"),
         h2h=h2h,
+        updated=updated,
         spreads=tuple(sorted(spreads, key=lambda s: s.point)),
         totals=tuple(sorted(totals, key=lambda t: t.point)),
     )

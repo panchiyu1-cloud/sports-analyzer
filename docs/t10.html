@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1630">
-<title>T-10｜比賽分析</title>
+<title>T-10 v1.4｜比賽分析</title>
 <meta name="description" content="MLB T-10 價值版：G 值看比賽型態，運彩四種下法對國際公允價的 EV，以及每場的賽後檢討">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -347,45 +347,236 @@
 <div class="masthead">
   <div class="bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#2A93D8" stroke-width="2.4"/><path d="M9.5 6.6c3 2.6 4.7 5.9 4.7 9.4s-1.7 6.8-4.7 9.4M22.5 6.6c-3 2.6-4.7 5.9-4.7 9.4s1.7 6.8 4.7 9.4" fill="none" stroke="#CC7F1A" stroke-width="2"/></svg><span>比賽分析</span></a>
-    <span class="stamp">更新 <b>12/20 12:54</b> 台灣時間</span>
+    <span class="stamp">更新 <b>12/20 17:51</b> 台灣時間</span>
   </div>
   <nav class="nav" aria-label="分析方法">
     <a href="live/" class="nav-live">即時精選</a><a href="index.html">總覽</a><a href="value.html">運彩價值</a><a href="t10.html" aria-current="page">T-10</a><a href="nba.html">NBA</a><a href="radar.html">延遲雷達</a><a href="moves.html">盤口移動</a><a href="model.html">模型分歧</a><a href="fade.html">反者道之動</a><a href="reviews.html">全部檢討</a>  </nav>
 </div>
 <main class="wrap">
-<section class="hero">
-  <h1>T-10</h1>
-  <p class="lede">你的棒球方法。G = 熱門不讓分機率 + 熱門讓 1.5 分過盤機率 − 1：G ≥ +6 是強隊大勝型、≤ −6 是一分差型。G 描述比賽會長怎樣；要不要下，看運彩四種下法（強／弱隊不讓分、讓 1.5 分）對國際公允價的 EV，≥ 3% 才可下。</p>
-  <dl class="bug">
-<div><dt>現在可下</dt><dd class="">0</dd></div><div><dt>即將開賽</dt><dd class="">0<small> 場</small></dd></div><div><dt>G 到 ±6</dt><dd class="">0<small> 場</small></dd></div><div><dt>型態說對</dt><dd class="">3/5</dd></div>  </dl>
-</section>
-
+<style>
+.v14{font-variant-numeric:tabular-nums;line-height:1.65}
+.v14 .over{color:#83d0ff;font-size:.76rem;letter-spacing:.12em;font-weight:750}
+.v14 h1{margin:.2em 0;font:800 clamp(1.75rem,4.4vw,2.8rem)/1.25 system-ui;color:var(--ink)}
+.v14 p{margin:.4em 0 .9em;color:var(--ink-2)}
+.v14 .split,.v14 .meter{display:grid;grid-template-columns:1.18fr 1fr;gap:14px}
+.v14 .pane{margin:0 0 14px;background:linear-gradient(140deg,#142c4a,#0c1b30);border:1px solid #29496a;border-radius:16px;padding:20px;min-width:0}
+.v14 .meter{grid-template-columns:repeat(4,1fr);margin:14px 0 0;gap:9px}
+.v14 .meter div{padding:10px 12px;background:#08192e9c;border-radius:10px}
+.v14 .meter b{display:block;font-size:1.6rem;line-height:1.25}
+.v14 small,.v14 .meter span{display:block;color:#b0c3da;font-size:.82rem}
+.v14 .cap{padding:13px 17px;border-radius:8px;border-left:3px solid #e7b35b;background:#162a3d;margin:10px 0 16px;color:#e6e9ed}
+.v14 h2{margin:0 0 7px;font-size:1.18rem}
+.v14 .scroll{overflow:auto;max-height:590px;margin:10px 0;border-radius:9px}
+.v14 table{white-space:nowrap;font-size:.88rem;width:100%;border-collapse:separate;border-spacing:0;text-align:right;background:#0b1c33}
+.v14 th,.v14 td{padding:10px 11px;border-bottom:1px solid #213954;text-align:right}
+.v14 th{position:sticky;top:0;z-index:1;color:#c3d8f0;background:#183354}
+.v14 td:first-child,.v14 th:first-child,.v14 .left{text-align:left}
+.v14 tr.hot td{background:#123649}
+.v14 tr:hover td{background:#173552}
+.v14 .badval{color:#ffa899}
+.v14 select,.v14 input,.v14 button{font:inherit;max-width:100%;min-height:42px;padding:7px 12px;color:#e1f0ff;border:1px solid #3c6284;background:#112b48;border-radius:8px}
+.v14 button,.v14 select,.v14 summary{cursor:pointer}
+.v14 button:hover{background:#1e4d73}
+.v14 .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.v14 .barline{margin:13px 0}
+.v14 .barline div{display:flex;justify-content:space-between;gap:10px}
+.v14 .barline i{display:block;height:8px;margin-top:6px;background:linear-gradient(90deg,var(--col,#53bfff) var(--pct),#253e58 var(--pct));border-radius:7px}
+.v14 details{margin-top:10px}
+.v14 summary{color:#97d6ff}
+.v14 strong{color:#fff}
+.v14 .link{color:#9bdbff}
+.v14 input::placeholder{color:#a0b9d0}
+.v14 a{color:#8fd7ff}
+.v14 [hidden]{display:none!important}
+body[data-page=t10] .tabs{overflow:auto}
+body[data-page=t10] .tabs a{white-space:nowrap}
+@media(max-width:720px){.v14 .split{display:block}.v14 .meter{grid-template-columns:repeat(2,1fr)}.v14 .pane{padding:14px}.v14 th,.v14 td{padding:9px 8px}.v14 select{min-width:0}.v14 .meter b{font-size:1.3rem}body[data-page=t10] .tabs{display:grid;grid-template-columns:1fr 1fr}body[data-page=t10] .tabs a{padding:9px 3px;font-size:.92rem}.v14 .cap{font-size:.9rem}.v14 .controls input{width:100%}}
+</style>
+<div class="v14" style="padding-top:23px">
+ <div class="over">MLB　/　T-10 v1.4　 · 　影子追蹤</div>
+ <h1>賽前雙窗與賽後檢討</h1>
+ <p>記錄每場的報價與排除原因。國際盤和臺彩在兩個時間窗都合格，才進一步檢查方向與價格。所有損益均為等額模擬。</p>
+ <div class="meter"><div><span>新版追蹤</span><b>0</b></div><div><span>國際兩窗齊全</span><b>0</b></div><div><span>臺彩也同步</span><b>0</b></div><div><span>已結算／影子入選</span><b>0 / 0</b></div></div>
+</div>
 <div class="tabs" role="tablist">
-<a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="true">即將開賽<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">歷史數據<span class="num">11</span></a></div>
+<a role="tab" href="#journal" aria-controls="journal" aria-selected="true">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
 
-
-<section id="upcoming" class="tabpanel active" role="tabpanel">
-  <p class="howto">線圖是國際盤的 G 值在每次抓價時的位置（虛線是 ±6）；還沒買到讓分盤時，改畫主隊不讓分的隱含機率（藍＝國際、橘＝運彩）。開賽前 3 小時內用捷徑上傳一次運彩，系統會先買最新國際價再比，約 2–3 分鐘後這裡更新。</p>
+<section class="v14 tabpanel active" id="journal" role="tabpanel">
+<p class="cap">目前還沒有新版賽前紀錄。舊站 11 場保留供核對，沒有雙窗證據，全部排除於新版績效。<a href="#study" onclick="document.querySelector('[aria-controls=study]').click();return false">查看 35 組條件比較 →</a></p>
+<div class="split">
+ <div class="pane">
+ <div class="over">01　/　資料查核</div><h2>開賽前的兩個時段</h2>
+ <p>前窗在開賽前 <strong>12–10 分鐘</strong>，後窗在 <strong>9–7 分鐘</strong>。兩輪至少相隔 120 秒。國際與臺彩要在同一窗取得，時間差最多 180 秒。</p>
+ <small>時間一律採臺灣時間。國際資料依現有額度擷取，臺彩沿用手機上傳。排程延遲、來源時間缺漏或錯過時段，都不回填。</small>
+ </div>
+ <div class="pane">
+ <div class="over">02　/　判斷規則</div><h2>分開記錄方向和價格</h2>
+ <p>G ≥ +6 看熱門獨贏，G ≤ −6 看冷門 +1.5。兩地兩輪同區、後窗可單場且目標估計 EV ≥ 3% 才列入影子組。</p>
+ <small>G 以百分點表示。G ＝ 熱門勝率 ＋ 熱門贏至少兩分機率 − 1。EV ＝ 國際去水機率 × 臺彩十進位價格 − 1。未下單。</small>
+ </div>
+</div>
+<div class="pane"><h2>賽程與賽後檢討</h2>
+<div class="controls">
+<select id="vscope" aria-label="篩選紀錄"><option value="all">全部紀錄</option><option value="new">v1.4 追蹤</option><option value="up">即將開賽</option><option value="strong">正 G ≥ 12</option><option value="eligible">影子入選</option><option value="skip">新版未入選</option><option value="old">舊站對照</option></select>
+<input id="vsearch" type="search" placeholder="隊名、日期或場次編號" aria-label="搜尋賽事">
+<button id="vexport">匯出篩選 CSV</button><span id="vcount" aria-live="polite"></span></div>
+<small>左右滑動看各欄。客隊在前。型態指正區熱門贏至少兩分、負區冷門受讓過盤。目標按原始方向計分。單分差只看比分。破折號不計勝負。</small>
+<div class="scroll"><table id="vjournal"><thead><tr><th>臺灣開賽</th><th>比賽</th><th>比分</th><th>國際 G</th><th>追蹤目標</th><th>目標</th><th>型態</th><th>單分差</th><th>判斷依據</th><th>臺彩 G</th><th>價格</th><th>EV</th><th>淨單位</th><th>國際時間</th><th>臺彩時間</th><th>紀錄時間</th><th>場次</th><th>版本</th><th>前窗 G</th><th>前窗國際</th><th>熱門勝率</th><th>熱門勝一分機率</th><th>熱門勝至少兩分機率</th></tr></thead>
+<tbody><tr data-filter="old   ">
+<td>2026/10/29 08:00</td><td class="left">Milwaukee Brewers @ Tampa Bay Rays</td>
+<td><a href="reviews.html#m-mlb-849799">4–1</a></td>
+<td>+2.40</td><td> —</td><td>—</td><td>—</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/28 21:25</td><td>10/28 20:00</td><td>—</td><td>849799</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/28 08:00</td><td class="left">Milwaukee Brewers @ Tampa Bay Rays</td>
+<td><a href="reviews.html#m-mlb-849803">3–4</a></td>
+<td>-2.52</td><td> —</td><td>—</td><td>—</td>
+<td>是</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/27 21:14</td><td>10/27 20:00</td><td>—</td><td>849803</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/27 08:00</td><td class="left">Milwaukee Brewers @ Tampa Bay Rays</td>
+<td><a href="reviews.html#m-mlb-849804">10–1</a></td>
+<td>-14.52</td><td>Milwaukee Brewers 冷門 +1.5</td><td>中</td><td>中</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/26 23:03</td><td>10/26 20:04</td><td>—</td><td>849804</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/25 08:00</td><td class="left">Tampa Bay Rays @ Milwaukee Brewers</td>
+<td><a href="reviews.html#m-mlb-849802">4–5</a></td>
+<td>-13.55</td><td>Tampa Bay Rays 冷門 +1.5</td><td>中</td><td>中</td>
+<td>是</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/24 21:02</td><td>10/24 20:00</td><td>—</td><td>849802</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/24 08:00</td><td class="left">Tampa Bay Rays @ Milwaukee Brewers</td>
+<td><a href="reviews.html#m-mlb-849805">2–3</a></td>
+<td>+6.19</td><td>Milwaukee Brewers 熱門獨贏</td><td>中</td><td>未中</td>
+<td>是</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/23 21:07</td><td>10/23 20:02</td><td>—</td><td>849805</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/20 08:08</td><td class="left">Cleveland Guardians @ Tampa Bay Rays</td>
+<td><a href="reviews.html#m-mlb-849815">3–7</a></td>
+<td>-2.01</td><td> —</td><td>—</td><td>—</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/20 08:00</td><td>10/20 08:00</td><td>—</td><td>849815</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/19 05:08</td><td class="left">Tampa Bay Rays @ Cleveland Guardians</td>
+<td><a href="reviews.html#m-mlb-849817">3–1</a></td>
+<td>-4.48</td><td> —</td><td>—</td><td>—</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/18 20:58</td><td>10/18 20:05</td><td>—</td><td>849817</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/18 08:08</td><td class="left">Tampa Bay Rays @ Cleveland Guardians</td>
+<td><a href="reviews.html#m-mlb-849816">7–3</a></td>
+<td>-12.89</td><td>Cleveland Guardians 冷門 +1.5</td><td>未中</td><td>未中</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/17 20:58</td><td>10/17 20:02</td><td>—</td><td>849816</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/16 08:00</td><td class="left">Milwaukee Brewers @ Los Angeles Dodgers</td>
+<td><a href="reviews.html#m-mlb-849810">6–4</a></td>
+<td>-1.41</td><td> —</td><td>—</td><td>—</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/16 06:03</td><td>10/15 20:01</td><td>—</td><td>849810</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/16 01:00</td><td class="left">Tampa Bay Rays @ Cleveland Guardians</td>
+<td><a href="reviews.html#m-mlb-849818">2–3</a></td>
+<td>-11.94</td><td>Tampa Bay Rays 冷門 +1.5</td><td>中</td><td>中</td>
+<td>是</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/16 00:17</td><td>10/15 20:01</td><td>—</td><td>849818</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-filter="old   ">
+<td>2026/10/15 08:00</td><td class="left">Milwaukee Brewers @ Los Angeles Dodgers</td>
+<td><a href="reviews.html#m-mlb-849811">6–2</a></td>
+<td>+5.12</td><td> —</td><td>—</td><td>—</td>
+<td>否</td><td class="left">舊站缺兩輪決策時間</td><td>—</td>
+<td>—</td><td>—</td><td>—</td>
+<td>10/15 06:13</td><td>10/15 06:13</td><td>—</td><td>849811</td><td>舊站</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<small id="vnone" hidden>沒有符合的比賽。可改選全部紀錄或清除關鍵字。</small>
+<details><summary>為什麼型態和目標可能不同？</summary><p>熱門隊贏 3–2 時，熱門獨贏命中，讓 1.5 分則沒有過盤。若冷門隊贏 10–1，受讓 +1.5 也過盤，最後分差是九分。舊站計分與新版影子紀錄分開。</p></details>
+</div>
+<div class="pane"><h2>新資料累計　·　模擬報酬 —</h2>
+<div class="scroll"><table><thead><tr><th>分組</th><th>已核對</th><th>原始目標命中</th><th>命中率</th><th>市場預期中幾場</th><th>型態命中</th><th>真正一分差</th></tr></thead><tbody>
+<tr><td>國際兩窗同向</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>正區熱門獨贏</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>其中後窗 G ≥ +12</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>負區冷門 +1.5</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>其中後窗 G ≤ −12</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>達標影子紀錄</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<small>正、負區分別觀察，分組有重疊。模擬報酬只用已結算的影子紀錄，每場 1 單位。賽果會在賽後檢討排程取得終場比分後更新。未結算顯示破折號。</small></div>
+</section>
+<section class="v14 tabpanel" id="study" role="tabpanel">
+<div class="split"><div class="pane"><div class="over">MLB　/　2024.01 – 2025.08.16</div><h2>正 G 區內的熱門獨贏</h2>
+<div class="barline"><div><span>全部正區　738 / 1,143</span><b>64.57%</b></div><i style="--pct:64.57%;--col:#84a1c0"></i></div><div class="barline"><div><span>G ≥ +12　467 / 683</span><b>68.37%</b></div><i style="--pct:68.37%;--col:#58b9ff"></i></div><div class="barline"><div><span>再加第二家與開收同區　442 / 645</span><b>68.53%</b></div><i style="--pct:68.53%;--col:#58b9ff"></i></div><div class="barline"><div><span>最後一組的市場預期</span><b>68.68%</b></div><i style="--pct:68.68%;--col:#efbd6c"></i></div><small>各橫條由 0 到 100%。兩組大幅重疊，不能累加。</small></div>
+<div class="pane"><div class="over">判讀　/　19 組 MLB 比較</div><h2>命中率提高，市場也已反映</h2>
+<p>只用 G ≥ +12 就達 68.37%。再加兩項確認後為 68.53%，依未四捨五入的數字多約 0.15 個百分點。在原來的 683 場中，另有 36 場未通過、2 場缺資料，無法證明追加條件有效。</p>
+<p>兩組按原始收盤價模擬的報酬率為 <strong>−3.20% 與 −3.12%</strong>。19 組都未證實能在市場預期之外增加準確度。</p>
+<small>保留 ±6 的追蹤門檻，另記正區 ≥12。國際收盤價不能當成開賽前十分鐘的臺彩價。</small></div></div>
+<div class="pane"><h2>逐項比較通過與未通過的比賽</h2>
+<div class="controls"><select id="vfilter" aria-label="篩選研究"><option value="all">全部 MLB 條件</option><option value="hit">命中率差通過檢驗</option><option value="FAV">正 G 區</option><option value="DOG">負 G 區</option><option value="reverse">反向法</option></select><button id="vstudyexport">匯出條件 CSV</button><span id="vstudycount" aria-live="polite"></span></div>
+<small>正區 G ≥ +6，負區 G ≤ −6。藍底代表前段同方向，後段命中率差經多重比較校正後仍顯著。第二家指另一家國際莊家。升幅指所選球隊獨贏機率變化，pp 為百分點。</small>
+<div class="scroll"><table id="vstudy"><thead><tr><th>條件</th><th>區間</th><th>目標</th><th>命中／通過</th><th>命中率</th><th>未通過命中率</th><th>差距 pp</th><th>市場預期</th><th>模擬 ROI</th><th>校正 p</th><th>未通過場次</th><th>缺資料</th><th>前段命中率</th><th>ROI 95% 區間</th></tr></thead><tbody>
+<tr class="hot" data-filter="FAV hit "><td>G 絕對值 ≥12pp</td><td>正</td><td>熱門獨贏</td><td>467/683</td><td>68.37%</td><td>58.91%</td><td>+9.46</td><td>68.56%</td><td class="badval">-3.20%</td><td>0.0126</td><td>460</td><td>0</td><td>66.76%</td><td>-8.20% ～ 1.80%</td></tr><tr class="hot" data-filter="FAV hit "><td>第二家同區＋開收同區＋G 絕對值 ≥12pp</td><td>正</td><td>熱門獨贏</td><td>442/645</td><td>68.53%</td><td>59.39%</td><td>+9.13</td><td>68.68%</td><td class="badval">-3.12%</td><td>0.0247</td><td>495</td><td>3</td><td>66.88%</td><td>-8.24% ～ 1.99%</td></tr><tr class="" data-filter="FAV  "><td>第二家同區</td><td>正</td><td>熱門獨贏</td><td>686/1057</td><td>64.90%</td><td>60.00%</td><td>+4.90</td><td>66.46%</td><td class="badval">-5.51%</td><td>1.0000</td><td>85</td><td>1</td><td>64.43%</td><td>-9.78% ～ -1.23%</td></tr><tr class="" data-filter="FAV  "><td>開收盤同區</td><td>正</td><td>熱門獨贏</td><td>610/923</td><td>66.09%</td><td>58.26%</td><td>+7.83</td><td>66.78%</td><td class="badval">-4.14%</td><td>0.5735</td><td>218</td><td>2</td><td>64.53%</td><td>-8.77% ～ 0.50%</td></tr><tr class="" data-filter="FAV  "><td>同隊獨贏升 ≥4pp</td><td>正</td><td>熱門獨贏</td><td>117/174</td><td>67.24%</td><td>64.12%</td><td>+3.13</td><td>67.88%</td><td class="badval">-4.12%</td><td>1.0000</td><td>967</td><td>2</td><td>62.35%</td><td>-14.37% ～ 6.13%</td></tr><tr class="" data-filter="FAV  "><td>同隊獨贏升 ≥8pp</td><td>正</td><td>熱門獨贏</td><td>6/12</td><td>50.00%</td><td>64.75%</td><td>-14.75</td><td>68.61%</td><td class="badval">-30.72%</td><td>樣本少</td><td>1129</td><td>2</td><td>61.11%</td><td>-75.40% ～ 13.96%</td></tr><tr class="" data-filter="FAV  "><td>第二家同區＋開收同區</td><td>正</td><td>熱門獨贏</td><td>592/892</td><td>66.37%</td><td>58.06%</td><td>+8.30</td><td>66.96%</td><td class="badval">-3.98%</td><td>0.3061</td><td>248</td><td>3</td><td>64.68%</td><td>-8.58% ～ 0.61%</td></tr><tr class="" data-filter="FAV  "><td>第二家同區＋開收同區＋升 ≥4pp</td><td>正</td><td>熱門獨贏</td><td>63/89</td><td>70.79%</td><td>64.03%</td><td>+6.75</td><td>70.92%</td><td class="badval">-3.01%</td><td>1.0000</td><td>1051</td><td>3</td><td>65.41%</td><td>-15.88% ～ 9.86%</td></tr><tr class="" data-filter="DOG  "><td>第二家同區</td><td>負</td><td>冷門 +1.5</td><td>738/1163</td><td>63.46%</td><td>53.78%</td><td>+9.68</td><td>63.28%</td><td class="badval">-2.96%</td><td>0.5735</td><td>119</td><td>157</td><td>63.66%</td><td>-7.13% ～ 1.21%</td></tr><tr class="" data-filter="DOG  "><td>開收盤同區</td><td>負</td><td>冷門 +1.5</td><td>401/641</td><td>62.56%</td><td>58.55%</td><td>+4.01</td><td>63.48%</td><td class="badval">-4.55%</td><td>1.0000</td><td>275</td><td>523</td><td>65.98%</td><td>-10.14% ～ 1.03%</td></tr><tr class="" data-filter="DOG  "><td>同隊獨贏升 ≥4pp</td><td>負</td><td>冷門 +1.5</td><td>51/88</td><td>57.95%</td><td>61.71%</td><td>-3.76</td><td>63.01%</td><td class="badval">-11.53%</td><td>1.0000</td><td>828</td><td>523</td><td>61.32%</td><td>-27.36% ～ 4.31%</td></tr><tr class="" data-filter="DOG  "><td>同隊獨贏升 ≥8pp</td><td>負</td><td>冷門 +1.5</td><td>4/6</td><td>66.67%</td><td>61.32%</td><td>+5.35</td><td>63.86%</td><td class="badval">-0.20%</td><td>樣本少</td><td>910</td><td>523</td><td>0.00%</td><td>-62.08% ～ 61.68%</td></tr><tr class="" data-filter="DOG  "><td>第二家同區＋開收同區</td><td>負</td><td>冷門 +1.5</td><td>344/543</td><td>63.35%</td><td>58.58%</td><td>+4.78</td><td>63.51%</td><td class="badval">-3.37%</td><td>1.0000</td><td>309</td><td>587</td><td>65.68%</td><td>-9.45% ～ 2.72%</td></tr><tr class="" data-filter="DOG  "><td>第二家同區＋開收同區＋升 ≥4pp</td><td>負</td><td>冷門 +1.5</td><td>6/9</td><td>66.67%</td><td>61.57%</td><td>+5.10</td><td>66.41%</td><td class="badval">-3.07%</td><td>樣本少</td><td>843</td><td>587</td><td>50.00%</td><td>-50.58% ～ 44.44%</td></tr><tr class="" data-filter="DOG  "><td>G 絕對值 ≥12pp</td><td>負</td><td>冷門 +1.5</td><td>223/331</td><td>67.37%</td><td>61.28%</td><td>+6.09</td><td>65.66%</td><td class="badval">-0.31%</td><td>0.5735</td><td>1108</td><td>0</td><td>66.93%</td><td>-7.48% ～ 6.86%</td></tr><tr class="" data-filter="DOG  "><td>第二家同區＋開收同區＋G 絕對值 ≥12pp</td><td>負</td><td>冷門 +1.5</td><td>87/137</td><td>63.50%</td><td>61.26%</td><td>+2.24</td><td>65.58%</td><td class="badval">-5.84%</td><td>1.0000</td><td>715</td><td>587</td><td>72.80%</td><td>-17.70% ～ 6.01%</td></tr><tr class="" data-filter="FAV  reverse"><td>反向・主場熱門 ≥55%</td><td>正</td><td>冷門獨贏</td><td>261/755</td><td>34.57%</td><td>37.11%</td><td>-2.54</td><td>32.49%</td><td class="badval">-3.47%</td><td>1.0000</td><td>388</td><td>0</td><td>33.73%</td><td>-13.10% ～ 6.15%</td></tr><tr class="" data-filter="FAV  reverse"><td>反向・主場熱門 ≥55%</td><td>正</td><td>冷門 +1.5</td><td>392/755</td><td>51.92%</td><td>48.20%</td><td>+3.72</td><td>50.53%</td><td class="badval">-2.41%</td><td>1.0000</td><td>388</td><td>0</td><td>50.16%</td><td>-9.47% ～ 4.64%</td></tr><tr class="" data-filter="FAV  reverse"><td>反向・熱門獨贏升 ≥4pp</td><td>正</td><td>冷門獨贏</td><td>57/174</td><td>32.76%</td><td>35.88%</td><td>-3.13</td><td>32.12%</td><td class="badval">-7.79%</td><td>1.0000</td><td>967</td><td>2</td><td>37.65%</td><td>-28.08% ～ 12.50%</td></tr></tbody></table></div>
+<details><summary>樣本、重疊與檢驗方式</summary>
+<p>2021–23 年 6,564 場作前段比較，2024 年至 2025 年 8 月 16 日 3,958 場作後段檢驗。同一區內以具備必要資料的通過組對未通過組。按日分群估計標準誤，19 組命中率差採 Holm 校正，另對扣除市場預期後的差距校正。報酬區間為單組近似值。部分小樣本只列描述。過去已檢視此歷史庫，需以新球季再驗證。</p>
+<p>原站過去搜尋的 2,478 組 MLB 規則中，前段以假設臺彩價格計算有正報酬的 17 組，後段維持的有 0 組。這次直接使用各場選定國際莊家的標示收盤價。兩者分開解讀。</p>
+</details></div>
+<div class="pane"><div class="over">2026.12.20　/　其他球種專項比較</div><h2>足球與 NBA　·　16 組</h2>
+<p>足球模型與國際同向時命中 223/395，市場預期 56.40%。在三方資料齊全的 416 場中，再加臺彩同向只排掉 1 場。NBA 的 14/17 尚不足以判斷是否穩定。</p>
+<div class="scroll"><table><thead><tr><th>目標</th><th>條件</th><th>命中／通過</th><th>命中率</th><th>未通過命中率</th><th>市場預期</th><th>比較市場校正 p</th></tr></thead><tbody>
+<tr><td>足球 · 模型首選 1X2</td><td class="left">國際首選相同</td><td>223/395</td><td>56.46%</td><td>16.95%</td><td>56.40%</td><td>1.0000</td></tr><tr><td>足球 · 模型首選 1X2</td><td class="left">國際與臺彩首選皆相同</td><td>201/361</td><td>55.68%</td><td>16.36%</td><td>56.50%</td><td>1.0000</td></tr><tr><td>足球 · 國際首選 1X2</td><td class="left">模型首選相同</td><td>223/395</td><td>56.46%</td><td>44.07%</td><td>56.40%</td><td>1.0000</td></tr><tr><td>足球 · 國際首選 1X2</td><td class="left">該選項國際機率升至少 2 個百分點</td><td>61/101</td><td>60.40%</td><td>54.93%</td><td>56.06%</td><td>1.0000</td></tr><tr><td>足球 · 國際首選 1X2</td><td class="left">該選項國際機率升至少 8 個百分點</td><td>3/4</td><td>75.00%</td><td>55.86%</td><td>53.85%</td><td>1.0000</td></tr><tr><td>足球 · 國際首選 1X2</td><td class="left">模型首選相同，且國際機率升至少 2 個百分點</td><td>41/68</td><td>60.29%</td><td>53.52%</td><td>57.17%</td><td>1.0000</td></tr><tr><td>足球 · 主隊冷門時主隊不勝</td><td class="left">主勝機率最低且不超過 12.5%</td><td>18/18</td><td>100.00%</td><td>74.42%</td><td>92.01%</td><td>1.0000</td></tr><tr><td>足球 · 主隊冷門時主隊不勝</td><td class="left">模型主勝機率低於國際</td><td>51/68</td><td>75.00%</td><td>77.55%</td><td>75.10%</td><td>1.0000</td></tr><tr><td>足球 · 臺彩報價當時的模型首選 1X2</td><td class="left">國際首選相同</td><td>73/136</td><td>53.68%</td><td>15.00%</td><td>55.66%</td><td>1.0000</td></tr><tr><td>足球 · 臺彩報價當時估計 EV 最高的 1X2</td><td class="left">估計 EV 至少 +2%</td><td>0/0</td><td>—</td><td>55.14%</td><td>—</td><td>—</td></tr><tr><td>足球 · 模型分歧帳本 1X2</td><td class="left">模型與市場差距至少 20 個百分點</td><td>0/4</td><td>0.00%</td><td>32.84%</td><td>40.91%</td><td>1.0000</td></tr><tr><td>足球 · 模型分歧帳本全場大小</td><td class="left">模型與市場差距至少 20 個百分點</td><td>19/30</td><td>63.33%</td><td>52.10%</td><td>50.99%</td><td>1.0000</td></tr><tr><td>足球 · 模型分歧帳本 1X2</td><td class="left">訊號後同方向機率升至少 2 個百分點</td><td>6/14</td><td>42.86%</td><td>28.85%</td><td>45.85%</td><td>1.0000</td></tr><tr><td>足球 · 模型分歧帳本全場大小</td><td class="left">訊號後同方向機率升至少 2 個百分點</td><td>9/16</td><td>56.25%</td><td>51.85%</td><td>52.09%</td><td>1.0000</td></tr><tr><td>NBA · 國際熱門獨贏</td><td class="left">該選項國際機率升至少 2 個百分點</td><td>14/17</td><td>82.35%</td><td>66.67%</td><td>68.08%</td><td>1.0000</td></tr><tr><td>NBA · 國際熱門獨贏</td><td class="left">該選項國際機率升至少 8 個百分點</td><td>0/0</td><td>—</td><td>68.57%</td><td>—</td><td>—</td></tr></tbody></table></div><small>原站逐場資料的歷史分析。排除時間不符及衝突賽果，各列只比較同一球種與預測目標。部分列樣本很少或無通過場次。延遲雷達只有一筆事件，暫不判斷。</small></div>
+</section>
+<script>
+(function(){
+ function connect(id,select,save,counter,search){
+   const table=document.getElementById(id);if(!table)return;
+   const filter=document.getElementById(select),q=document.getElementById(search);
+   const rows=Array.from(table.tBodies[0].rows), button=document.getElementById(save);
+   function update(){
+    const term=q?q.value.trim().toLowerCase():'';
+    let n=0;
+    for(const row of rows){row.hidden=!(filter.value==='all'||row.dataset.filter.split(' ').includes(filter.value))||!row.textContent.toLowerCase().includes(term);if(!row.hidden)n++}
+    document.getElementById(counter).textContent=n+' / '+rows.length;button.disabled=n===0;
+    if(q)document.getElementById('vnone').hidden=n>0;
+   }
+   filter.addEventListener('change',update);if(q)q.addEventListener('input',update);update();
+   button.onclick=function(){
+    const csv=[table.tHead.rows[0],...rows.filter(r=>!r.hidden)].map(r=>Array.from(r.cells).map(c=>{
+     let t=c.textContent.trim();if(/^[=+@-]/.test(t)&&!/^[-+]\d+(\.\d+)?%?$/.test(t))t="'"+t;
+     return '"'+t.replace(/"/g,'""')+'"';
+    }).join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='T10_v14_'+id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   };
+ }
+ connect('vjournal','vscope','vexport','vcount','vsearch');connect('vstudy','vfilter','vstudyexport','vstudycount','');
+})();
+</script><section id="upcoming" class="tabpanel" role="tabpanel">
+  <p class="howto">這裡沿用原站的早盤比價，可以檢查資料供應。舊版容許時間差 3 小時，獨立於 v1.4 的賽前雙窗。橘線為臺彩，藍線為國際市場。</p>
   <div class="empty"><b>今天沒有 MLB 比賽</b>季後賽期間場次少；有比賽時，每天早上會自動抓國際價。</div>
 
 </section>
 
 <section id="history" class="tabpanel" role="tabpanel">
   <h2>每場檢討 <span class="count">11 場・新到舊</span></h2>
-  <p class="howto">每場看兩件事。<b>型態</b>：G 說強隊大勝型（熱門贏 2 分以上）或一分差型（熱門沒有贏 2 分以上），實際是不是。<b>下注</b>：只有「可下」的注才看輸贏和 CLV；「不下」是因為運彩價格比公允價差，不管比分如何都是對的決定。</p>
+  <p class="howto">舊版型態以熱門贏至少兩分或冷門受讓過盤計分。<a href="t10.html#journal">v1.4 逐場頁</a>另列獨贏、終場一分差及影子紀錄。</p>
   <div class="kpis">
     <div class="kpi"><b>11</b><span>已檢討場次</span></div>
     <div class="kpi"><b>3 / 5</b><span>G 到 ±6 時型態說對</span></div>
-    <div class="kpi"><b>0 / 0</b><span>可下的注 贏 / 注數</span></div>
+    <div class="kpi"><b>0 / 0</b><span>舊版命中 / 筆數</span></div>
   </div>
   <div class="cards">
     <article class="past" data-tone="neutral">
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/29 08:00</span><span>週四</span><span class="score" title="客–主">4–1</span></div>
       <h3 class="teams">Milwaukee Brewers @ Tampa Bay Rays</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="neutral">G +2.4（中性）：沒有判斷型態。</li></ul>      
+<ul class="lessons"><li class="neutral">G +2.4（中性）：沒有判斷型態。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Milwaukee Brewers 4 : 1 Tampa Bay Rays · 安打 8 : 4 · 失誤 2 : 0</li><li>Milwaukee Brewers 勝：市場賽前給 59%（符合預期）。</li><li>T-10 價值版（10/28 20:00比價）：不下，最接近的是 坦帕灣光芒 +1.5（EV -6.8%）。</li><li>G 值：國際 +2.4pp、運彩 +9.1pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Milwaukee Brewers：不讓分贏，−1.5 讓分過。</li><li>Milwaukee Brewers 先發 Jacob Misiorowski：5.2 局 0 失分（責失 0），2 K。</li><li>Tampa Bay Rays 先發 Drew Rasmussen：4.0 局 1 失分（責失 1），4 K。</li><li>運彩賠率 客 1.45 · 主 2.17（10/28 20:00 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/28 20:00", "v": [["tw", "\u904b\u5f69", "38%\uff082.17\uff09"]], "x": 34.0}, {"t": "10/28 21:25", "v": [["intl", "\u570b\u969b", "41%"]], "x": 274.0}]'>
   <figcaption><span>Tampa Bay Rays 不讓分：開賽前的隱含機率</span><span class="keys"><span class="key intl">國際</span><span class="key tw">運彩</span></span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="Tampa Bay Rays 不讓分：開賽前的隱含機率，10/28 20:00 到 10/28 21:25">
@@ -401,9 +592,11 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/28 08:00</span><span>週三</span><span class="score" title="客–主">3–4</span></div>
       <h3 class="teams">Milwaukee Brewers @ Tampa Bay Rays</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="neutral">G -2.5（中性）：沒有判斷型態。</li></ul>      
+<ul class="lessons"><li class="neutral">G -2.5（中性）：沒有判斷型態。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Milwaukee Brewers 3 : 4 Tampa Bay Rays · 安打 8 : 9 · 失誤 2 : 1</li><li>Tampa Bay Rays 勝：市場賽前給 44%（正常範圍）。</li><li>T-10 價值版（10/27 20:00比價）：不下，最接近的是 坦帕灣光芒 +1.5（EV -8.8%）。</li><li>G 值：國際 -2.5pp、運彩 +0.9pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Milwaukee Brewers：不讓分輸，−1.5 讓分沒過。</li><li>Milwaukee Brewers 先發 Dustin May：3.0 局 2 失分（責失 2），3 K —— 提早崩盤，比賽很早就失控。</li><li>Tampa Bay Rays 先發 Griffin Jax：4.0 局 2 失分（責失 2），6 K。</li><li>一分差比賽：勝負接近擲硬幣，單場不必過度解讀。</li><li>運彩賠率 客 1.54 · 主 1.99（10/27 20:00 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/27 20:00", "v": [["tw", "\u904b\u5f69", "42%\uff081.99\uff09"]], "x": 34.0}, {"t": "10/27 21:14", "v": [["intl", "\u570b\u969b", "44%"]], "x": 274.0}]'>
   <figcaption><span>Tampa Bay Rays 不讓分：開賽前的隱含機率</span><span class="keys"><span class="key intl">國際</span><span class="key tw">運彩</span></span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="Tampa Bay Rays 不讓分：開賽前的隱含機率，10/27 20:00 到 10/27 21:14">
@@ -419,10 +612,12 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/27 08:00</span><span>週二</span><span class="score" title="客–主">10–1</span></div>
       <h3 class="teams">Milwaukee Brewers @ Tampa Bay Rays</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="good">G -14.5 說是一分差型，實際熱門沒有贏 2 分以上：型態說對了。</li></ul>      
+<ul class="lessons"><li class="good">G -14.5 說是冷門受讓型，實際熱門沒有贏 2 分以上：型態說對了。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Milwaukee Brewers 10 : 1 Tampa Bay Rays · 安打 16 : 3 · 失誤 0 : 1</li><li>Milwaukee Brewers 勝：市場賽前給 48%（正常範圍）。</li><li>T-10 價值版（10/26 20:04比價）：不下，最接近的是 密爾瓦基釀酒人 +1.5（EV -6.4%）。</li><li>G 值：國際 -14.5pp、運彩 -10.5pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Tampa Bay Rays：不讓分輸，−1.5 讓分沒過。</li><li>Milwaukee Brewers 先發 Robert Gasser：6.0 局 0 失分（責失 0），3 K。</li><li>Tampa Bay Rays 先發 Freddy Peralta：4.2 局 5 失分（責失 5），4 K —— 提早崩盤，比賽很早就失控。</li><li>Milwaukee Brewers 第 5 局攻下 8 分（對方先發在這局退場）。</li><li>運彩賠率 客 1.88 · 主 1.62（10/26 20:04 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
-      <figure class="spark" tabindex="0" data-tip='[{"t": "10/26 09:01", "v": [["g", "G", "-14.8\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 34.0}, {"t": "10/26 23:03", "v": [["g", "G", "-14.5\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 274.0}]'>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "10/26 09:01", "v": [["g", "G", "-14.8\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 34.0}, {"t": "10/26 23:03", "v": [["g", "G", "-14.5\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 274.0}]'>
   <figcaption><span>G 值（國際）：開賽前的變化</span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="G 值（國際）：開賽前的變化，10/26 09:01 到 10/26 23:03">
     <g class="grid"><line x1="34.0" x2="274.0" y1="65.9" y2="65.9"/><text x="28.0" y="68.9" text-anchor="end">-10</text><line x1="34.0" x2="274.0" y1="35.7" y2="35.7"/><text x="28.0" y="38.7" text-anchor="end">0</text></g>
@@ -437,9 +632,11 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/25 08:00</span><span>週日</span><span class="score" title="客–主">4–5</span></div>
       <h3 class="teams">Tampa Bay Rays @ Milwaukee Brewers</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="good">G -13.6 說是一分差型，實際熱門沒有贏 2 分以上：型態說對了。</li></ul>      
+<ul class="lessons"><li class="good">G -13.6 說是冷門受讓型，實際熱門沒有贏 2 分以上：型態說對了。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Tampa Bay Rays 4 : 5 Milwaukee Brewers · 安打 7 : 11 · 失誤 1 : 1</li><li>Milwaukee Brewers 勝：市場賽前給 53%（符合預期）。</li><li>T-10 價值版（10/24 20:00比價）：不下，最接近的是 坦帕灣光芒 +1.5（EV -6.6%）。</li><li>G 值：國際 -13.6pp、運彩 -9.8pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Milwaukee Brewers：不讓分贏，−1.5 讓分沒過。</li><li>Tampa Bay Rays 先發 Drew Rasmussen：3.2 局 3 失分（責失 3），4 K —— 提早崩盤，比賽很早就失控。</li><li>Milwaukee Brewers 先發 Logan Henderson：3.0 局 4 失分（責失 3），4 K —— 提早崩盤，比賽很早就失控。</li><li>Tampa Bay Rays 第 1 局攻下 4 分。</li><li>一分差比賽：勝負接近擲硬幣，單場不必過度解讀。</li><li>運彩賠率 客 1.91 · 主 1.6（10/24 20:00 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/24 20:00", "v": [["tw", "\u904b\u5f69", "56%\uff081.60\uff09"]], "x": 34.0}, {"t": "10/24 21:02", "v": [["intl", "\u570b\u969b", "53%"]], "x": 274.0}]'>
   <figcaption><span>Milwaukee Brewers 不讓分：開賽前的隱含機率</span><span class="keys"><span class="key intl">國際</span><span class="key tw">運彩</span></span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="Milwaukee Brewers 不讓分：開賽前的隱含機率，10/24 20:00 到 10/24 21:02">
@@ -455,9 +652,11 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/24 08:00</span><span>週六</span><span class="score" title="客–主">2–3</span></div>
       <h3 class="teams">Tampa Bay Rays @ Milwaukee Brewers</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="bad">G +6.2 說是強隊大勝型，實際熱門沒有贏 2 分以上：型態說錯了。</li></ul>      
+<ul class="lessons"><li class="bad">G +6.2 說是強隊大勝型，實際熱門沒有贏 2 分以上：型態說錯了。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Tampa Bay Rays 2 : 3 Milwaukee Brewers · 安打 7 : 8 · 失誤 0 : 0</li><li>Milwaukee Brewers 勝：市場賽前給 64%（符合預期）。</li><li>T-10 價值版（10/23 20:02比價）：不下，最接近的是 坦帕灣光芒 +1.5（EV -7.0%）。</li><li>G 值：國際 +6.2pp、運彩 +11.8pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Milwaukee Brewers：不讓分贏，−1.5 讓分沒過。</li><li>Tampa Bay Rays 先發 Nick Martinez：5.0 局 2 失分（責失 2），5 K。</li><li>Milwaukee Brewers 先發 Jacob Misiorowski：5.0 局 1 失分（責失 1），3 K。</li><li>一分差比賽：勝負接近擲硬幣，單場不必過度解讀。</li><li>運彩賠率 客 2.36 · 主 1.38（10/23 20:02 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/23 08:53", "v": [["g", "G", "+5.2\uff08\u4e2d\u6027\uff09"]], "x": 34.0}, {"t": "10/23 21:07", "v": [["g", "G", "+6.2\uff08\u5f37\u968a\u5927\u52dd\u578b\uff09"]], "x": 274.0}]'>
   <figcaption><span>G 值（國際）：開賽前的變化</span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="G 值（國際）：開賽前的變化，10/23 08:53 到 10/23 21:07">
@@ -473,10 +672,12 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/20 08:08</span><span>週二</span><span class="score" title="客–主">3–7</span></div>
       <h3 class="teams">Cleveland Guardians @ Tampa Bay Rays</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="neutral">G -2.0（中性）：沒有判斷型態。</li></ul>      
+<ul class="lessons"><li class="neutral">G -2.0（中性）：沒有判斷型態。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Cleveland Guardians 3 : 7 Tampa Bay Rays · 安打 7 : 7 · 失誤 0 : 0</li><li>Tampa Bay Rays 勝：市場賽前給 59%（符合預期）。</li><li>T-10 價值版（開賽前 8 分比價）：不下，最接近的是 克里夫蘭守護者 +1.5（EV -5.1%）。</li><li>G 值：國際 -2.0pp、運彩 +6.4pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Tampa Bay Rays：不讓分贏，−1.5 讓分過。</li><li>Cleveland Guardians 先發 Shawn Armstrong：1.0 局 1 失分（責失 1），0 K —— 提早崩盤，比賽很早就失控。</li><li>Tampa Bay Rays 先發 Freddy Peralta：5.1 局 1 失分（責失 1），3 K。</li><li>運彩賠率 客 2.22 · 主 1.43（10/20 08:00 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
-      <figure class="spark" tabindex="0" data-tip='[{"t": "10/19 08:51", "v": [["g", "G", "-8.4\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 34.0}, {"t": "10/19 21:11", "v": [["g", "G", "-4.6\uff08\u4e2d\u6027\uff09"]], "x": 161.9}, {"t": "10/20 08:00", "v": [["g", "G", "-2.0\uff08\u4e2d\u6027\uff09"]], "x": 274.0}]'>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "10/19 08:51", "v": [["g", "G", "-8.4\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 34.0}, {"t": "10/19 21:11", "v": [["g", "G", "-4.6\uff08\u4e2d\u6027\uff09"]], "x": 161.9}, {"t": "10/20 08:00", "v": [["g", "G", "-2.0\uff08\u4e2d\u6027\uff09"]], "x": 274.0}]'>
   <figcaption><span>G 值（國際）：開賽前的變化</span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="G 值（國際）：開賽前的變化，10/19 08:51 到 10/20 08:00">
     <g class="grid"><line x1="34.0" x2="274.0" y1="87.4" y2="87.4"/><text x="28.0" y="90.4" text-anchor="end">-10</text><line x1="34.0" x2="274.0" y1="65.6" y2="65.6"/><text x="28.0" y="68.6" text-anchor="end">-5</text><line x1="34.0" x2="274.0" y1="43.8" y2="43.8"/><text x="28.0" y="46.8" text-anchor="end">0</text><line x1="34.0" x2="274.0" y1="21.9" y2="21.9"/><text x="28.0" y="24.9" text-anchor="end">+5</text></g>
@@ -491,10 +692,12 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/19 05:08</span><span>週一</span><span class="score" title="客–主">3–1</span></div>
       <h3 class="teams">Tampa Bay Rays @ Cleveland Guardians</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="neutral">G -4.5（中性）：沒有判斷型態。</li></ul>      
+<ul class="lessons"><li class="neutral">G -4.5（中性）：沒有判斷型態。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Tampa Bay Rays 3 : 1 Cleveland Guardians · 安打 12 : 5 · 失誤 0 : 0</li><li>Tampa Bay Rays 勝：市場賽前給 56%（符合預期）。</li><li>賽前市場：Cleveland Guardians 勝率 50% → 44%（-5.2pp）。</li><li>T-10 價值版（10/18 20:05比價）：不下，最接近的是 克里夫蘭守護者 +1.5（EV -7.5%）。</li><li>G 值：國際 -4.5pp、運彩 -0.5pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Tampa Bay Rays：不讓分贏，−1.5 讓分過。</li><li>Tampa Bay Rays 先發 Drew Rasmussen：7.0 局 1 失分（責失 1），6 K。</li><li>Cleveland Guardians 先發 Parker Messick：2.0 局 2 失分（責失 2），3 K —— 提早崩盤，比賽很早就失控。</li><li>運彩賠率 客 1.55 · 主 1.98（10/18 20:05 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
-      <figure class="spark" tabindex="0" data-tip='[{"t": "10/16 21:09", "v": [["g", "G", "-14.1\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 34.0}, {"t": "10/18 20:58", "v": [["g", "G", "-4.5\uff08\u4e2d\u6027\uff09"]], "x": 274.0}]'>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "10/16 21:09", "v": [["g", "G", "-14.1\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 34.0}, {"t": "10/18 20:58", "v": [["g", "G", "-4.5\uff08\u4e2d\u6027\uff09"]], "x": 274.0}]'>
   <figcaption><span>G 值（國際）：開賽前的變化</span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="G 值（國際）：開賽前的變化，10/16 21:09 到 10/18 20:58">
     <g class="grid"><line x1="34.0" x2="274.0" y1="67.6" y2="67.6"/><text x="28.0" y="70.6" text-anchor="end">-10</text><line x1="34.0" x2="274.0" y1="36.3" y2="36.3"/><text x="28.0" y="39.3" text-anchor="end">0</text></g>
@@ -509,9 +712,11 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/18 08:08</span><span>週日</span><span class="score" title="客–主">7–3</span></div>
       <h3 class="teams">Tampa Bay Rays @ Cleveland Guardians</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="bad">G -12.9 說是一分差型，實際熱門贏 2 分以上：型態說錯了。</li></ul>      
+<ul class="lessons"><li class="bad">G -12.9 說是冷門受讓型，實際熱門贏 2 分以上：型態說錯了。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Tampa Bay Rays 7 : 3 Cleveland Guardians · 安打 11 : 8 · 失誤 0 : 2</li><li>Tampa Bay Rays 勝：市場賽前給 51%（符合預期）。</li><li>T-10 價值版（10/17 20:02比價）：不下，最接近的是 克里夫蘭守護者 +1.5（EV -7.2%）。</li><li>G 值：國際 -12.9pp、運彩 -9.0pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Tampa Bay Rays：不讓分贏，−1.5 讓分過。</li><li>Tampa Bay Rays 先發 Nick Martinez：5.1 局 1 失分（責失 1），3 K。</li><li>Cleveland Guardians 先發 Shawn Armstrong：1.0 局 0 失分（責失 0），1 K —— 提早崩盤，比賽很早就失控。</li><li>Tampa Bay Rays 第 7 局攻下 3 分（對方先發已退場，打的是牛棚）。</li><li>運彩賠率 客 1.65 · 主 1.84（10/17 20:02 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/17 20:02", "v": [["tw", "\u904b\u5f69", "47%\uff081.84\uff09"]], "x": 34.0}, {"t": "10/17 20:58", "v": [["intl", "\u570b\u969b", "49%"]], "x": 274.0}]'>
   <figcaption><span>Cleveland Guardians 不讓分：開賽前的隱含機率</span><span class="keys"><span class="key intl">國際</span><span class="key tw">運彩</span></span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="Cleveland Guardians 不讓分：開賽前的隱含機率，10/17 20:02 到 10/17 20:58">
@@ -527,7 +732,9 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/16 08:00</span><span>週五</span><span class="score" title="客–主">6–4</span></div>
       <h3 class="teams">Milwaukee Brewers @ Los Angeles Dodgers</h3>
       <div class="verdict-row"><span class="chip neutral">價格相隔太久，未判斷</span></div>
-<ul class="lessons"><li class="neutral">G -1.4（中性）：沒有判斷型態。</li></ul>      
+<ul class="lessons"><li class="neutral">G -1.4（中性）：沒有判斷型態。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Milwaukee Brewers 6 : 4 Los Angeles Dodgers · 安打 5 : 8 · 失誤 1 : 0</li><li>Milwaukee Brewers 勝：市場賽前給 41%（正常範圍）。</li><li>T-10 價值版：運彩價（10/15 20:01）和國際價（10/16 06:03）相隔太久，沒有判斷。</li><li>G 值：國際 -1.4pp、運彩 +1.0pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Los Angeles Dodgers：不讓分輸，−1.5 讓分沒過。</li><li>Milwaukee Brewers 先發 Shane Drohan：1.0 局 1 失分（責失 1），1 K —— 提早崩盤，比賽很早就失控。</li><li>Los Angeles Dodgers 先發 Tyler Glasnow：4.1 局 4 失分（責失 4），6 K —— 提早崩盤，比賽很早就失控。</li><li>Los Angeles Dodgers 第 2 局攻下 4 分（對方先發已退場，打的是牛棚）。</li><li>運彩賠率 客 2.05 · 主 1.51（10/15 20:01 擷取）</li></ul></details>
       <p class="conclusion"><b>結論</b>國際價和運彩價時間差太多，這場沒有判斷。開賽前上傳一次運彩就能判斷。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/15 21:10", "v": [["g", "G", "-1.3\uff08\u4e2d\u6027\uff09"]], "x": 34.0}, {"t": "10/16 06:03", "v": [["g", "G", "-1.4\uff08\u4e2d\u6027\uff09"]], "x": 274.0}]'>
@@ -545,10 +752,12 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/16 01:00</span><span>週五</span><span class="score" title="客–主">2–3</span></div>
       <h3 class="teams">Tampa Bay Rays @ Cleveland Guardians</h3>
       <div class="verdict-row"><span class="chip neutral">價格相隔太久，未判斷</span></div>
-<ul class="lessons"><li class="good">G -11.9 說是一分差型，實際熱門沒有贏 2 分以上：型態說對了。</li></ul>      
+<ul class="lessons"><li class="good">G -11.9 說是冷門受讓型，實際熱門沒有贏 2 分以上：型態說對了。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Tampa Bay Rays 2 : 3 Cleveland Guardians · 安打 3 : 6 · 失誤 0 : 0</li><li>Cleveland Guardians 勝：市場賽前給 54%（符合預期）。</li><li>T-10 價值版：運彩價（10/15 20:01）和國際價（10/16 00:17）相隔太久，沒有判斷。</li><li>G 值：國際 -11.9pp、運彩 -12.1pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Cleveland Guardians：不讓分贏，−1.5 讓分沒過。</li><li>Tampa Bay Rays 先發 Griffin Jax：4.0 局 3 失分（責失 3），2 K。</li><li>Cleveland Guardians 先發 Gavin Williams：5.0 局 2 失分（責失 2），9 K。</li><li>一分差比賽：勝負接近擲硬幣，單場不必過度解讀。</li><li>運彩賠率 客 1.85 · 主 1.64（10/15 20:01 擷取）</li></ul></details>
       <p class="conclusion"><b>結論</b>國際價和運彩價時間差太多，這場沒有判斷。開賽前上傳一次運彩就能判斷。</p>
-      <figure class="spark" tabindex="0" data-tip='[{"t": "10/15 08:49", "v": [["g", "G", "-9.5\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 34.0}, {"t": "10/15 21:10", "v": [["g", "G", "-9.8\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 225.6}, {"t": "10/16 00:17", "v": [["g", "G", "-11.9\uff08\u4e00\u5206\u5dee\u578b\uff09"]], "x": 274.0}]'>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "10/15 08:49", "v": [["g", "G", "-9.5\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 34.0}, {"t": "10/15 21:10", "v": [["g", "G", "-9.8\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 225.6}, {"t": "10/16 00:17", "v": [["g", "G", "-11.9\uff08\u51b7\u9580\u53d7\u8b93\u578b\uff09"]], "x": 274.0}]'>
   <figcaption><span>G 值（國際）：開賽前的變化</span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="G 值（國際）：開賽前的變化，10/15 08:49 到 10/16 00:17">
     <g class="grid"><line x1="34.0" x2="274.0" y1="73.6" y2="73.6"/><text x="28.0" y="76.6" text-anchor="end">-10</text><line x1="34.0" x2="274.0" y1="38.6" y2="38.6"/><text x="28.0" y="41.6" text-anchor="end">0</text></g>
@@ -563,9 +772,11 @@
       <div class="mt"><span class="comp">MLB</span><span class="kick">10/15 08:00</span><span>週四</span><span class="score" title="客–主">6–2</span></div>
       <h3 class="teams">Milwaukee Brewers @ Los Angeles Dodgers</h3>
       <div class="verdict-row"><span class="chip neutral">沒有價值，不下</span></div>
-<ul class="lessons"><li class="neutral">G +5.1（中性）：沒有判斷型態。</li></ul>      
+<ul class="lessons"><li class="neutral">G +5.1（中性）：沒有判斷型態。</li></ul>
+
+
       <details class="more"><summary>比賽經過</summary><ul class="why"><li>比分 Milwaukee Brewers 6 : 2 Los Angeles Dodgers · 安打 9 : 5 · 失誤 0 : 0</li><li>Milwaukee Brewers 勝：市場賽前給 38%（正常範圍）。</li><li>T-10 價值版（開賽前 107 分比價）：不下，最接近的是 密爾瓦基釀酒人 +1.5（EV -8.8%）。</li><li>G 值：國際 +5.1pp、運彩 +9.6pp（只描述比賽型態，不當下注依據）。</li><li>熱門 Los Angeles Dodgers：不讓分輸，−1.5 讓分沒過。</li><li>Milwaukee Brewers 先發 Robert Gasser：5.0 局 0 失分（責失 0），3 K。</li><li>Los Angeles Dodgers 先發 Blake Snell：6.0 局 4 失分（責失 4），9 K —— 提早崩盤，比賽很早就失控。</li><li>Milwaukee Brewers 第 7 局攻下 3 分（對方先發已退場，打的是牛棚）。</li><li>運彩賠率 客 2.26 · 主 1.41（10/15 06:13 擷取）</li></ul></details>
-      <p class="conclusion"><b>結論</b>運彩沒有比公允價好的價格，不下是對的決定，不論這場結果如何。</p>
+      <p class="conclusion"><b>結論</b>當時的估計 EV 未達原站門檻，這場跳過，不列入命中率。</p>
       <figure class="spark" tabindex="0" data-tip='[{"t": "10/14 08:50", "v": [["g", "G", "+4.0\uff08\u4e2d\u6027\uff09"]], "x": 34.0}, {"t": "10/14 20:53", "v": [["g", "G", "+4.7\uff08\u4e2d\u6027\uff09"]], "x": 169.2}, {"t": "10/15 06:13", "v": [["g", "G", "+5.1\uff08\u4e2d\u6027\uff09"]], "x": 274.0}]'>
   <figcaption><span>G 值（國際）：開賽前的變化</span></figcaption>
   <svg viewBox="0 0 320.0 110.0" role="img" aria-label="G 值（國際）：開賽前的變化，10/14 08:50 到 10/15 06:13">
@@ -578,7 +789,7 @@
 
     </article>
   </div>
-  <p class="stamp-line"><a href="t10_backtest.html">T-10 原始規則 2021–2025 回測</a>：G 到 ±6 本身沒有打敗市場，所以現在只拿 G 描述型態，下注看 EV。</p>
+  <p class="stamp-line"><a href="t10_backtest.html">T-10 原始規則 2021–2025 回測</a>：查看歷史收盤價分組及限制。</p>
 </section>
 </main>
 <footer class="foot wrap">國際價是多家國際莊家去水後的中位數；「公允賠率」= 1 ÷ 國際去水機率。運彩賠率高於公允賠率才有價值，低於它就是在付水錢。數字是機率估計，不是保證；請自行判斷並控制風險。</footer>

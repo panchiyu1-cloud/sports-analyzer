@@ -18,7 +18,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from ..analysis import fade, review
+from ..analysis import fade, review, t10_v14
 from ..analysis import nba as nba_analysis
 from ..analysis.mlb import G_SHAPES
 from ..config import COMPETITION_BY_CODE, LOCAL_TZ, MODEL, ModelConfig
@@ -101,6 +101,7 @@ class Site:
     # snapshots (a started MLB game of the previous US date is in neither `mlb` list).
     started: list[dict[str, Any]] = field(default_factory=list)
     cfg: ModelConfig = MODEL
+    v14: dict[str, Any] = field(default_factory=dict)
 
 
 # ============================================================ small helpers
@@ -884,7 +885,8 @@ def t10_page(site: Site, by_match: Mapping[tuple[str, str], list]) -> dict[str, 
     ]
     history = t10_history(site, by_match)
     return {
-        **_base(site, "t10", "T-10"),
+        **_base(site, "t10", "T-10 v1.4"),
+        "v14": site.v14 or t10_v14.dashboard([], site.mlb_reviews, site.now),
         "cards": cards,
         "history": history,
         "kpis": {
@@ -898,7 +900,7 @@ def t10_page(site: Site, by_match: Mapping[tuple[str, str], list]) -> dict[str, 
 
 def shape_check(row: Mapping[str, Any]) -> dict[str, str] | None:
     """Did the game take the shape G described? 強隊大勝型: the favourite won by 2+;
-    一分差型: the favourite did not (the underdog won or lost by one)."""
+    冷門受讓型: the favourite did not (the underdog won or lost by one)."""
     g = _float(row.get("t10_g"))
     cover = review.assess_mlb(row)["fav_cover"]
     if g is None or cover == "":
@@ -1713,8 +1715,8 @@ def hub_page(site: Site, pages: Mapping[str, dict[str, Any]]) -> dict[str, Any]:
     tiles = [
         {"page": "value", "name": "運彩價值", "what": "運彩賠率比國際公允價高、EV 過門檻的注。",
          "now": f"可下 {v['value']}", "sub": f"有運彩價的比賽 {v['upcoming']} 場"},
-        {"page": "t10", "name": "T-10", "what": "MLB：G 值看比賽型態，運彩四種下法各算 EV。",
-         "now": f"可下 {t['value']}", "sub": f"MLB {t['upcoming']} 場，G 到 ±6 的 {t['zone']} 場"},
+        {"page": "t10", "name": "T-10 v1.4", "what": "MLB 兩輪報價、條件交集與逐場驗證。",
+         "now": f"影子追蹤 {site.v14.get('tracked',0)} 場", "sub": f"MLB {t['upcoming']} 場，G 到 ±6 的 {t['zone']} 場"},
         {"page": "nba", "name": "NBA", "what": "NBA：不讓分、讓分、大小對國際公允價的 EV；開賽前一小時內上傳最準。",
          "now": f"可下 {n['value']}", "sub": f"NBA {n['upcoming']} 場，有運彩價 {n['on_tw']} 場"},
         {"page": "radar", "name": "延遲雷達", "what": "國際盤動了、運彩上次的賠率可能還沒跟上。",

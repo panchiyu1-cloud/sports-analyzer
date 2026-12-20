@@ -1,0 +1,146 @@
+{# The existing t10 page owns navigation, charts and the older records. #}
+{% macro rate(n, signed=false) -%}
+{% if n is number %}{{ ('%+.2f%%' if signed else '%.2f%%')|format(n*100) }}{% else %}—{% endif %}
+{%- endmacro %}
+{% macro pp(n) -%}{% if n is number %}{{ '%+.2f'|format(n*100) }}{% else %}—{% endif %}{%- endmacro %}
+{% macro answer(x) %}{% if x is boolean %}{{ '中' if x else '未中' }}{% else %}—{% endif %}{% endmacro %}
+<style>
+.v14{font-variant-numeric:tabular-nums;line-height:1.65}
+.v14 .over{color:#83d0ff;font-size:.76rem;letter-spacing:.12em;font-weight:750}
+.v14 h1{margin:.2em 0;font:800 clamp(1.75rem,4.4vw,2.8rem)/1.25 system-ui;color:var(--ink)}
+.v14 p{margin:.4em 0 .9em;color:var(--ink-2)}
+.v14 .split,.v14 .meter{display:grid;grid-template-columns:1.18fr 1fr;gap:14px}
+.v14 .pane{margin:0 0 14px;background:linear-gradient(140deg,#142c4a,#0c1b30);border:1px solid #29496a;border-radius:16px;padding:20px;min-width:0}
+.v14 .meter{grid-template-columns:repeat(4,1fr);margin:14px 0 0;gap:9px}
+.v14 .meter div{padding:10px 12px;background:#08192e9c;border-radius:10px}
+.v14 .meter b{display:block;font-size:1.6rem;line-height:1.25}
+.v14 small,.v14 .meter span{display:block;color:#b0c3da;font-size:.82rem}
+.v14 .cap{padding:13px 17px;border-radius:8px;border-left:3px solid #e7b35b;background:#162a3d;margin:10px 0 16px;color:#e6e9ed}
+.v14 h2{margin:0 0 7px;font-size:1.18rem}
+.v14 .scroll{overflow:auto;max-height:590px;margin:10px 0;border-radius:9px}
+.v14 table{white-space:nowrap;font-size:.88rem;width:100%;border-collapse:separate;border-spacing:0;text-align:right;background:#0b1c33}
+.v14 th,.v14 td{padding:10px 11px;border-bottom:1px solid #213954;text-align:right}
+.v14 th{position:sticky;top:0;z-index:1;color:#c3d8f0;background:#183354}
+.v14 td:first-child,.v14 th:first-child,.v14 .left{text-align:left}
+.v14 tr.hot td{background:#123649}
+.v14 tr:hover td{background:#173552}
+.v14 .badval{color:#ffa899}
+.v14 select,.v14 input,.v14 button{font:inherit;max-width:100%;min-height:42px;padding:7px 12px;color:#e1f0ff;border:1px solid #3c6284;background:#112b48;border-radius:8px}
+.v14 button,.v14 select,.v14 summary{cursor:pointer}
+.v14 button:hover{background:#1e4d73}
+.v14 .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.v14 .barline{margin:13px 0}
+.v14 .barline div{display:flex;justify-content:space-between;gap:10px}
+.v14 .barline i{display:block;height:8px;margin-top:6px;background:linear-gradient(90deg,var(--col,#53bfff) var(--pct),#253e58 var(--pct));border-radius:7px}
+.v14 details{margin-top:10px}
+.v14 summary{color:#97d6ff}
+.v14 strong{color:#fff}
+.v14 .link{color:#9bdbff}
+.v14 input::placeholder{color:#a0b9d0}
+.v14 a{color:#8fd7ff}
+.v14 [hidden]{display:none!important}
+body[data-page=t10] .tabs{overflow:auto}
+body[data-page=t10] .tabs a{white-space:nowrap}
+@media(max-width:720px){.v14 .split{display:block}.v14 .meter{grid-template-columns:repeat(2,1fr)}.v14 .pane{padding:14px}.v14 th,.v14 td{padding:9px 8px}.v14 select{min-width:0}.v14 .meter b{font-size:1.3rem}body[data-page=t10] .tabs{display:grid;grid-template-columns:1fr 1fr}body[data-page=t10] .tabs a{padding:9px 3px;font-size:.92rem}.v14 .cap{font-size:.9rem}.v14 .controls input{width:100%}}
+</style>
+<div class="v14" style="padding-top:23px">
+ <div class="over">MLB　/　T-10 v1.4　 · 　影子追蹤</div>
+ <h1>賽前雙窗與賽後檢討</h1>
+ <p>記錄每場的報價與排除原因。國際盤和臺彩在兩個時間窗都合格，才進一步檢查方向與價格。所有損益均為等額模擬。</p>
+ <div class="meter">{% for title,number in [('新版追蹤',v14.tracked),('國際兩窗齊全',v14.both),('臺彩也同步',v14.synced),('已結算／影子入選',v14.settled|string ~ ' / ' ~ v14.eligible|string)] %}<div><span>{{ title }}</span><b>{{ number }}</b></div>{% endfor %}</div>
+</div>
+{{ ui.tabs([("journal","逐場追蹤",none),("study","條件交集",none),("upcoming","原站比價",cards|length),("history","原站檢討",history.n)]) }}
+<section class="v14 tabpanel active" id="journal" role="tabpanel">
+{% if not v14.tracked %}
+<p class="cap">目前還沒有新版賽前紀錄。舊站 {{ v14.rows|length }} 場保留供核對，沒有雙窗證據，全部排除於新版績效。<a href="#study" onclick="document.querySelector('[aria-controls=study]').click();return false">查看 35 組條件比較 →</a></p>
+{% endif %}
+<div class="split">
+ <div class="pane">
+ <div class="over">01　/　資料查核</div><h2>開賽前的兩個時段</h2>
+ <p>前窗在開賽前 <strong>12–10 分鐘</strong>，後窗在 <strong>9–7 分鐘</strong>。兩輪至少相隔 120 秒。國際與臺彩要在同一窗取得，時間差最多 180 秒。</p>
+ <small>時間一律採臺灣時間。國際資料依現有額度擷取，臺彩沿用手機上傳。排程延遲、來源時間缺漏或錯過時段，都不回填。</small>
+ </div>
+ <div class="pane">
+ <div class="over">02　/　判斷規則</div><h2>分開記錄方向和價格</h2>
+ <p>G ≥ +6 看熱門獨贏，G ≤ −6 看冷門 +1.5。兩地兩輪同區、後窗可單場且目標估計 EV ≥ 3% 才列入影子組。</p>
+ <small>G 以百分點表示。G ＝ 熱門勝率 ＋ 熱門贏至少兩分機率 − 1。EV ＝ 國際去水機率 × 臺彩十進位價格 − 1。未下單。</small>
+ </div>
+</div>
+<div class="pane"><h2>賽程與賽後檢討</h2>
+<div class="controls">
+<select id="vscope" aria-label="篩選紀錄"><option value="all">全部紀錄</option><option value="new">v1.4 追蹤</option><option value="up">即將開賽</option><option value="strong">正 G ≥ 12</option><option value="eligible">影子入選</option><option value="skip">新版未入選</option><option value="old">舊站對照</option></select>
+<input id="vsearch" type="search" placeholder="隊名、日期或場次編號" aria-label="搜尋賽事">
+<button id="vexport">匯出篩選 CSV</button><span id="vcount" aria-live="polite"></span></div>
+<small>左右滑動看各欄。客隊在前。型態指正區熱門贏至少兩分、負區冷門受讓過盤。目標按原始方向計分。單分差只看比分。破折號不計勝負。</small>
+<div class="scroll"><table id="vjournal"><thead><tr>{% for x in ['臺灣開賽','比賽','比分','國際 G','追蹤目標','目標','型態','單分差','判斷依據','臺彩 G','價格','EV','淨單位','國際時間','臺彩時間','紀錄時間','場次','版本','前窗 G','前窗國際','熱門勝率','熱門勝一分機率','熱門勝至少兩分機率'] %}<th>{{ x }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in v14.rows %}
+<tr data-filter="{{ 'new' if r.scope=='v1.4' else 'old' }} {{ 'up' if r.upcoming else '' }} {{ 'eligible' if r.eligible else ('skip' if r.scope=='v1.4' else '') }} {{ 'strong' if r.g is number and r.g >= 0.12 else '' }}">
+<td>{{ r.local }}</td><td class="left">{{ r.away }} @ {{ r.home }}</td>
+<td>{% if r.score %}<a href="reviews.html#m-mlb-{{ r.game_pk }}">{{ r.score }}</a>{% else %}—{% endif %}</td>
+<td>{{ pp(r.g) }}</td><td>{{ r.team or '' }} {{ r.target or '—' }}</td><td>{{ answer(r.hit) }}</td><td>{{ answer(r.shape_hit) }}</td>
+<td>{{ ('是' if r.one_run else '否') if r.one_run is boolean else '—' }}</td><td class="left">{{ r.reason }}</td><td>{{ pp(r.g_tw) }}</td>
+<td>{{ r.price or '—' }}</td><td>{{ rate(r.ev,true) }}</td><td>{{ '%+.2f'|format(r.net) if r.net is number else '—' }}</td>
+<td>{{ r.intl_at|tpe }}</td><td>{{ r.tw_at|tpe }}</td><td>{{ r.seen|tpe }}</td><td>{{ r.game_pk }}</td><td>{{ r.scope }}</td><td>{{ pp(r.g_first) }}</td><td>{{ r.first_at|tpe }}</td><td>{{ rate(r.p) }}</td><td>{{ rate(r.k) }}</td><td>{{ rate(r.c) }}</td></tr>
+{% endfor %}</tbody></table></div>
+<small id="vnone" hidden>沒有符合的比賽。可改選全部紀錄或清除關鍵字。</small>
+<details><summary>為什麼型態和目標可能不同？</summary><p>熱門隊贏 3–2 時，熱門獨贏命中，讓 1.5 分則沒有過盤。若冷門隊贏 10–1，受讓 +1.5 也過盤，最後分差是九分。舊站計分與新版影子紀錄分開。</p></details>
+</div>
+<div class="pane"><h2>新資料累計　·　模擬報酬 {{ rate(v14.roi,true) }}</h2>
+<div class="scroll"><table><thead><tr><th>分組</th><th>已核對</th><th>原始目標命中</th><th>命中率</th><th>市場預期中幾場</th><th>型態命中</th><th>真正一分差</th></tr></thead><tbody>
+{% for c in v14.cohorts %}<tr><td>{{ c.name }}</td><td>{{ c.n }}</td><td>{{ c.wins if c.n else '—' }}</td><td>{{ rate(c.wins/c.n) if c.n else '—' }}</td><td>{{ '%.2f'|format(c.expected) if c.n else '—' }}</td><td>{{ c.shapes if c.n else '—' }}</td><td>{{ c.one if c.n else '—' }}</td></tr>{% endfor %}</tbody></table></div>
+<small>正、負區分別觀察，分組有重疊。模擬報酬只用已結算的影子紀錄，每場 1 單位。賽果會在賽後檢討排程取得終場比分後更新。未結算顯示破折號。</small></div>
+</section>
+<section class="v14 tabpanel" id="study" role="tabpanel">
+{% if v14.study %}
+<div class="split"><div class="pane"><div class="over">MLB　/　2024.01 – 2025.08.16</div><h2>正 G 區內的熱門獨贏</h2>
+{% for name,val,color in [('全部正區　738 / 1,143','64.57','#84a1c0'),('G ≥ +12　467 / 683','68.37','#58b9ff'),('再加第二家與開收同區　442 / 645','68.53','#58b9ff'),('最後一組的市場預期','68.68','#efbd6c')] %}
+<div class="barline"><div><span>{{ name }}</span><b>{{ val }}%</b></div><i style="--pct:{{ val }}%;--col:{{ color }}"></i></div>{% endfor %}
+<small>各橫條由 0 到 100%。兩組大幅重疊，不能累加。</small></div>
+<div class="pane"><div class="over">判讀　/　19 組 MLB 比較</div><h2>命中率提高，市場也已反映</h2>
+<p>只用 G ≥ +12 就達 68.37%。再加兩項確認後為 68.53%，依未四捨五入的數字多約 0.15 個百分點。在原來的 683 場中，另有 36 場未通過、2 場缺資料，無法證明追加條件有效。</p>
+<p>兩組按原始收盤價模擬的報酬率為 <strong>−3.20% 與 −3.12%</strong>。19 組都未證實能在市場預期之外增加準確度。</p>
+<small>保留 ±6 的追蹤門檻，另記正區 ≥12。國際收盤價不能當成開賽前十分鐘的臺彩價。</small></div></div>
+<div class="pane"><h2>逐項比較通過與未通過的比賽</h2>
+<div class="controls"><select id="vfilter" aria-label="篩選研究"><option value="all">全部 MLB 條件</option><option value="hit">命中率差通過檢驗</option><option value="FAV">正 G 區</option><option value="DOG">負 G 區</option><option value="reverse">反向法</option></select><button id="vstudyexport">匯出條件 CSV</button><span id="vstudycount" aria-live="polite"></span></div>
+<small>正區 G ≥ +6，負區 G ≤ −6。藍底代表前段同方向，後段命中率差經多重比較校正後仍顯著。第二家指另一家國際莊家。升幅指所選球隊獨贏機率變化，pp 為百分點。</small>
+<div class="scroll"><table id="vstudy"><thead><tr>{% for x in ['條件','區間','目標','命中／通過','命中率','未通過命中率','差距 pp','市場預期','模擬 ROI','校正 p','未通過場次','缺資料','前段命中率','ROI 95% 區間'] %}<th>{{ x }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in v14.study|sort(attribute='confirmed_hit', reverse=true) %}<tr class="{{ 'hot' if r.confirmed_hit else '' }}" data-filter="{{ r.zone }} {{ 'hit' if r.confirmed_hit else '' }} {{ 'reverse' if '反向' in r.label else '' }}"><td>{{ r.label }}</td><td>{{ '正' if r.zone=='FAV' else '負' }}</td><td>{{ r.target }}</td><td>{{ r.wins }}/{{ r.n }}</td><td>{{ rate(r.hit) }}</td><td>{{ rate(r.hit_other) }}</td><td>{{ pp(r.delta) }}</td><td>{{ rate(r.fair) }}</td><td class="badval">{{ rate(r.roi,true) }}</td><td>{{ '%.4f'|format(r.p_adj) if r.p_adj is number else '樣本少' }}</td><td>{{ r.n_other }}</td><td>{{ r.missing }}</td><td>{{ rate(r.dev_hit) }}</td><td>{{ rate(r.lo) }} ～ {{ rate(r.hi) }}</td></tr>{% endfor %}
+</tbody></table></div>
+<details><summary>樣本、重疊與檢驗方式</summary>
+<p>2021–23 年 6,564 場作前段比較，2024 年至 2025 年 8 月 16 日 3,958 場作後段檢驗。同一區內以具備必要資料的通過組對未通過組。按日分群估計標準誤，19 組命中率差採 Holm 校正，另對扣除市場預期後的差距校正。報酬區間為單組近似值。部分小樣本只列描述。過去已檢視此歷史庫，需以新球季再驗證。</p>
+<p>原站過去搜尋的 2,478 組 MLB 規則中，前段以假設臺彩價格計算有正報酬的 17 組，後段維持的有 0 組。這次直接使用各場選定國際莊家的標示收盤價。兩者分開解讀。</p>
+</details></div>
+{% endif %}
+{% if v14.other %}
+<div class="pane"><div class="over">2026.12.20　/　其他球種專項比較</div><h2>足球與 NBA　·　16 組</h2>
+<p>足球模型與國際同向時命中 223/395，市場預期 56.40%。在三方資料齊全的 416 場中，再加臺彩同向只排掉 1 場。NBA 的 14/17 尚不足以判斷是否穩定。</p>
+<div class="scroll"><table><thead><tr><th>目標</th><th>條件</th><th>命中／通過</th><th>命中率</th><th>未通過命中率</th><th>市場預期</th><th>比較市場校正 p</th></tr></thead><tbody>
+{% for r in v14.other %}<tr><td>{{ r.sport }} · {{ r.target }}</td><td class="left">{{ r.condition }}</td><td>{{ r.yes_hits }}/{{ r.yes_n }}</td>{% for k in ['yes_rate','no_rate','yes_prob'] %}<td>{{ rate(r[k]|float) if r[k] else '—' }}</td>{% endfor %}<td>{{ '%.4f'|format(r.p_market_holm|float) if r.p_market_holm else '—' }}</td></tr>{% endfor %}
+</tbody></table></div><small>原站逐場資料的歷史分析。排除時間不符及衝突賽果，各列只比較同一球種與預測目標。部分列樣本很少或無通過場次。延遲雷達只有一筆事件，暫不判斷。</small></div>
+{% endif %}
+</section>
+<script>
+(function(){
+ function connect(id,select,save,counter,search){
+   const table=document.getElementById(id);if(!table)return;
+   const filter=document.getElementById(select),q=document.getElementById(search);
+   const rows=Array.from(table.tBodies[0].rows), button=document.getElementById(save);
+   function update(){
+    const term=q?q.value.trim().toLowerCase():'';
+    let n=0;
+    for(const row of rows){row.hidden=!(filter.value==='all'||row.dataset.filter.split(' ').includes(filter.value))||!row.textContent.toLowerCase().includes(term);if(!row.hidden)n++}
+    document.getElementById(counter).textContent=n+' / '+rows.length;button.disabled=n===0;
+    if(q)document.getElementById('vnone').hidden=n>0;
+   }
+   filter.addEventListener('change',update);if(q)q.addEventListener('input',update);update();
+   button.onclick=function(){
+    const csv=[table.tHead.rows[0],...rows.filter(r=>!r.hidden)].map(r=>Array.from(r.cells).map(c=>{
+     let t=c.textContent.trim();if(/^[=+@-]/.test(t)&&!/^[-+]\d+(\.\d+)?%?$/.test(t))t="'"+t;
+     return '"'+t.replace(/"/g,'""')+'"';
+    }).join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='T10_v14_'+id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   };
+ }
+ connect('vjournal','vscope','vexport','vcount','vsearch');connect('vstudy','vfilter','vstudyexport','vstudycount','');
+})();
+</script>

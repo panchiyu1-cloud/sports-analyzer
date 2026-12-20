@@ -130,7 +130,7 @@ class ShapeCheckTests(unittest.TestCase):
         self.assertEqual(self.check(-0.08, 4, 3)["tone"], "good")  # one-run game, as said
         self.assertEqual(
             self.check(-0.08, 6, 1)["text"],
-            "G -8.0 說是一分差型，實際熱門贏 2 分以上：型態說錯了。",
+            "G -8.0 說是冷門受讓型，實際熱門贏 2 分以上：型態說錯了。",
         )
         self.assertEqual(self.check(0.03, 6, 1)["tone"], "neutral")
         self.assertIsNone(site.shape_check({"final_h": "3", "final_a": "1"}))
