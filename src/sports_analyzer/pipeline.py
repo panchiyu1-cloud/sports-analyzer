@@ -36,7 +36,18 @@ from . import moves as moves_mod
 from . import notify, review_store, tw_ledger
 from . import sensor as sensor_mod
 from .analysis import fade as fade_mod
-from .analysis import flow18, pregame, review, t10_v14, t10_v15, t10_v16, t10_v17, t10_v18, t10_v19
+from .analysis import (
+    flow18,
+    pregame,
+    review,
+    t10_v14,
+    t10_v15,
+    t10_v16,
+    t10_v17,
+    t10_v18,
+    t10_v19,
+    t10_v20,
+)
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
 from .analysis.mlb import g_value_block, t10_value_block
@@ -1421,7 +1432,25 @@ def render_latest() -> Path:
         live19 = t10_v19.dashboard(future, paths18, frozen)
     except Exception:
         log.exception("T-10 v1.9 diagnostics unavailable. Retaining earlier versions.")
+    live20, history20 = [], {}
+    try:
+        archive = DATA_DIR / "mlb20_study.json"
+        if archive.is_file():
+            history20 = json.loads(archive.read_text(encoding="utf8"))
+            if history20.get("version") != "2.0.0" or not history20.get("periods"):
+                raise ValueError("Unexpected v2.0 archive")
+    except (OSError, ValueError, AttributeError):
+        log.exception("T-10 v2.0 replay unavailable")
+        history20 = {}
+    try:
+        params = DATA_DIR / "mlb20_model.json"
+        model20 = json.loads(params.read_text(encoding="utf8")) if params.is_file() else {}
+        live20 = t10_v20.dashboard(t16, t15, model20)
+    except Exception:
+        log.exception("T-10 v2.0 margin view unavailable. Retaining earlier versions.")
     site = Site(
+        t20_games=live20,
+        t20_study=history20,
         t19_games=live19,
         t19_study=history19,
         t18_games=live18,
