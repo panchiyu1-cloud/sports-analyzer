@@ -102,6 +102,8 @@ class Site:
     started: list[dict[str, Any]] = field(default_factory=list)
     cfg: ModelConfig = MODEL
     v14: dict[str, Any] = field(default_factory=dict)
+    t15_study: dict[str, Any] = field(default_factory=dict)
+    t15_games: list[dict[str, Any]] = field(default_factory=list)
 
 
 # ============================================================ small helpers
@@ -885,7 +887,9 @@ def t10_page(site: Site, by_match: Mapping[tuple[str, str], list]) -> dict[str, 
     ]
     history = t10_history(site, by_match)
     return {
-        **_base(site, "t10", "T-10 v1.4"),
+        **_base(site, "t10", "T-10 v1.5"),
+        "t15_games": site.t15_games,
+        "t15_study": site.t15_study,
         "v14": site.v14 or t10_v14.dashboard([], site.mlb_reviews, site.now),
         "cards": cards,
         "history": history,
@@ -1715,8 +1719,8 @@ def hub_page(site: Site, pages: Mapping[str, dict[str, Any]]) -> dict[str, Any]:
     tiles = [
         {"page": "value", "name": "運彩價值", "what": "運彩賠率比國際公允價高、EV 過門檻的注。",
          "now": f"可下 {v['value']}", "sub": f"有運彩價的比賽 {v['upcoming']} 場"},
-        {"page": "t10", "name": "T-10 v1.4", "what": "MLB 兩輪報價、條件交集與逐場驗證。",
-         "now": f"影子追蹤 {site.v14.get('tracked',0)} 場", "sub": f"MLB {t['upcoming']} 場，G 到 ±6 的 {t['zone']} 場"},
+        {"page": "t10", "name": "T-10 v1.5", "what": "MLB 先發、牛棚、打線與模擬回測。",
+         "now": f"模型鎖定 {sum(bool(g.get('locked')) for g in site.t15_games)} 場", "sub": f"MLB {t['upcoming']} 場，G 到 ±6 的 {t['zone']} 場"},
         {"page": "nba", "name": "NBA", "what": "NBA：不讓分、讓分、大小對國際公允價的 EV；開賽前一小時內上傳最準。",
          "now": f"可下 {n['value']}", "sub": f"NBA {n['upcoming']} 場，有運彩價 {n['on_tw']} 場"},
         {"page": "radar", "name": "延遲雷達", "what": "國際盤動了、運彩上次的賠率可能還沒跟上。",
