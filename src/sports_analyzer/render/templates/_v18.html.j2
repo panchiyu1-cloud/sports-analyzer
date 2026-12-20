@@ -1,0 +1,331 @@
+<style>
+#v18{--amber:#f7c985}
+#v18 .lede{max-width:none}
+#v18 .result18{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#v18 .result18 div{background:#0b1e33a6;border-radius:10px;padding:10px 14px}
+#v18 .result18 b{display:block;font-size:clamp(1.28rem,3vw,1.76rem);line-height:1.35}
+#v18 .switch18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+#v18 .switch18 button{padding:7px 1px;font-size:.94rem;font-weight:650}
+#v18 .controls label{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;color:var(--dim);font-size:.84rem}
+#v18 select{font-size:1rem}
+#v18 .brief18{border-top:1px solid #375977;padding-top:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+#v18 .brief18 strong{font-weight:730;font-size:1.2rem}
+#v18 .graph18{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+#v18 .graph18 h3{margin-bottom:8px}
+#v18 .graph18 .barrow{grid-template-columns:64px 1fr 82px;margin:3px 0}
+#v18 .graph18 .rail{height:10px;position:relative;background:#233f5b}
+#v18 .graph18 .zero:after{content:"";position:absolute;border-left:1px solid #c7d7e8;left:50%;top:0;bottom:0}
+#v18 .graph18 .zero i{position:absolute}
+#v18 .rail .down{background:#ffac9d}
+#v18 .rail .up{background:#64e2ca}
+#v18 .inner18{background:#081d33a3;border-radius:12px;padding:14px;margin:10px 0}
+#v18 .group18{font-size:.89rem;color:#d3e4f7;line-height:1.8}
+#v18 select{width:100%}
+#v18 .muted18{color:#a6c1df;font-size:.87rem}
+#v18 summary{font-weight:600}
+#v18 .card18{border-top:1px solid #2b4966;padding:10px 0;overflow-wrap:anywhere}
+#v18 .ticks18{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+#v18 .ticks18 div{padding:9px 0;background:#0a1b32;text-align:center;border-radius:8px}
+#v18 .ticks18 b{display:block;font-size:1rem}
+#v18 .pair .band{line-height:1.7}
+#v18 .pair .band b{display:block}
+#v18 .pair .band span{display:block;font-size:1.08rem;color:var(--ice);margin:4px 0}
+#v18 .empty18{color:#bcd4ec;border:1px dashed #3a6483;padding:15px;border-radius:12px;margin-top:15px}
+@media(max-width:770px){ #v18 .graph18{grid-template-columns:1fr;gap:10px}#v18 .graph18 .barrow{line-height:1.7}#v18 .graph18 .band{padding:11px 12px}#v18 .controls label{flex-basis:100%}#v18 .ticks18 b{font-size:.88rem}}
+@media(max-width:720px){body[data-page=t10] .tabs[role=tablist]{display:flex;margin-bottom:10px;scroll-snap-type:x proximity}
+body[data-page=t10] .tabs[role=tablist] a{padding:11px;scroll-snap-align:start;border-top:none}
+#v18 .result18 div{padding:9px}
+#v18 .result18 small{font-size:.79rem}
+#v18 .controls label{flex-direction:row;align-items:center;gap:6px;white-space:nowrap}
+#v18 .controls label select{width:0;flex:1;padding:7px 4px;font-size:16px}
+#v18 .brief18 strong{font-size:1.06rem}}
+</style>
+<section id="v18" class="f15 lab16 tabpanel active" role="tabpanel">
+ <div class="switch18">
+  <button type="button" aria-pressed="true" aria-controls="replay18">歷史比較</button>
+  <button type="button" aria-pressed="false" aria-controls="track18">新賽季追蹤</button>
+  <button type="button" aria-pressed="false" aria-controls="market18">四窗盤口</button>
+ </div>
+ <div id="replay18">
+ {% if t18_study %}
+  <div class="plate board">
+   <div class="line"><div class="eyebrow">MLB　/　弱隊 +1.5</div><span class="chip15 n">研究中 · 原門檻不變</span></div>
+   <h2 class="display">多加一道篩選，命中率有提高嗎？</h2>
+   <p class="lede">2026 年的八種組合都沒提高命中率或 ROI。先保留原規則，等新賽季驗證。</p>
+   <div class="result18" id="headline18" aria-live="polite"></div>
+   <div class="controls">
+    <label>比賽期間<select id="period18">
+     <option value="2026">2026 主樣本 · 排除 7/28–8/5</option>
+     <option value="2026all">2026 全季 · 含重疊時段</option>
+     <option value="2025">2025/8/17–9/28</option>
+     <option value="prior">2024–2025/8/16</option>
+     <option value="early">2021–2023</option>
+    </select></label>
+    <label>原始條件<select id="base18"><option value="C">C · 先發與關鍵牛棚較佳</option><option value="A">A · 全部弱隊方向</option></select></label>
+    <label>新增條件<select id="rule18"><option value="PH">PH · 先發與守分都通過</option><option value="P">P · 先發近期少失分</option><option value="H">H · 六局後守分率較高</option><option value="M">M · 開盤至收盤 G 下降</option></select></label>
+   </div>
+   <div id="brief18" aria-live="polite"></div>
+   <div class="graph18" id="graph18"></div>
+   <div id="change18" class="group18"></div>
+   <p class="n15" id="basis18"></p>
+   <details><summary>查看比較方法與統計檢定</summary>
+    <p class="group18" id="evidence18"></p>
+    <p class="n15">圖中基準含通過與未過兩群，排除缺資料者。檢定只比較彼此不重疊的兩群，另測通過組 ROI 與零的差距。限 2026 主樣本，每群至少 50 場、30 個比賽日，命中與未中各至少 10 場。按比賽日分群，以雙尾 t 近似，三個問題各做八項 Holm 校正。95% 區間為單項估計。主樣本已檢視過，無法視為盲測。</p>
+   </details>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>同一時期的四種篩選</h2><button type="button" id="export18">匯出比較 CSV</button></div>
+   <p class="n15">點選條件查看上方比較。往右滑可看未通過組與缺漏。</p>
+   <div class="scroll15 pin15"><table id="compare18"><thead><tr><th>條件</th><th>命中 / 場次</th><th>命中率</th><th>ROI</th><th>可比較基準</th><th>基準 ROI</th><th>未過命中率</th><th>未過 ROI</th><th>缺資料</th></tr></thead><tbody></tbody></table></div>
+   <p class="n15">命中指弱隊獲勝或只輸一分。每場以一單位、該筆國際收盤十進位賠率計算，ROI 為總淨損益除以總投入。歷史收盤與實際先發名單只能近似賽前資訊，無法還原當時可成交價。</p>
+   <details open><summary>條件怎麼算</summary>
+    <div class="group18">A 採 G ≤ −6 個百分點的弱隊受讓方向。C 另要求弱隊先發修正 FIP 較低、四名關鍵牛棚投手近期負荷較低。所有球員統計最多用到比賽前一天。</div>
+    {% for k,n,desc in [('P','近五場較少大量失分','往前 365 天內五次先發，失至少四分的次數不超過一次。計入非自責分。'),('H','六局後守分率較高','過去 60 天打完六局分差至多一分的比賽，終場勝或只輸一分的比率高過對手。兩隊各至少五場。'),('PH','兩項同時通過','P 和 H 皆有完整資料且都通過，少一項就列為缺資料。'),('M','同一家開收盤 G 降低','收盤 G 比開盤低至少 2 個百分點，且熱門方及 ±1.5 方向一致。兩者都用冪次法去水。開收盤無法代替賽前四窗。')] %}
+    <div class="method"><span>{{k}}</span><div><strong>{{n}}</strong><small>{{desc}}</small></div></div>
+    {% endfor %}
+   </details>
+  </div>
+  <div class="plate">
+   <div class="label">依上方期間 · 全部 A 組</div><h2>賽後核對兩個假設</h2>
+   <p class="lede">檢查先發是否真的少失分，以及比賽進入六局膠著時能否守住受讓。當場失分及六局比分只用於賽後檢討。</p>
+   <div class="pair" id="mechanism18"></div>
+   <details><summary>歷史資料的範圍與限制</summary><p class="n15">共 3,627 場。2021 至 2025/8/16 沿用舊期多家篩選後的單一來源及球員齊全場次，2025 尾段採 ESPN BET，2026 採 DraftKings。依 MLB 官方日期分期。2026 主樣本扣除先前看過的 26 場，與全季重疊，不能相加。不同來源、球員缺漏、模型和時期可能同時影響結果。</p></details>
+   {{ credit() }}
+  </div>
+ {% else %}<div class="plate">目前無法讀取歷史彙總，仍可查看賽前追蹤與盤口。</div>{% endif %}
+ </div>
+ <div id="track18" hidden>
+  <div class="plate board">
+   <div class="label">從上線後開始 · 獨立於歷史回測</div>
+   <h2 class="display">弱隊 +1.5 賽前紀錄與結算</h2>
+   <p class="lede">跟著原版兩輪同向場次。先發與九棒、資料日期、兩輪結果及時間都要核對。缺資料保留原因，賽後才加入比分。</p>
+   <div class="controls">
+    <label>原始條件<select id="group18"><option value="A">A · 全部弱隊方向</option><option value="C">C · 先發與關鍵牛棚較佳</option></select></label>
+    <label>結算價格<select id="book18"><option value="intl_price">國際 · 後窗最佳報價</option><option value="tw_price">臺彩 · 原規則合格價</option></select></label>
+    <button type="button" id="exportLive18">匯出逐場 CSV</button>
+   </div>
+   <div id="liveSummary18"></div>
+   <p class="n15">比較限有終場及所選來源報價的場次，每場一單位。臺彩仍須原版雙窗同步與單場資格。四窗實驗另採鎖定業者的報價，分開結算。</p>
+   <div class="modes"><a href="#v16" data-open15="v16">原版五組追蹤</a><a href="#v17" data-open15="v17">賽後診斷</a></div>
+  </div>
+  <div class="plate"><h2>逐場核對</h2><div class="details16" id="liveRows18"></div></div>
+ </div>
+ <div id="market18" hidden>
+  <div class="plate board">
+   <div class="label">實際賽前擷取 · 臺灣時間</div>
+   <h2 class="display">從開賽前一小時追到後窗</h2>
+   <p class="lede">T−60、T−30 各容許前後五分鐘。前窗 A 是開賽前 12 至 10 分鐘，後窗 B 是 9 至 7 分鐘。兩次擷取與入帳都要相隔至少 120 秒。</p>
+   <div class="controls">
+    <label>報價來源<select id="provider18"><option value="intl">國際 · 當日鎖定同一家</option><option value="tw">臺彩 · 手機上傳</option></select></label>
+    <label>去水方法<select id="method18"><option value="power">冪次法 · 沿用網站</option><option value="ratio">比例法 · 原始公式</option></select></label>
+    <button type="button" id="exportPath18">匯出四窗 CSV</button>
+   </div>
+   <div id="pathSummary18"></div>
+   <p class="n15">G 為熱門方獨贏與贏兩分以上的去水機率相加減一，以下以百分點表示。熱門方、業者或讓分方向變動會中斷比較。更新早於時窗會標記，不能算四窗新價。頁面切換只影響顯示。</p>
+   <div class="inner18" id="moves18"></div>
+  </div>
+  <div class="plate"><h2>同一來源的 G 變化</h2>
+   <p class="n15">原有兩輪取價優先，額度與排程允許時才加收早盤。國際盤可自動收集。臺彩需各時段分別上傳，缺少的時段留空。</p>
+   <div class="details16" id="paths18"></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{
+'use strict';
+const history={{ t18_study|tojson }},live={{ t18_games|tojson }},paths={{ t18_paths|tojson }};
+const $=id=>document.getElementById(id), num=Number.isFinite;
+const pct=(x,s=false)=>num(x)?(s&&x>0?'+':'')+(100*x).toFixed(2)+'%':'—';
+const delta=x=>num(x)?pct(x,true).slice(0,-1):'—';
+const diff=(x,y)=>num(x)&&num(y)?delta(x-y):'—';
+const tag=x=>x===true?'通過':x===false?'未過':'缺資料';
+const labels={P:'先發',H:'守分',PH:'先發＋守分',M:'開收盤'};
+const tone=x=>x>0?'up':x<0?'down':'';
+const count=r=>r.wins+' / '+r.n;
+function add(parent,type,text='',cls=''){
+ const e=document.createElement(type);e.textContent=text;e.className=cls;parent.append(e);return e;
+}
+function reset(id){const e=$(id);e.replaceChildren();return e}
+function save(file,rows){
+ const cell=x=>{
+  let s=String(x??'').trim();
+  if(/^[=@+\-]/.test(s)&&!/^[-+]?\d+(\.\d+)?%?$/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+ };
+ const data=rows.map(row=>row.map(cell).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='T10_v18_'+file+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+const switches=document.querySelectorAll('#v18 .switch18 button');
+for(const button of switches)button.onclick=()=>{
+ for(const b of switches){$(b.getAttribute('aria-controls')).hidden=button!==b;b.setAttribute('aria-pressed',button===b?'true':'false')}
+};
+// Reveal the active tab on smaller screens when opening a saved deep link.
+const tabs18=document.querySelector('body[data-page=t10] .tabs');
+function alignTab18(){
+ const item=tabs18?.querySelector('[aria-selected=true]');
+ if(item&&tabs18.scrollWidth>tabs18.clientWidth){
+  const box=item.getBoundingClientRect(),rect=tabs18.getBoundingClientRect();
+  if(box.left<rect.left||box.right>rect.right)tabs18.scrollLeft+=box.left-rect.left;
+ }
+}
+window.addEventListener('DOMContentLoaded',alignTab18);
+tabs18?.addEventListener('click',()=>requestAnimationFrame(alignTab18));
+function graph(root,k,rows){
+ const card=add(root,'div','','band'),roi=k==='roi';
+ add(card,'h3',roi?'每場一單位的 ROI':'受讓命中率');
+ const limit=Math.max(.1,...rows.map(([,x])=>Math.abs(x[k]||0)));
+ for(const [name,r] of rows){
+  const v=r[k],line=add(card,'div','','barrow');add(line,'span',name);
+  const rail=add(line,'div','',roi?'rail zero':'rail');
+  if(num(v)){
+   const fill=add(rail,'i','',roi?tone(v):name==='通過'?'up':'');
+   fill.style.width=(roi?50*Math.abs(v)/limit:v*100)+'%';
+   if(roi)fill.style.left=(50+Math.min(v,0)*50/limit)+'%';
+  }
+  add(line,'b',pct(v,roi),roi?tone(v):'');
+ }
+ add(card,'small',roi?'中線是零，左側虧損、右側獲利。':'基準與兩群都使用相同的資料要求。');
+}
+function research(){
+ const period=$('period18').value,g=$('base18').value,key=$('rule18').value;
+ const p=history[period],base=g==='C'?p.C:p.all,rows=p.rows.filter(x=>x.group===g),r=rows.find(x=>x.rule===key);
+ const headline=reset('headline18');
+ for(const [label,v] of [['命中率','hit'],['模擬 ROI','roi']]){
+  const block=add(headline,'div');
+  add(block,'small',g+' ＋ '+key+' · '+label);
+  add(block,'b',pct(r.yes[v],v==='roi'),v==='roi'?tone(r.yes[v]):'');
+  add(block,'small','基準 '+pct(r.base[v],v==='roi'));
+ }
+ const title=reset('brief18');title.className='brief18';
+ add(title,'strong',g+' ＋ '+labels[key]+'　命中 '+count(r.yes));
+ add(title,'span','可比較 '+r.base.n+' 場，另有 '+r.missing+' 場無法判定','muted18');
+ const lines=[['基準',r.base],['通過',r.yes],['未過',r.no]];
+ const plot=reset('graph18');graph(plot,'hit',lines);graph(plot,'roi',lines);
+ const change=reset('change18');
+ add(change,'strong','通過組相對可比較基準');
+ add(change,'div','命中率 '+diff(r.yes.hit,r.base.hit)+' 個百分點　·　ROI '+diff(r.yes.roi,r.base.roi)+' 個百分點');
+ add(change,'small','未過組命中 '+count(r.no)+'，可比較基準命中 '+count(r.base)+'。');
+ $('basis18').textContent='本期 A 組 '+p.all.n+' 場，C 組 '+p.C.n+' 場，另 '+p.missing_C+' 場缺 C 組資格資料。所選 '+g+' 組全體命中率 '+pct(base.hit)+'，ROI '+pct(base.roi,true)+'。';
+ if(r.missing)add(change,'small','另 '+r.missing+' 場無法判定，命中 '+count(r.unknown)+'，ROI '+pct(r.unknown.roi,true)+'。這些場次未列入比較。');
+ const ev=reset('evidence18');
+ if(period!=='2026')add(ev,'span','此期間只呈現描述統計。');
+ else if(!num(r.hit_gap.holm))add(ev,'span','樣本不足，不做顯著性判斷。');
+ else for(const [label,z] of [['通過減未過的命中率差',r.hit_gap],['通過減未過的 ROI 差',r.roi_gap],['通過組 ROI 相對零',r.return]]){
+  if(z.ci)add(ev,'span',label+' '+delta(z.value)+' 個百分點，95% 區間 '+delta(z.ci[0])+' 至 '+delta(z.ci[1])+'，校正後 p = '+z.holm.toFixed(4)+'。 ');
+ }
+ const body=$('compare18').tBodies[0];body.replaceChildren();
+ for(const x of rows){
+  const tr=body.insertRow(),btn=add(tr.insertCell(),'button',x.rule+' '+labels[x.rule]);
+  btn.type='button';btn.setAttribute('aria-pressed',String(x.rule===key));
+  if(x.rule===key)tr.className='base15';
+  btn.onclick=()=>{$('rule18').value=x.rule;research();$('base18').scrollIntoView({block:'center'})};
+  for(const txt of [count(x.yes),pct(x.yes.hit),pct(x.yes.roi,true),pct(x.base.hit),pct(x.base.roi,true),pct(x.no.hit),pct(x.no.roi,true),x.missing])tr.insertCell().textContent=txt;
+  tr.cells[3].className=tone(x.yes.roi);
+ }
+ const m=reset('mechanism18');
+ for(const [key,title,note] of [['allowed4','當場先發失至少四分','P 通過與未過。越低越好。'],['held','六局膠著後守住 +1.5','H 通過與未過。越高越好。']]){
+  const box=add(m,'div','','band');add(box,'b',title);
+  p.checks[key].forEach(([a,b],i)=>add(box,'span',(i?'未過 ':'通過 ')+pct(b?a/b:null)+'　'+a+' / '+b));
+  add(box,'small',note);
+ }
+ $('export18').onclick=()=>{
+  const names=['base','yes','no','unknown'],keys=['n','wins','dates','hit','roi'],tests=['hit_gap','roi_gap','return'];
+  save(period+'_'+g,[['period','group','rule','missing',...names.flatMap(n=>keys.map(k=>n+'_'+k)),...tests.flatMap(k=>[k,k+'_p',k+'_holm'])],
+  ...rows.map(x=>[period,g,x.rule,x.missing,...names.flatMap(n=>keys.map(k=>x[n][k])),...tests.flatMap(k=>[x[k].value,x[k].p,x[k].holm])])]);
+ };
+}
+if($('period18')){
+ for(const id of ['period18','rule18','base18'])$(id).onchange=research;
+ research();
+}
+function groupStats(d,key){
+ return {n:d.length,wins:d.filter(r=>r.hit).length,hit:d.length?d.filter(r=>r.hit).length/d.length:null,
+ roi:d.length?d.reduce((sum,r)=>sum+(r.hit?r[key]:0)-1,0)/d.length:null};
+}
+const summary=r=>r.n?count(r)+' 命中 '+pct(r.hit)+'，ROI '+pct(r.roi,true):'尚無結算';
+function comparison(box,rows,key,price,title){
+ const grp=rows.filter(r=>typeof r[key]==='boolean');
+ const tr=add(box,'div','','card18');
+ add(tr,'strong',title+' · '+summary(groupStats(grp.filter(r=>r[key]),price)));
+ add(tr,'small','可比較基準　'+summary(groupStats(grp,price)));
+ add(tr,'small','未過組　'+summary(groupStats(grp.filter(r=>!r[key]),price)));
+}
+function tracking(){
+ const price=$('book18').value,group=$('group18').value,rows=live.filter(r=>r[group]===true);
+ const done=rows.filter(r=>typeof r.hit==='boolean'&&r[price]>1),box=reset('liveSummary18');
+ add(box,'p','本組 '+rows.length+' 場，已結算且有報價 '+done.length+' 場，C 資料不齊 '+live.filter(r=>r.C==null).length+' 場。','lede');
+ if(done.length)for(const k of ['P','H','PH'])comparison(box,done,k,price,group+' ＋ '+labels[k]);
+ else add(box,'p','等待賽前鎖定、有效報價及終場比分，暫不計命中率與 ROI。','empty18');
+ const list=reset('liveRows18');
+ if(!rows.length)add(list,'p','此組尚無符合兩輪條件的弱隊場次。','empty18');
+ for(const r of rows){
+  const card=add(list,'details','','card18');
+  add(card,'summary',r.local+'　'+r.team+' +1.5　'+(r.hit==null?'待結算':r.hit?'命中':'未中'));
+  add(card,'div',r.away+' @ '+r.home+'　'+(r.score||'')+'　'+(r[price]?r[price].toFixed(3):'尚無合格報價'));
+  add(card,'div','P '+tag(r.P)+'　H '+tag(r.H)+'　PH '+tag(r.PH)+'　C '+tag(r.C));
+  add(card,'small','近五次先發失至少四分 '+(r.sp_bad??'—')+' / '+(r.sp_n??'—')+'，六局膠著後守住 '+(r.kept??'—')+' / '+(r.n??'—')+'，對手 '+(r.opp_kept??'—')+' / '+(r.opp_n??'—')+'。');
+  const why=[...(r.reasons18||[]),...(r.C==null?r.reasons||[]:[]),...(price==='tw_price'&&!r.tw_price?[r.tw_reason]:[])];
+  if(why.length)add(card,'small',why.join(' · '),'warm');
+  add(card,'small',r.M18==null?'四窗實驗 · '+(r.why18||'未收齊'):'四窗實驗 · '+r.book18+'　G 變動 '+delta(r.move18)+' 個百分點　'+tag(r.M18)+'　報價 '+r.price18);
+ }
+ $('exportLive18').disabled=!rows.length;
+ $('exportLive18').onclick=()=>{
+  const keys=['game_pk','local','kickoff_utc','away','home','team','A','C','P','H','PH','sp_bad','sp_n','kept','n','opp_kept','opp_n','as_of18','first_at','intl_at','observed18_a','observed18_b','intl_book','intl_price','tw_price','score','hit','M18','move18','book18','price18','why18','reasons18','tw_reason'];
+  save('games_'+group,[keys,...rows.map(r=>keys.map(k=>r[k]))]);
+ };
+}
+for(const id of ['book18','group18'])$(id).onchange=tracking;
+tracking();
+function market(){
+ const source=$('provider18').value,method=$('method18').value,rows=paths.filter(r=>r.source===source);
+ const slots=['60','30','A','B'],pairs=['60-30','30-A','A-B','30-B'];
+ const read=x=>method==='power'?x?.power:x;
+ const fresh=r=>r.complete&&slots.every(k=>r.ticks[k]?.fresh);
+ const text={ML_DRIVEN:'獨贏為主',RL_DRIVEN:'讓分為主',NO_OBSERVED_CHANGE:'報價相同',MIXED:'混合'};
+ const clock=s=>new Date(s).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+ const panel=reset('pathSummary18');panel.className='stats';
+ for(const [name,n] of [['有擷取紀錄',rows.length],['兩個近窗可比',rows.filter(r=>r.moves['A-B']).length],['四窗可比',rows.filter(r=>r.complete).length],['四窗皆新價',rows.filter(fresh).length]]){
+  const tile=add(panel,'div');add(tile,'small',name);add(tile,'b',n+' 場');
+ }
+ const move=reset('moves18');move.hidden=source!=='intl';
+ if(!move.hidden){
+  const candidates=live.filter(r=>r.M18!=null&&r.price18>1);
+  const done=candidates.filter(r=>typeof r.hit==='boolean');
+  add(move,'strong','國際盤前瞻實驗 · '+candidates.length+' 場可核對');
+  add(move,'small','限原 A 組弱隊、四窗皆新價、同一熱門方，且兩輪與原報價時間相符。固定用冪次法，檢查後窗 G 比 T−60 低至少 2 個百分點，採該家後窗 +1.5 報價。與歷史開收盤分開。');
+  if(done.length)comparison(move,done,'M18','price18','符合降幅');
+  else add(move,'p','尚無已結算的合格樣本。','lede');
+ }
+ const list=reset('paths18');
+ if(!rows.length)add(list,'p','尚無此來源的賽前紀錄。沒有實際擷取時間的歷史價格不會補入。','empty18');
+ for(const r of rows){
+  const card=add(list,'div','','card18');
+  add(card,'strong',r.local+'　'+r.away+' @ '+r.home);
+  add(card,'small',(r.book||'來源待核')+' · '+r.status+(fresh(r)?' · 四窗皆新價':''));
+  const line=add(card,'div','','ticks18');
+  for(const k of slots){
+   const tick=r.ticks[k],c=add(line,'div');
+   add(c,'small',k==='A'?'前窗 A':k==='B'?'後窗 B':'T−'+k);
+   add(c,'b',delta(read(tick)?.g));
+   add(c,'small',tick?clock(tick.at):'—',tick&&!tick.fresh?'warm':'');
+  }
+  for(const key of pairs){
+   const m=read(r.moves[key]);
+   if(m)add(card,'small',key.replace('-',' → ')+'　G '+delta(m.dg)+'　獨贏 '+delta(m.dp)+'　讓分 '+delta(m.dc)+'　'+text[m.driver]);
+  }
+  if(r.reasons.length)add(card,'small',r.reasons.join(' · '),'warm');
+ }
+ $('exportPath18').disabled=!rows.length;
+ $('exportPath18').onclick=()=>{
+  const header=['game_pk','kickoff_utc','away','home','source','book','status','notes','phase','event_id','at','seen','ml_updated','rl_updated','fresh','fav','ml_home','ml_away','line_home','rl_home','rl_away','method','p','c','q','g','segment'];
+  save(source+'_'+method,[header,...rows.flatMap(r=>slots.map(k=>{
+   const t=r.ticks[k]||{},z=read(t)||{};
+   return [r.game_pk,r.kickoff_utc,r.away,r.home,source,r.book,r.status,r.reasons.join(' / '),k,t.event_id,t.at,t.seen,t.ml_updated,t.rl_updated,t.fresh,t.fav,t.ml?.[0],t.ml?.[1],t.line,t.rl?.[0],t.rl?.[1],method,z.p,z.c,z.q,z.g,t.segment];
+  }))]);
+ };
+}
+for(const id of ['provider18','method18'])$(id).onchange=market;
+market();
+})();
+</script>

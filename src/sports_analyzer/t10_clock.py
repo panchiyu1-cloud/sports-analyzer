@@ -1,4 +1,4 @@
-"""T-10 v1.4 MLB sampler. The scout needs only the standard library.
+"""T-10 MLB sampler. Formal v1.4 slots always precede optional v1.8 observations. The scout needs only the standard library.
 
 The two jobs use fresh checkouts so an intervening phone upload can run.
 Neither a late runner nor an old phone price is backdated to the desired time.
@@ -20,6 +20,9 @@ from .config import MODEL, ODDS_BUDGET_PATH, SNAPSHOT_DIR, Settings
 
 log = logging.getLogger(__name__)
 SLOTS = (11, 8)
+EARLY_SLOTS = (60, 30)
+EARLY_RADIUS = 300  # seconds either side, identified separately from formal rounds
+REQUEST_MARGIN = 10  # leave time to receive prices before a window closes
 PENDING = {"Scheduled", "Pre-Game", "Warmup"}
 MAX_WAIT = 45  # seconds in the shared write queue
 Card = dict[str, Any]
@@ -72,10 +75,37 @@ def _needed(card: Card, start: datetime, slot: int) -> bool:
             not block
             or block.get("stale")
             or stamp is None
-            or abs((stamp - goal).total_seconds()) > 60
+            or abs((stamp - goal).total_seconds()) > (EARLY_RADIUS if slot in EARLY_SLOTS else 60)
         ):
             return True
     return False
+
+
+def _early_funded(snaps: list[Card], now: datetime, *, wait: float = 0) -> bool:
+    """Only known routine surplus can fund a stand-alone early look.
+
+    Hold one pair at a minimum and protect *all* remaining formal start groups
+    in this UTC accounting day. One batch costs two markets, regardless of
+    simultaneous games. Unknown counters or a new quota period need a regular
+    purchase first. A late writer must repeat this check on its own checkout.
+    """
+    today = now.date()
+    state = budget.load(ODDS_BUDGET_PATH, today)
+    routine = budget.allowance_today(state, today)
+    total = budget.allowance_today(state, today, extra=budget.PREGAME_EXTRA)
+    if state.used is None or routine is None or total is None or routine < 2:
+        return False
+    remaining = set()
+    for _, card, start in _cards(snaps):
+        for lead in SLOTS:
+            at = start - timedelta(minutes=lead)
+            if at < now - timedelta(seconds=60) or not _needed(card, start, lead):
+                continue
+            if at <= now + timedelta(minutes=5, seconds=wait):
+                return False  # Keep the daily write queue free for the formal job.
+            if at.date() == today:
+                remaining.add((start, lead))
+    return total >= 2 + 2 * max(2, len(remaining))
 
 
 def _next(snaps: list[Card], now: datetime) -> tuple[datetime, int] | None:
@@ -86,33 +116,51 @@ def _next(snaps: list[Card], now: datetime) -> tuple[datetime, int] | None:
         if -50 <= (start - now).total_seconds() - slot * 60 <= 22 * 60
         and _needed(card, start, slot)
     ]
+    if not options:
+        # A 20-minute cron pulse may arrive a few minutes before the slot comes
+        # into the normal 22-minute horizon. A 24-minute lookahead still lets
+        # the scout release within 20 minutes, outside the shared writer lock.
+        options = [
+            (start, slot)
+            for _, card, start in _cards(snaps)
+            for slot in EARLY_SLOTS
+            if REQUEST_MARGIN - EARLY_RADIUS <= (start - now).total_seconds() - slot * 60 <= 24 * 60
+            and _needed(card, start, slot)
+        ]
     return min(options, key=lambda x: x[0].timestamp() - 60 * x[1], default=None)
 
 
 def scout() -> None:
     now = _now()
     paths = sorted(SNAPSHOT_DIR.glob("*/mlb.json"))[-2:]
-    slot = _next([json.loads(p.read_text(encoding="utf-8")) for p in paths], now)
+    snaps = [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+    slot = _next(snaps, now)
     if slot is None or not _funded(now):
         log.info("No upcoming MLB window or no remaining two-market allowance")
         return
     start, lead = slot
     # Wait outside the daily write lock. Allow setup time for the writer.
-    time.sleep(max(0, (start - now).total_seconds() - lead * 60 - MAX_WAIT))
+    delay = max(0, (start - now).total_seconds() - lead * 60 - MAX_WAIT)
+    if lead in EARLY_SLOTS:
+        delay = min(20 * 60, delay)
+        if not _early_funded(snaps, now, wait=delay):
+            log.info("Early clock skipped to reserve formal MLB reads")
+            return
+    time.sleep(delay)
     log.info("MLB scheduled %s, first target T-%s", start.isoformat(), lead)
     if output := os.environ.get("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as fh:
             fh.write(f"start={int(start.timestamp())}\nslot={lead}\n")
 
 
-def _confirmed(card: Card, start: datetime, goal: datetime) -> bool:
+def _confirmed(card: Card, start: datetime, goal: datetime, radius: int = 60) -> bool:
     """Reject fuzzy matches, the wrong half of a doubleheader, and cached fetches."""
     source = ((card.get("market") or {}).get("v14")) or {}
     observed = _stamp(source.get("observed"))
     scheduled = _stamp(source.get("scheduled"))
     return bool(
         observed
-        and abs((observed - goal).total_seconds()) <= 60
+        and abs((observed - goal).total_seconds()) <= radius
         and scheduled
         and scheduled == start
         and source.get("home")
@@ -169,15 +217,20 @@ def collect(start: datetime, slot: int, settings: Settings) -> int:
     from . import pipeline as pipe
     from .http import Session
 
-    if slot not in SLOTS or not settings.odds_api_key or "," in settings.odds_regions:
+    if slot not in SLOTS + EARLY_SLOTS or not settings.odds_api_key or "," in settings.odds_regions:
         log.warning("Need a clock slot, ODDS_API_KEY and one odds region")
         return 0
     now = _now()
     goal = start - timedelta(minutes=slot)
     wait = (goal - now).total_seconds()
-    if wait < -50 or wait > MAX_WAIT or not _funded(now):
+    early = slot in EARLY_SLOTS
+    radius = EARLY_RADIUS if early else 60
+    earliest = radius - REQUEST_MARGIN if early else MAX_WAIT
+    if not REQUEST_MARGIN - radius <= wait <= earliest or not _funded(now):
         return 0
     snaps = pipe._latest_snapshots("mlb", 2)
+    if early and not _early_funded(snaps, now):
+        return 0
     candidates = [
         (snap, card)
         for snap, card, kickoff in _cards(snaps)
@@ -186,7 +239,8 @@ def collect(start: datetime, slot: int, settings: Settings) -> int:
     if not candidates:
         return 0
     # Keep the official check close to the target, with no long network retries.
-    time.sleep(max(0, (goal - _now()).total_seconds() - 8))
+    if not early:
+        time.sleep(max(0, (goal - _now()).total_seconds() - 8))
     client = pipe.MlbClient(session=Session(timeout=7, max_retries=0, min_interval=0.5))
     verified: dict[str, Any] = {}
     for day in {snap["date"] for snap, _ in candidates}:
@@ -196,25 +250,45 @@ def collect(start: datetime, slot: int, settings: Settings) -> int:
         except (pipe.requests.RequestException, ValueError, TypeError, AttributeError) as exc:
             log.warning("Official schedule unavailable (%s)", type(exc).__name__)
             return 0
-    due = []
-    for _, card in candidates:
+
+    def official(card: Card, kickoff: datetime) -> bool:
         current = verified.get(str(card["game_pk"]))
-        if (
+        return bool(
             current
             and current.status in PENDING
-            and current.game_date == start
+            and current.game_date == kickoff
             and current.home == card.get("home")
             and current.away == card.get("away")
-        ):
-            due.append(card)
+        )
+
+    due = [card for _, card in candidates if official(card, start)]
     if not due:
         log.info("No confirmed, unchanged starts at %s", start.isoformat())
         return 0
-
-    time.sleep(max(0, (goal - _now()).total_seconds()))
+    if not early:
+        time.sleep(max(0, (goal - _now()).total_seconds()))
     request = _now()
-    if abs((request - goal).total_seconds()) > 50:
+    if abs((request - goal).total_seconds()) > radius - REQUEST_MARGIN:
         return 0
+    if early and not _early_funded(snaps, request):
+        return 0
+
+    # Each MLB request already covers both markets for the slate. Include
+    # other verified starts in their early windows, without an extra API call
+    # or another official schedule lookup. Never treat them as slot 11 or 8.
+    targets = {str(c["game_pk"]): (start, goal, radius) for c in due}
+    for snap, card, kickoff in _cards(snaps):
+        if kickoff == start or not official(card, kickoff):
+            continue
+        for lead in EARLY_SLOTS:
+            anchor = kickoff - timedelta(minutes=lead)
+            if abs((request - anchor).total_seconds()) <= EARLY_RADIUS - REQUEST_MARGIN and _needed(
+                card, kickoff, lead
+            ):
+                targets[str(card["game_pk"])] = (kickoff, anchor, EARLY_RADIUS)
+                candidates.append((snap, card))
+                due.append(card)
+                break
     # The shared refresh routine mutates cards. Stage replacements separately
     # until their actual provider identifiers and timestamps have been checked.
     original = {str(card["game_pk"]): card for card in due}
@@ -227,11 +301,19 @@ def collect(start: datetime, slot: int, settings: Settings) -> int:
         {"due": len(due)},
         essential_only=True,
     )
-    fresh = [c for c in bought if _confirmed(c, start, goal)]
-    if not fresh or abs((_now() - goal).total_seconds()) > 60:
+    received = _now()
+    fresh = []
+    for card in bought:
+        kickoff, anchor, seconds = targets[str(card["game_pk"])]
+        if abs((received - anchor).total_seconds()) <= seconds and _confirmed(
+            card, kickoff, anchor, seconds
+        ):
+            fresh.append(card)
+    if not fresh:
         log.info("No fresh prices in T-%d window", slot)
         return 0
-    paired = _pair_upload(fresh, start, goal)
+    formal = [c for c in fresh if targets[str(c["game_pk"])][2] == 60]
+    paired = _pair_upload(formal, start, goal) if formal else []
     if paired:
         pipe.moves_mod.record(pipe.MOVES_DIR, pipe.moves_mod.tw_rows(paired, "mlb"))
     changed = set()
@@ -253,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--start", type=int, help="scheduled first pitch, UTC epoch seconds")
-    parser.add_argument("--slot", type=int, choices=SLOTS)
+    parser.add_argument("--slot", type=int, choices=SLOTS + EARLY_SLOTS)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO)
     if args.gate:

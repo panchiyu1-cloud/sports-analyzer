@@ -19,6 +19,7 @@ from typing import Any
 from ..config import ModelConfig
 from ..fetch.odds import OddsEvent
 from ..teams import best_match
+from . import t10_v14
 from .football import market_view
 from .taiwan import fair_time
 
@@ -52,11 +53,25 @@ def due_cards(
         start = kickoff(card)
         if start is None or not now < start <= window_end:
             continue
-        h2h = (card.get("market") or {}).get("h2h")
+        market = card.get("market") or {}
+        h2h = market.get("h2h")
         bought = fair_time(h2h)
-        # A carried-over block keeps its purchase time, so its age is known either way.
+        # At T−11 an early T−30 quote may be just 19 minutes old. Preserve the
+        # upload fallback for formal MLB windows. A same-window refresh replaces
+        # the earlier timestamp, restoring normal deduplication on the next upload.
         if h2h and bought is not None and now - bought < min_age:
-            continue
+            observed = t10_v14.instant((market.get("v14") or {}).get("observed"))
+            if not (
+                card.get("sport") == "mlb"
+                and card.get("game_pk")
+                and card.get("status") in {"Scheduled", "Pre-Game", "Warmup"}
+                and t10_v14.window((start - now).total_seconds())
+                and (market.get("v18") or {}).get("offers")
+                and observed
+                and abs((observed - bought).total_seconds()) < 60
+                and any(abs((start - observed).total_seconds() - t * 60) <= 300 for t in (60, 30))
+            ):
+                continue
         out.append(card)
     return out
 

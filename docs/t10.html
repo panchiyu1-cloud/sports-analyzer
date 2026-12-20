@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1630">
-<title>T-10 v1.6 五組追蹤與 v1.7 賽後診斷｜比賽分析</title>
-<meta name="description" content="T-10 v1.6 五組並行驗證與 v1.7 賽後診斷，追蹤 MLB 先發、牛棚疲勞、打線強度和 Monte Carlo 模擬。比較交叉條件的歷史命中率、報酬與賽後結果。">
+<title>T-10 v1.8 受讓研究與賽前追蹤｜比賽分析</title>
+<meta name="description" content="T-10 v1.8 受讓 1.5 分回測、賽前四個時點的盤口變化、五組並行驗證與賽後診斷，追蹤 MLB 先發、牛棚疲勞、打線強度和 Monte Carlo 模擬。比較交叉條件的歷史命中率、報酬與賽後結果。">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -347,7 +347,7 @@
 <div class="masthead">
   <div class="bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#2A93D8" stroke-width="2.4"/><path d="M9.5 6.6c3 2.6 4.7 5.9 4.7 9.4s-1.7 6.8-4.7 9.4M22.5 6.6c-3 2.6-4.7 5.9-4.7 9.4s1.7 6.8 4.7 9.4" fill="none" stroke="#CC7F1A" stroke-width="2"/></svg><span>比賽分析</span></a>
-    <span class="stamp">更新 <b>12/20 21:09</b> 台灣時間</span>
+    <span class="stamp">更新 <b>12/20 22:20</b> 台灣時間</span>
   </div>
   <nav class="nav" aria-label="分析方法">
     <a href="live/" class="nav-live">即時精選</a><a href="index.html">總覽</a><a href="value.html">運彩價值</a><a href="t10.html" aria-current="page">T-10</a><a href="nba.html">NBA</a><a href="radar.html">延遲雷達</a><a href="moves.html">盤口移動</a><a href="model.html">模型分歧</a><a href="fade.html">反者道之動</a><a href="reviews.html">全部檢討</a>  </nav>
@@ -452,13 +452,343 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
    <g fill="#fff"><path d="m38 25 4 4-4 4-4-4ZM21 42l4 4-4 4-4-4ZM55 42l4 4-4 4-4-4ZM34 59h8v4l-4 3-4-3Z"/></g>
    <circle cx="38" cy="48" r="4" fill="#72e3c2"/><path d="M10 28Q38 -6 66 28" fill="none" stroke="#5ea1c8" stroke-dasharray="3 3"/>
   </svg>
-  <div><h1>T-10 <span>v1.6 / v1.7</span>　MLB</h1><p>賽前雙窗　·　五組交叉驗證　·　賽後診斷</p></div>
+  <div><h1>T-10 <span>v1.8</span>　MLB</h1><p>賽前盤口　·　五組交叉驗證　·　賽後診斷</p></div>
  </div>
 </header>
 <div class="tabs" role="tablist">
-<a role="tab" href="#v16" aria-controls="v16" aria-selected="true">五組追蹤</a><a role="tab" href="#v16study" aria-controls="v16study" aria-selected="false">延伸回測</a><a role="tab" href="#v17" aria-controls="v17" aria-selected="false">賽後診斷</a><a role="tab" href="#v15" aria-controls="v15" aria-selected="false">v1.5 模型</a><a role="tab" href="#v15study" aria-controls="v15study" aria-selected="false">模型回測</a><a role="tab" href="#journal" aria-controls="journal" aria-selected="false">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
+<a role="tab" href="#v18" aria-controls="v18" aria-selected="true">受讓研究</a><a role="tab" href="#v16" aria-controls="v16" aria-selected="false">五組追蹤</a><a role="tab" href="#v16study" aria-controls="v16study" aria-selected="false">延伸回測</a><a role="tab" href="#v17" aria-controls="v17" aria-selected="false">賽後診斷</a><a role="tab" href="#v15" aria-controls="v15" aria-selected="false">v1.5 模型</a><a role="tab" href="#v15study" aria-controls="v15study" aria-selected="false">模型回測</a><a role="tab" href="#journal" aria-controls="journal" aria-selected="false">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
 
 <style>
+#v18{--amber:#f7c985}
+#v18 .lede{max-width:none}
+#v18 .result18{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#v18 .result18 div{background:#0b1e33a6;border-radius:10px;padding:10px 14px}
+#v18 .result18 b{display:block;font-size:clamp(1.28rem,3vw,1.76rem);line-height:1.35}
+#v18 .switch18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+#v18 .switch18 button{padding:7px 1px;font-size:.94rem;font-weight:650}
+#v18 .controls label{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;color:var(--dim);font-size:.84rem}
+#v18 select{font-size:1rem}
+#v18 .brief18{border-top:1px solid #375977;padding-top:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+#v18 .brief18 strong{font-weight:730;font-size:1.2rem}
+#v18 .graph18{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+#v18 .graph18 h3{margin-bottom:8px}
+#v18 .graph18 .barrow{grid-template-columns:64px 1fr 82px;margin:3px 0}
+#v18 .graph18 .rail{height:10px;position:relative;background:#233f5b}
+#v18 .graph18 .zero:after{content:"";position:absolute;border-left:1px solid #c7d7e8;left:50%;top:0;bottom:0}
+#v18 .graph18 .zero i{position:absolute}
+#v18 .rail .down{background:#ffac9d}
+#v18 .rail .up{background:#64e2ca}
+#v18 .inner18{background:#081d33a3;border-radius:12px;padding:14px;margin:10px 0}
+#v18 .group18{font-size:.89rem;color:#d3e4f7;line-height:1.8}
+#v18 select{width:100%}
+#v18 .muted18{color:#a6c1df;font-size:.87rem}
+#v18 summary{font-weight:600}
+#v18 .card18{border-top:1px solid #2b4966;padding:10px 0;overflow-wrap:anywhere}
+#v18 .ticks18{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+#v18 .ticks18 div{padding:9px 0;background:#0a1b32;text-align:center;border-radius:8px}
+#v18 .ticks18 b{display:block;font-size:1rem}
+#v18 .pair .band{line-height:1.7}
+#v18 .pair .band b{display:block}
+#v18 .pair .band span{display:block;font-size:1.08rem;color:var(--ice);margin:4px 0}
+#v18 .empty18{color:#bcd4ec;border:1px dashed #3a6483;padding:15px;border-radius:12px;margin-top:15px}
+@media(max-width:770px){ #v18 .graph18{grid-template-columns:1fr;gap:10px}#v18 .graph18 .barrow{line-height:1.7}#v18 .graph18 .band{padding:11px 12px}#v18 .controls label{flex-basis:100%}#v18 .ticks18 b{font-size:.88rem}}
+@media(max-width:720px){body[data-page=t10] .tabs[role=tablist]{display:flex;margin-bottom:10px;scroll-snap-type:x proximity}
+body[data-page=t10] .tabs[role=tablist] a{padding:11px;scroll-snap-align:start;border-top:none}
+#v18 .result18 div{padding:9px}
+#v18 .result18 small{font-size:.79rem}
+#v18 .controls label{flex-direction:row;align-items:center;gap:6px;white-space:nowrap}
+#v18 .controls label select{width:0;flex:1;padding:7px 4px;font-size:16px}
+#v18 .brief18 strong{font-size:1.06rem}}
+</style>
+<section id="v18" class="f15 lab16 tabpanel active" role="tabpanel">
+ <div class="switch18">
+  <button type="button" aria-pressed="true" aria-controls="replay18">歷史比較</button>
+  <button type="button" aria-pressed="false" aria-controls="track18">新賽季追蹤</button>
+  <button type="button" aria-pressed="false" aria-controls="market18">四窗盤口</button>
+ </div>
+ <div id="replay18">
+  <div class="plate board">
+   <div class="line"><div class="eyebrow">MLB　/　弱隊 +1.5</div><span class="chip15 n">研究中 · 原門檻不變</span></div>
+   <h2 class="display">多加一道篩選，命中率有提高嗎？</h2>
+   <p class="lede">2026 年的八種組合都沒提高命中率或 ROI。先保留原規則，等新賽季驗證。</p>
+   <div class="result18" id="headline18" aria-live="polite"></div>
+   <div class="controls">
+    <label>比賽期間<select id="period18">
+     <option value="2026">2026 主樣本 · 排除 7/28–8/5</option>
+     <option value="2026all">2026 全季 · 含重疊時段</option>
+     <option value="2025">2025/8/17–9/28</option>
+     <option value="prior">2024–2025/8/16</option>
+     <option value="early">2021–2023</option>
+    </select></label>
+    <label>原始條件<select id="base18"><option value="C">C · 先發與關鍵牛棚較佳</option><option value="A">A · 全部弱隊方向</option></select></label>
+    <label>新增條件<select id="rule18"><option value="PH">PH · 先發與守分都通過</option><option value="P">P · 先發近期少失分</option><option value="H">H · 六局後守分率較高</option><option value="M">M · 開盤至收盤 G 下降</option></select></label>
+   </div>
+   <div id="brief18" aria-live="polite"></div>
+   <div class="graph18" id="graph18"></div>
+   <div id="change18" class="group18"></div>
+   <p class="n15" id="basis18"></p>
+   <details><summary>查看比較方法與統計檢定</summary>
+    <p class="group18" id="evidence18"></p>
+    <p class="n15">圖中基準含通過與未過兩群，排除缺資料者。檢定只比較彼此不重疊的兩群，另測通過組 ROI 與零的差距。限 2026 主樣本，每群至少 50 場、30 個比賽日，命中與未中各至少 10 場。按比賽日分群，以雙尾 t 近似，三個問題各做八項 Holm 校正。95% 區間為單項估計。主樣本已檢視過，無法視為盲測。</p>
+   </details>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>同一時期的四種篩選</h2><button type="button" id="export18">匯出比較 CSV</button></div>
+   <p class="n15">點選條件查看上方比較。往右滑可看未通過組與缺漏。</p>
+   <div class="scroll15 pin15"><table id="compare18"><thead><tr><th>條件</th><th>命中 / 場次</th><th>命中率</th><th>ROI</th><th>可比較基準</th><th>基準 ROI</th><th>未過命中率</th><th>未過 ROI</th><th>缺資料</th></tr></thead><tbody></tbody></table></div>
+   <p class="n15">命中指弱隊獲勝或只輸一分。每場以一單位、該筆國際收盤十進位賠率計算，ROI 為總淨損益除以總投入。歷史收盤與實際先發名單只能近似賽前資訊，無法還原當時可成交價。</p>
+   <details open><summary>條件怎麼算</summary>
+    <div class="group18">A 採 G ≤ −6 個百分點的弱隊受讓方向。C 另要求弱隊先發修正 FIP 較低、四名關鍵牛棚投手近期負荷較低。所有球員統計最多用到比賽前一天。</div>
+    <div class="method"><span>P</span><div><strong>近五場較少大量失分</strong><small>往前 365 天內五次先發，失至少四分的次數不超過一次。計入非自責分。</small></div></div>
+    <div class="method"><span>H</span><div><strong>六局後守分率較高</strong><small>過去 60 天打完六局分差至多一分的比賽，終場勝或只輸一分的比率高過對手。兩隊各至少五場。</small></div></div>
+    <div class="method"><span>PH</span><div><strong>兩項同時通過</strong><small>P 和 H 皆有完整資料且都通過，少一項就列為缺資料。</small></div></div>
+    <div class="method"><span>M</span><div><strong>同一家開收盤 G 降低</strong><small>收盤 G 比開盤低至少 2 個百分點，且熱門方及 ±1.5 方向一致。兩者都用冪次法去水。開收盤無法代替賽前四窗。</small></div></div>
+   </details>
+  </div>
+  <div class="plate">
+   <div class="label">依上方期間 · 全部 A 組</div><h2>賽後核對兩個假設</h2>
+   <p class="lede">檢查先發是否真的少失分，以及比賽進入六局膠著時能否守住受讓。當場失分及六局比分只用於賽後檢討。</p>
+   <div class="pair" id="mechanism18"></div>
+   <details><summary>歷史資料的範圍與限制</summary><p class="n15">共 3,627 場。2021 至 2025/8/16 沿用舊期多家篩選後的單一來源及球員齊全場次，2025 尾段採 ESPN BET，2026 採 DraftKings。依 MLB 官方日期分期。2026 主樣本扣除先前看過的 26 場，與全季重疊，不能相加。不同來源、球員缺漏、模型和時期可能同時影響結果。</p></details>
+   <p class="credit15">歷史球員資料來自 <a href="https://www.retrosheet.org/downloads/csvdownloads.html" rel="noopener">Retrosheet</a>。<span lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</span></p>
+
+  </div>
+ </div>
+ <div id="track18" hidden>
+  <div class="plate board">
+   <div class="label">從上線後開始 · 獨立於歷史回測</div>
+   <h2 class="display">弱隊 +1.5 賽前紀錄與結算</h2>
+   <p class="lede">跟著原版兩輪同向場次。先發與九棒、資料日期、兩輪結果及時間都要核對。缺資料保留原因，賽後才加入比分。</p>
+   <div class="controls">
+    <label>原始條件<select id="group18"><option value="A">A · 全部弱隊方向</option><option value="C">C · 先發與關鍵牛棚較佳</option></select></label>
+    <label>結算價格<select id="book18"><option value="intl_price">國際 · 後窗最佳報價</option><option value="tw_price">臺彩 · 原規則合格價</option></select></label>
+    <button type="button" id="exportLive18">匯出逐場 CSV</button>
+   </div>
+   <div id="liveSummary18"></div>
+   <p class="n15">比較限有終場及所選來源報價的場次，每場一單位。臺彩仍須原版雙窗同步與單場資格。四窗實驗另採鎖定業者的報價，分開結算。</p>
+   <div class="modes"><a href="#v16" data-open15="v16">原版五組追蹤</a><a href="#v17" data-open15="v17">賽後診斷</a></div>
+  </div>
+  <div class="plate"><h2>逐場核對</h2><div class="details16" id="liveRows18"></div></div>
+ </div>
+ <div id="market18" hidden>
+  <div class="plate board">
+   <div class="label">實際賽前擷取 · 臺灣時間</div>
+   <h2 class="display">從開賽前一小時追到後窗</h2>
+   <p class="lede">T−60、T−30 各容許前後五分鐘。前窗 A 是開賽前 12 至 10 分鐘，後窗 B 是 9 至 7 分鐘。兩次擷取與入帳都要相隔至少 120 秒。</p>
+   <div class="controls">
+    <label>報價來源<select id="provider18"><option value="intl">國際 · 當日鎖定同一家</option><option value="tw">臺彩 · 手機上傳</option></select></label>
+    <label>去水方法<select id="method18"><option value="power">冪次法 · 沿用網站</option><option value="ratio">比例法 · 原始公式</option></select></label>
+    <button type="button" id="exportPath18">匯出四窗 CSV</button>
+   </div>
+   <div id="pathSummary18"></div>
+   <p class="n15">G 為熱門方獨贏與贏兩分以上的去水機率相加減一，以下以百分點表示。熱門方、業者或讓分方向變動會中斷比較。更新早於時窗會標記，不能算四窗新價。頁面切換只影響顯示。</p>
+   <div class="inner18" id="moves18"></div>
+  </div>
+  <div class="plate"><h2>同一來源的 G 變化</h2>
+   <p class="n15">原有兩輪取價優先，額度與排程允許時才加收早盤。國際盤可自動收集。臺彩需各時段分別上傳，缺少的時段留空。</p>
+   <div class="details16" id="paths18"></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{
+'use strict';
+const history={"2025": {"C": {"dates": 21, "hit": 0.5416666666666666, "n": 24, "roi": -0.16756637159023943, "wins": 13}, "all": {"dates": 40, "hit": 0.6567164179104478, "n": 134, "roi": 0.01683426857979526, "wins": 88}, "checks": {"allowed4": [[13, 57], [18, 57]], "held": [[20, 24], [16, 24]]}, "missing_C": 5, "rows": [{"base": {"dates": 40, "hit": 0.6491228070175439, "n": 114, "roi": 0.0033971414261950443, "wins": 74}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.07017543859649122}, "missing": 20, "no": {"dates": 34, "hit": 0.6842105263157895, "n": 57, "roi": 0.06689537119383152, "wins": 39}, "return": {"ci": null, "holm": null, "p": null, "value": -0.06010108834144142}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.12699645953527294}, "rule": "P", "unknown": {"dates": 15, "hit": 0.7, "n": 20, "roi": 0.09342589335531645, "wins": 14}, "yes": {"dates": 32, "hit": 0.6140350877192983, "n": 57, "roi": -0.06010108834144142, "wins": 35}}, {"base": {"dates": 40, "hit": 0.6567164179104478, "n": 134, "roi": 0.01683426857979526, "wins": 88}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.11940298507462688}, "missing": 0, "no": {"dates": 37, "hit": 0.5970149253731343, "n": 67, "roi": -0.07662531353364217, "wins": 40}, "return": {"ci": null, "holm": null, "p": null, "value": 0.11029385069323268}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.18691916422687485}, "rule": "H", "unknown": {"dates": 0, "hit": null, "n": 0, "roi": null, "wins": 0}, "yes": {"dates": 34, "hit": 0.7164179104477612, "n": 67, "roi": 0.11029385069323268, "wins": 48}}, {"base": {"dates": 40, "hit": 0.6491228070175439, "n": 114, "roi": 0.0033971414261950443, "wins": 74}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.10299003322259137}, "missing": 20, "no": {"dates": 38, "hit": 0.6744186046511628, "n": 86, "roi": 0.044655377278274386, "wins": 58}, "return": {"ci": null, "holm": null, "p": null, "value": -0.12332458297662008}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.16797996025489448}, "rule": "PH", "unknown": {"dates": 15, "hit": 0.7, "n": 20, "roi": 0.09342589335531645, "wins": 14}, "yes": {"dates": 21, "hit": 0.5714285714285714, "n": 28, "roi": -0.12332458297662008, "wins": 16}}, {"base": {"dates": 32, "hit": 0.5909090909090909, "n": 66, "roi": -0.07759944846848155, "wins": 39}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.023076923076923106}, "missing": 68, "no": {"dates": 17, "hit": 0.5769230769230769, "n": 26, "roi": -0.09812774944353896, "wins": 15}, "return": {"ci": null, "holm": null, "p": null, "value": -0.06425605283469424}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.03387169660884472}, "rule": "M", "unknown": {"dates": 33, "hit": 0.7205882352941176, "n": 68, "roi": 0.1084905233619463, "wins": 49}, "yes": {"dates": 27, "hit": 0.6, "n": 40, "roi": -0.06425605283469424, "wins": 24}}, {"base": {"dates": 20, "hit": 0.5238095238095238, "n": 21, "roi": -0.19248879775195565, "wins": 11}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.045454545454545414}, "missing": 3, "no": {"dates": 10, "hit": 0.5, "n": 10, "roi": -0.2307017543859649, "wins": 5}, "return": {"ci": null, "holm": null, "p": null, "value": -0.1577497462664927}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.0729520081194722}, "rule": "P", "unknown": {"dates": 3, "hit": 0.6666666666666666, "n": 3, "roi": 0.00689061154177432, "wins": 2}, "yes": {"dates": 11, "hit": 0.5454545454545454, "n": 11, "roi": -0.1577497462664927, "wins": 6}}, {"base": {"dates": 21, "hit": 0.5416666666666666, "n": 24, "roi": -0.16756637159023943, "wins": 13}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.08333333333333337}, "missing": 0, "no": {"dates": 11, "hit": 0.5, "n": 12, "roi": -0.2350529983638919, "wins": 6}, "return": {"ci": null, "holm": null, "p": null, "value": -0.10007974481658694}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.13497325354730497}, "rule": "H", "unknown": {"dates": 0, "hit": null, "n": 0, "roi": null, "wins": 0}, "yes": {"dates": 12, "hit": 0.5833333333333334, "n": 12, "roi": -0.10007974481658694, "wins": 7}}, {"base": {"dates": 20, "hit": 0.5238095238095238, "n": 21, "roi": -0.19248879775195565, "wins": 11}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.038461538461538436}, "missing": 3, "no": {"dates": 12, "hit": 0.5384615384615384, "n": 13, "roi": -0.16728008833271996, "wins": 7}, "return": {"ci": null, "holm": null, "p": null, "value": -0.23345295055821372}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.06617286222549376}, "rule": "PH", "unknown": {"dates": 3, "hit": 0.6666666666666666, "n": 3, "roi": 0.00689061154177432, "wins": 2}, "yes": {"dates": 8, "hit": 0.5, "n": 8, "roi": -0.23345295055821372, "wins": 4}}, {"base": {"dates": 12, "hit": 0.38461538461538464, "n": 13, "roi": -0.40620782726045884, "wins": 5}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.45454545454545453}, "missing": 11, "no": {"dates": 2, "hit": 0.0, "n": 2, "roi": -1.0, "wins": 0}, "return": {"ci": null, "holm": null, "p": null, "value": -0.2982456140350877}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.7017543859649122}, "rule": "M", "unknown": {"dates": 11, "hit": 0.7272727272727273, "n": 11, "roi": 0.11446443965638352, "wins": 8}, "yes": {"dates": 10, "hit": 0.45454545454545453, "n": 11, "roi": -0.2982456140350877, "wins": 5}}]}, "2026": {"C": {"dates": 74, "hit": 0.6363636363636364, "n": 99, "roi": -0.023577233462652423, "wins": 63}, "all": {"dates": 171, "hit": 0.5740740740740741, "n": 648, "roi": -0.11351641225678082, "wins": 372}, "checks": {"allowed4": [[93, 286], [96, 284]], "held": [[69, 97], [75, 106]]}, "missing_C": 42, "rows": [{"base": {"dates": 168, "hit": 0.5877192982456141, "n": 570, "roi": -0.09304739909970705, "wins": 335}, "group": "A", "hit_gap": {"ci": [-0.11076744589118498, 0.05339524063165585], "holm": 1, "p": 0.49116713245094595, "value": -0.028686102629764565}, "missing": 78, "no": {"dates": 138, "hit": 0.602112676056338, "n": 284, "roi": -0.06819071707552442, "wins": 171}, "return": {"ci": [-0.20557081667025784, -0.02988969967508527], "holm": 0.0628647023317225, "p": 0.008980671761674643, "value": -0.11773025817267156}, "roi_gap": {"ci": [-0.17661605714993897, 0.07753697495564468], "holm": 1, "p": 0.44259463490837114, "value": -0.049539541097147144}, "rule": "P", "unknown": {"dates": 63, "hit": 0.47435897435897434, "n": 78, "roi": -0.26309766225078174, "wins": 37}, "yes": {"dates": 141, "hit": 0.5734265734265734, "n": 286, "roi": -0.11773025817267156, "wins": 164}}, {"base": {"dates": 156, "hit": 0.5857385398981324, "n": 589, "roi": -0.0956322731467803, "wins": 345}, "group": "A", "hit_gap": {"ci": [-0.10743532224700432, 0.0427088259254373], "holm": 1, "p": 0.3957605090014609, "value": -0.03236324816078351}, "missing": 59, "no": {"dates": 141, "hit": 0.60062893081761, "n": 318, "roi": -0.07246397998048179, "wins": 191}, "return": {"ci": [-0.21485836497022365, -0.030779002185941595], "holm": 0.0628647023317225, "p": 0.009315509965717866, "value": -0.12281868357808262}, "roi_gap": {"ci": [-0.16592352035959215, 0.06521411316439049], "holm": 1, "p": 0.39073292842910523, "value": -0.05035470359760083}, "rule": "H", "unknown": {"dates": 28, "hit": 0.4576271186440678, "n": 59, "roi": -0.29205468235492177, "wins": 27}, "yes": {"dates": 128, "hit": 0.5682656826568265, "n": 271, "roi": -0.12281868357808262, "wins": 154}}, {"base": {"dates": 152, "hit": 0.5961538461538461, "n": 520, "roi": -0.08029960115814687, "wins": 310}, "group": "A", "hit_gap": {"ci": [-0.15436505567748332, 0.050096564312217706], "holm": 1, "p": 0.3152630042198383, "value": -0.05213424568263281}, "missing": 128, "no": {"dates": 142, "hit": 0.6085858585858586, "n": 396, "roi": -0.060430381880953586, "wins": 241}, "return": {"ci": [-0.2882244275134705, 0.0007185988460712833], "holm": 0.2556203956821381, "p": 0.05112407913642762, "value": -0.1437529143336996}, "roi_gap": {"ci": [-0.2405281528605678, 0.07388308795507578], "holm": 1, "p": 0.2966723662091838, "value": -0.08332253245274601}, "rule": "PH", "unknown": {"dates": 81, "hit": 0.484375, "n": 128, "roi": -0.24845970734498132, "wins": 62}, "yes": {"dates": 84, "hit": 0.5564516129032258, "n": 124, "roi": -0.1437529143336996, "wins": 69}}, {"base": {"dates": 161, "hit": 0.5680345572354212, "n": 463, "roi": -0.12051370319062517, "wins": 263}, "group": "A", "hit_gap": {"ci": [-0.14695779655660324, 0.05471083376964882], "holm": 1, "p": 0.3676947532298047, "value": -0.04612348139347722}, "missing": 185, "no": {"dates": 135, "hit": 0.587360594795539, "n": 269, "roi": -0.08883509873000803, "wins": 158}, "return": {"ci": [-0.2743054135440117, -0.054572968094001625], "holm": 0.02947242586139052, "p": 0.003684053232673815, "value": -0.16443919081900668}, "roi_gap": {"ci": [-0.2310416595407535, 0.0798334753627562], "holm": 1, "p": 0.3382114115347324, "value": -0.07560409208899865}, "rule": "M", "unknown": {"dates": 106, "hit": 0.5891891891891892, "n": 185, "roi": -0.0960042733250515, "wins": 109}, "yes": {"dates": 116, "hit": 0.5412371134020618, "n": 194, "roi": -0.16443919081900668, "wins": 105}}, {"base": {"dates": 61, "hit": 0.675, "n": 80, "roi": 0.03394464518182727, "wins": 54}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.11779448621553879}, "missing": 19, "no": {"dates": 33, "hit": 0.7368421052631579, "n": 38, "roi": 0.1312987893509649, "wins": 28}, "return": {"ci": null, "holm": null, "p": null, "value": -0.054137675733106724}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.18543646508407163}, "rule": "P", "unknown": {"dates": 18, "hit": 0.47368421052631576, "n": 19, "roi": -0.2657746172288828, "wins": 9}, "yes": {"dates": 39, "hit": 0.6190476190476191, "n": 42, "roi": -0.054137675733106724, "wins": 26}}, {"base": {"dates": 69, "hit": 0.648936170212766, "n": 94, "roi": -0.004148034430113276, "wins": 61}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.0663636363636364}, "missing": 5, "no": {"dates": 43, "hit": 0.68, "n": 50, "roi": 0.042837940539848844, "wins": 34}, "return": {"ci": null, "holm": null, "p": null, "value": -0.057541187805070206}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.10037912834491905}, "rule": "H", "unknown": {"dates": 5, "hit": 0.4, "n": 5, "roi": -0.38884617527438853, "wins": 2}, "yes": {"dates": 39, "hit": 0.6136363636363636, "n": 44, "roi": -0.057541187805070206, "wins": 27}}, {"base": {"dates": 57, "hit": 0.6842105263157895, "n": 76, "roi": 0.04815529593313321, "wins": 52}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.2447058823529411}, "missing": 23, "no": {"dates": 43, "hit": 0.7647058823529411, "n": 51, "roi": 0.1699956766780036, "wins": 39}, "return": {"ci": null, "holm": null, "p": null, "value": -0.20039908078640234}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.370394757464406}, "rule": "PH", "unknown": {"dates": 22, "hit": 0.4782608695652174, "n": 23, "roi": -0.26060646103133545, "wins": 11}, "yes": {"dates": 23, "hit": 0.52, "n": 25, "roi": -0.20039908078640234, "wins": 13}}, {"base": {"dates": 59, "hit": 0.6176470588235294, "n": 68, "roi": -0.05130733840188601, "wins": 42}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.1402597402597403}, "missing": 31, "no": {"dates": 34, "hit": 0.6857142857142857, "n": 35, "roi": 0.049851327505194075, "wins": 24}, "return": {"ci": null, "holm": null, "p": null, "value": -0.15859683254575885}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.20844816005095293}, "rule": "M", "unknown": {"dates": 25, "hit": 0.6774193548387096, "n": 31, "roi": 0.037250093500827704, "wins": 21}, "yes": {"dates": 33, "hit": 0.5454545454545454, "n": 33, "roi": -0.15859683254575885, "wins": 18}}]}, "2026all": {"C": {"dates": 78, "hit": 0.6346153846153846, "n": 104, "roi": -0.026795839439036483, "wins": 66}, "all": {"dates": 180, "hit": 0.5741839762611276, "n": 674, "roi": -0.11348574257795901, "wins": 387}, "checks": {"allowed4": [[97, 297], [98, 297]], "held": [[71, 100], [80, 113]]}, "missing_C": 43, "rows": [{"base": {"dates": 177, "hit": 0.5875420875420876, "n": 594, "roi": -0.09346844954516617, "wins": 349}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.03703703703703709}, "missing": 80, "no": {"dates": 146, "hit": 0.6060606060606061, "n": 297, "roi": -0.06250207117351762, "wins": 180}, "return": {"ci": null, "holm": null, "p": null, "value": -0.1244348279168147}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.06193275674329708}, "rule": "P", "unknown": {"dates": 65, "hit": 0.475, "n": 80, "roi": -0.26211414334644595, "wins": 38}, "yes": {"dates": 148, "hit": 0.569023569023569, "n": 297, "roi": -0.1244348279168147, "wins": 169}}, {"base": {"dates": 165, "hit": 0.5853658536585366, "n": 615, "roi": -0.09635473859935609, "wins": 360}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.023947379624505105}, "missing": 59, "no": {"dates": 148, "hit": 0.5963855421686747, "n": 332, "roi": -0.07920350763753985, "wins": 198}, "return": {"ci": null, "holm": null, "p": null, "value": -0.11647561732487903}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.03727210968733918}, "rule": "H", "unknown": {"dates": 28, "hit": 0.4576271186440678, "n": 59, "roi": -0.29205468235492177, "wins": 27}, "yes": {"dates": 135, "hit": 0.5724381625441696, "n": 283, "roi": -0.11647561732487903, "wins": 162}}, {"base": {"dates": 161, "hit": 0.5955882352941176, "n": 544, "roi": -0.08132175394344131, "wins": 324}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.06495726495726506}, "missing": 130, "no": {"dates": 151, "hit": 0.6111111111111112, "n": 414, "roi": -0.0567612903233023, "wins": 253}, "return": {"ci": null, "holm": null, "p": null, "value": -0.15953738424142244}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.10277609391812015}, "rule": "PH", "unknown": {"dates": 83, "hit": 0.4846153846153846, "n": 130, "roi": -0.24807966424855624, "wins": 63}, "yes": {"dates": 89, "hit": 0.5461538461538461, "n": 130, "roi": -0.15953738424142244, "wins": 71}}, {"base": {"dates": 169, "hit": 0.5675675675675675, "n": 481, "roi": -0.12132869848555028, "wins": 273}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.03487917555081743}, "missing": 193, "no": {"dates": 143, "hit": 0.5821428571428572, "n": 280, "roi": -0.09699392306283262, "wins": 163}, "return": {"ci": null, "holm": null, "p": null, "value": -0.15522788812913707}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.05823396506630445}, "rule": "M", "unknown": {"dates": 113, "hit": 0.5906735751295337, "n": 193, "roi": -0.09393930842484298, "wins": 114}, "yes": {"dates": 121, "hit": 0.5472636815920398, "n": 201, "roi": -0.15522788812913707, "wins": 110}}, {"base": {"dates": 65, "hit": 0.6705882352941176, "n": 85, "roi": 0.02662294618457619, "wins": 57}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.16518847006651882}, "missing": 19, "no": {"dates": 35, "hit": 0.7560975609756098, "n": 41, "roi": 0.1594325074751088, "wins": 31}, "return": {"ci": null, "holm": null, "p": null, "value": -0.09713141774523826}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.25656392522034704}, "rule": "P", "unknown": {"dates": 18, "hit": 0.47368421052631576, "n": 19, "roi": -0.2657746172288828, "wins": 9}, "yes": {"dates": 41, "hit": 0.5909090909090909, "n": 44, "roi": -0.09713141774523826, "wins": 26}}, {"base": {"dates": 73, "hit": 0.6464646464646465, "n": 99, "roi": -0.008510468942301537, "wins": 64}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.0705496308449548}, "missing": 5, "no": {"dates": 45, "hit": 0.6792452830188679, "n": 53, "roi": 0.041307091285570495, "wins": 36}, "return": {"ci": null, "holm": null, "p": null, "value": -0.06590896224832803}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.10721605353389851}, "rule": "H", "unknown": {"dates": 5, "hit": 0.4, "n": 5, "roi": -0.38884617527438853, "wins": 2}, "yes": {"dates": 41, "hit": 0.6086956521739131, "n": 46, "roi": -0.06590896224832803, "wins": 28}}, {"base": {"dates": 61, "hit": 0.6790123456790124, "n": 81, "roi": 0.03959483088964097, "wins": 55}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.26363636363636367}, "missing": 23, "no": {"dates": 46, "hit": 0.7636363636363637, "n": 55, "roi": 0.16758469675856325, "wins": 42}, "return": {"ci": null, "holm": null, "p": null, "value": -0.23115296229461763}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.39873765905318087}, "rule": "PH", "unknown": {"dates": 22, "hit": 0.4782608695652174, "n": 23, "roi": -0.26060646103133545, "wins": 11}, "yes": {"dates": 24, "hit": 0.5, "n": 26, "roi": -0.23115296229461763, "wins": 13}}, {"base": {"dates": 61, "hit": 0.6142857142857143, "n": 70, "roi": -0.05676335848289251, "wins": 43}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.10784313725490191}, "missing": 34, "no": {"dates": 35, "hit": 0.6666666666666666, "n": 36, "roi": 0.020688790630049785, "wins": 24}, "return": {"ci": null, "holm": null, "p": null, "value": -0.13877151636718438}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.15946030699723415}, "rule": "M", "unknown": {"dates": 28, "hit": 0.6764705882352942, "n": 34, "roi": 0.03490199388654942, "wins": 23}, "yes": {"dates": 34, "hit": 0.5588235294117647, "n": 34, "roi": -0.13877151636718438, "wins": 19}}]}, "early": {"C": {"dates": 250, "hit": 0.606508875739645, "n": 338, "roi": -0.07069251140059273, "wins": 205}, "all": {"dates": 490, "hit": 0.640764331210191, "n": 1570, "roi": -0.010164453995274972, "wins": 1006}, "checks": {"allowed4": [[233, 709], [228, 705]], "held": [[223, 277], [234, 301]]}, "missing_C": 0, "rows": [{"base": {"dates": 482, "hit": 0.6435643564356436, "n": 1414, "roi": -0.005755907438508437, "wins": 910}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.0036411287499125145}, "missing": 156, "no": {"dates": 390, "hit": 0.6453900709219859, "n": 705, "roi": 0.0004812139681418623, "wins": 455}, "return": {"ci": null, "holm": null, "p": null, "value": -0.011957840572060566}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.01243905454020243}, "rule": "P", "unknown": {"dates": 130, "hit": 0.6153846153846154, "n": 156, "roi": -0.0501239721444281, "wins": 96}, "yes": {"dates": 385, "hit": 0.6417489421720733, "n": 709, "roi": -0.011957840572060566, "wins": 455}}, {"base": {"dates": 467, "hit": 0.6487039563437926, "n": 1466, "roi": 0.0022095271189589228, "wins": 951}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.011173331725478963}, "missing": 104, "no": {"dates": 406, "hit": 0.6437346437346437, "n": 814, "roi": -0.006065139381858545, "wins": 524}, "return": {"ci": null, "holm": null, "p": null, "value": 0.012540169038691163}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.018605308420549707}, "rule": "H", "unknown": {"dates": 52, "hit": 0.5288461538461539, "n": 104, "roi": -0.18458999547091817, "wins": 55}, "yes": {"dates": 350, "hit": 0.6549079754601227, "n": 652, "roi": 0.012540169038691163, "wins": 427}}, {"base": {"dates": 457, "hit": 0.6493212669683258, "n": 1326, "roi": 0.003108289782293608, "wins": 861}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.019401930000493173}, "missing": 244, "no": {"dates": 441, "hit": 0.6450048496605237, "n": 1031, "roi": -0.0027873483032725727, "wins": 665}, "return": {"ci": null, "holm": null, "p": null, "value": 0.023713045261001174}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.026500393564273746}, "rule": "PH", "unknown": {"dates": 163, "hit": 0.5942622950819673, "n": 244, "roi": -0.08229420091763541, "wins": 145}, "yes": {"dates": 220, "hit": 0.6644067796610169, "n": 295, "roi": 0.023713045261001174, "wins": 196}}, {"base": {"dates": 427, "hit": 0.6491596638655462, "n": 952, "roi": 0.003793552290666601, "wins": 618}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.011038267483587827}, "missing": 618, "no": {"dates": 327, "hit": 0.6540642722117203, "n": 529, "roi": 0.01142542136869744, "wins": 346}, "return": {"ci": null, "holm": null, "p": null, "value": -0.005750794617792782}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.017176215986490224}, "rule": "M", "unknown": {"dates": 363, "hit": 0.627831715210356, "n": 618, "roi": -0.03166610769141798, "wins": 388}, "yes": {"dates": 281, "hit": 0.6430260047281324, "n": 423, "roi": -0.005750794617792782, "wins": 272}}, {"base": {"dates": 234, "hit": 0.6071428571428571, "n": 308, "roi": -0.06989389703964317, "wins": 187}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.04471544715447151}, "missing": 30, "no": {"dates": 129, "hit": 0.5833333333333334, "n": 144, "roi": -0.10385427605603033, "wins": 84}, "return": {"ci": null, "holm": null, "p": null, "value": -0.04007502765940079}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.06377924839662955}, "rule": "P", "unknown": {"dates": 29, "hit": 0.6, "n": 30, "roi": -0.07889161883967478, "wins": 18}, "yes": {"dates": 141, "hit": 0.6280487804878049, "n": 164, "roi": -0.04007502765940079, "wins": 103}}, {"base": {"dates": 230, "hit": 0.6070287539936102, "n": 313, "roi": -0.07001748447097085, "wins": 190}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.02384704711347052}, "missing": 25, "no": {"dates": 148, "hit": 0.5965909090909091, "n": 176, "roi": -0.08616053488056606, "wins": 105}, "return": {"ci": null, "holm": null, "p": null, "value": -0.04927896715645437}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.03688156772411169}, "rule": "H", "unknown": {"dates": 23, "hit": 0.6, "n": 25, "roi": -0.07914384855945858, "wins": 15}, "yes": {"dates": 116, "hit": 0.6204379562043796, "n": 137, "roi": -0.04927896715645437, "wins": 85}}, {"base": {"dates": 217, "hit": 0.6041666666666666, "n": 288, "roi": -0.07497978687388257, "wins": 174}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.051114023591087854}, "missing": 50, "no": {"dates": 181, "hit": 0.591743119266055, "n": 218, "roi": -0.09319223833030651, "wins": 129}, "return": {"ci": null, "holm": null, "p": null, "value": -0.018261009481019403}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.07493122884928712}, "rule": "PH", "unknown": {"dates": 47, "hit": 0.62, "n": 50, "roi": -0.04599780467444326, "wins": 31}, "yes": {"dates": 66, "hit": 0.6428571428571429, "n": 70, "roi": -0.018261009481019403, "wins": 45}}, {"base": {"dates": 165, "hit": 0.6, "n": 200, "roi": -0.07966276463858366, "wins": 120}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.07826176500875293}, "missing": 138, "no": {"dates": 104, "hit": 0.6324786324786325, "n": 117, "roi": -0.03295985484702447, "wins": 74}, "return": {"ci": null, "holm": null, "p": null, "value": -0.14549698687487794}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.11253713202785348}, "rule": "M", "unknown": {"dates": 119, "hit": 0.6159420289855072, "n": 138, "roi": -0.057692144389011664, "wins": 85}, "yes": {"dates": 77, "hit": 0.5542168674698795, "n": 83, "roi": -0.14549698687487794, "wins": 46}}]}, "prior": {"C": {"dates": 199, "hit": 0.6983050847457627, "n": 295, "roi": 0.06109896461193629, "wins": 206}, "all": {"dates": 303, "hit": 0.6253002401921537, "n": 1249, "roi": -0.04363223674036458, "wins": 781}, "checks": {"allowed4": [[187, 605], [167, 511]], "held": [[151, 192], [183, 248]]}, "missing_C": 0, "rows": [{"base": {"dates": 300, "hit": 0.6227598566308243, "n": 1116, "roi": -0.0481963391401704, "wins": 695}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.018880496838155625}, "missing": 133, "no": {"dates": 255, "hit": 0.6125244618395304, "n": 511, "roi": -0.06099838005518549, "wins": 313}, "return": {"ci": null, "holm": null, "p": null, "value": -0.037383375656579156}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.023615004398606337}, "rule": "P", "unknown": {"dates": 105, "hit": 0.6466165413533834, "n": 133, "roi": -0.005334956453272095, "wins": 86}, "yes": {"dates": 268, "hit": 0.631404958677686, "n": 605, "roi": -0.037383375656579156, "wins": 382}}, {"base": {"dates": 288, "hit": 0.6294014084507042, "n": 1136, "roi": -0.03687455963022766, "wins": 715}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.043937106918239044}, "missing": 113, "no": {"dates": 255, "hit": 0.610062893081761, "n": 636, "roi": -0.06655414298311657, "wins": 388}, "return": {"ci": null, "holm": null, "p": null, "value": 0.0008778703946470276}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.0674320133777636}, "rule": "H", "unknown": {"dates": 38, "hit": 0.584070796460177, "n": 113, "roi": -0.11156782255554633, "wins": 66}, "yes": {"dates": 243, "hit": 0.654, "n": 500, "roi": 0.0008778703946470276, "wins": 327}}, {"base": {"dates": 285, "hit": 0.6257367387033399, "n": 1018, "roi": -0.04315357252078327, "wins": 637}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.0863493195459678}, "missing": 231, "no": {"dates": 271, "hit": 0.6056338028169014, "n": 781, "roi": -0.07295627276924554, "wins": 473}, "return": {"ci": null, "holm": null, "p": null, "value": 0.0550570135300565}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.12801328629930203}, "rule": "PH", "unknown": {"dates": 125, "hit": 0.6233766233766234, "n": 231, "roi": -0.04574167472968825, "wins": 144}, "yes": {"dates": 158, "hit": 0.6919831223628692, "n": 237, "roi": 0.0550570135300565, "wins": 164}}, {"base": {"dates": 282, "hit": 0.6120150187734669, "n": 799, "roi": -0.060774882388383064, "wins": 489}, "group": "A", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.0008382176845024292}, "missing": 450, "no": {"dates": 237, "hit": 0.6116279069767442, "n": 430, "roi": -0.06193865441824511, "wins": 263}, "return": {"ci": null, "holm": null, "p": null, "value": -0.059418725280413746}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.0025199291378313615}, "rule": "M", "unknown": {"dates": 237, "hit": 0.6488888888888888, "n": 450, "roi": -0.013194517023105078, "wins": 292}, "yes": {"dates": 217, "hit": 0.6124661246612466, "n": 369, "roi": -0.059418725280413746, "wins": 226}}, {"base": {"dates": 188, "hit": 0.694980694980695, "n": 259, "roi": 0.05501792511302898, "wins": 180}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.0636363636363636}, "missing": 36, "no": {"dates": 97, "hit": 0.6571428571428571, "n": 105, "roi": 0.0004142944962255149, "wins": 69}, "return": {"ci": null, "holm": null, "p": null, "value": 0.09224767326084954}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.09183337876462402}, "rule": "P", "unknown": {"dates": 33, "hit": 0.7222222222222222, "n": 36, "roi": 0.10484866545129713, "wins": 26}, "yes": {"dates": 125, "hit": 0.7207792207792207, "n": 154, "roi": 0.09224767326084954, "wins": 111}}, {"base": {"dates": 183, "hit": 0.688212927756654, "n": 263, "roi": 0.04599986176564333, "wins": 181}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.03373786407766988}, "missing": 32, "no": {"dates": 125, "hit": 0.675, "n": 160, "roi": 0.026483621664306057, "wins": 108}, "return": {"ci": null, "holm": null, "p": null, "value": 0.07631635124344877}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.04983272957914271}, "rule": "H", "unknown": {"dates": 23, "hit": 0.78125, "n": 32, "roi": 0.1851947161299065, "wins": 25}, "yes": {"dates": 93, "hit": 0.7087378640776699, "n": 103, "roi": 0.07631635124344877, "wins": 73}}, {"base": {"dates": 173, "hit": 0.6810344827586207, "n": 232, "roi": 0.03416632022108664, "wins": 158}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": 0.0673701298701298}, "missing": 63, "no": {"dates": 140, "hit": 0.6647727272727273, "n": 176, "roi": 0.010893388419809628, "wins": 117}, "return": {"ci": null, "holm": null, "p": null, "value": 0.10730982016795723}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": 0.0964164317481476}, "rule": "PH", "unknown": {"dates": 51, "hit": 0.7619047619047619, "n": 63, "roi": 0.1602794963369699, "wins": 48}, "yes": {"dates": 50, "hit": 0.7321428571428571, "n": 56, "roi": 0.10730982016795723, "wins": 41}}, {"base": {"dates": 146, "hit": 0.6963350785340314, "n": 191, "roi": 0.061832160735373384, "wins": 133}, "group": "C", "hit_gap": {"ci": null, "holm": null, "p": null, "value": -0.031708945260347066}, "missing": 104, "no": {"dates": 92, "hit": 0.7102803738317757, "n": 107, "roi": 0.08310936615417522, "wins": 76}, "return": {"ci": null, "holm": null, "p": null, "value": 0.03472905383285201}, "roi_gap": {"ci": null, "holm": null, "p": null, "value": -0.048380312321323206}, "rule": "M", "unknown": {"dates": 95, "hit": 0.7019230769230769, "n": 104, "roi": 0.05975242173139313, "wins": 73}, "yes": {"dates": 75, "hit": 0.6785714285714286, "n": 84, "roi": 0.03472905383285201, "wins": 57}}]}},live=[],paths=[];
+const $=id=>document.getElementById(id), num=Number.isFinite;
+const pct=(x,s=false)=>num(x)?(s&&x>0?'+':'')+(100*x).toFixed(2)+'%':'—';
+const delta=x=>num(x)?pct(x,true).slice(0,-1):'—';
+const diff=(x,y)=>num(x)&&num(y)?delta(x-y):'—';
+const tag=x=>x===true?'通過':x===false?'未過':'缺資料';
+const labels={P:'先發',H:'守分',PH:'先發＋守分',M:'開收盤'};
+const tone=x=>x>0?'up':x<0?'down':'';
+const count=r=>r.wins+' / '+r.n;
+function add(parent,type,text='',cls=''){
+ const e=document.createElement(type);e.textContent=text;e.className=cls;parent.append(e);return e;
+}
+function reset(id){const e=$(id);e.replaceChildren();return e}
+function save(file,rows){
+ const cell=x=>{
+  let s=String(x??'').trim();
+  if(/^[=@+\-]/.test(s)&&!/^[-+]?\d+(\.\d+)?%?$/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+ };
+ const data=rows.map(row=>row.map(cell).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='T10_v18_'+file+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+const switches=document.querySelectorAll('#v18 .switch18 button');
+for(const button of switches)button.onclick=()=>{
+ for(const b of switches){$(b.getAttribute('aria-controls')).hidden=button!==b;b.setAttribute('aria-pressed',button===b?'true':'false')}
+};
+// Reveal the active tab on smaller screens when opening a saved deep link.
+const tabs18=document.querySelector('body[data-page=t10] .tabs');
+function alignTab18(){
+ const item=tabs18?.querySelector('[aria-selected=true]');
+ if(item&&tabs18.scrollWidth>tabs18.clientWidth){
+  const box=item.getBoundingClientRect(),rect=tabs18.getBoundingClientRect();
+  if(box.left<rect.left||box.right>rect.right)tabs18.scrollLeft+=box.left-rect.left;
+ }
+}
+window.addEventListener('DOMContentLoaded',alignTab18);
+tabs18?.addEventListener('click',()=>requestAnimationFrame(alignTab18));
+function graph(root,k,rows){
+ const card=add(root,'div','','band'),roi=k==='roi';
+ add(card,'h3',roi?'每場一單位的 ROI':'受讓命中率');
+ const limit=Math.max(.1,...rows.map(([,x])=>Math.abs(x[k]||0)));
+ for(const [name,r] of rows){
+  const v=r[k],line=add(card,'div','','barrow');add(line,'span',name);
+  const rail=add(line,'div','',roi?'rail zero':'rail');
+  if(num(v)){
+   const fill=add(rail,'i','',roi?tone(v):name==='通過'?'up':'');
+   fill.style.width=(roi?50*Math.abs(v)/limit:v*100)+'%';
+   if(roi)fill.style.left=(50+Math.min(v,0)*50/limit)+'%';
+  }
+  add(line,'b',pct(v,roi),roi?tone(v):'');
+ }
+ add(card,'small',roi?'中線是零，左側虧損、右側獲利。':'基準與兩群都使用相同的資料要求。');
+}
+function research(){
+ const period=$('period18').value,g=$('base18').value,key=$('rule18').value;
+ const p=history[period],base=g==='C'?p.C:p.all,rows=p.rows.filter(x=>x.group===g),r=rows.find(x=>x.rule===key);
+ const headline=reset('headline18');
+ for(const [label,v] of [['命中率','hit'],['模擬 ROI','roi']]){
+  const block=add(headline,'div');
+  add(block,'small',g+' ＋ '+key+' · '+label);
+  add(block,'b',pct(r.yes[v],v==='roi'),v==='roi'?tone(r.yes[v]):'');
+  add(block,'small','基準 '+pct(r.base[v],v==='roi'));
+ }
+ const title=reset('brief18');title.className='brief18';
+ add(title,'strong',g+' ＋ '+labels[key]+'　命中 '+count(r.yes));
+ add(title,'span','可比較 '+r.base.n+' 場，另有 '+r.missing+' 場無法判定','muted18');
+ const lines=[['基準',r.base],['通過',r.yes],['未過',r.no]];
+ const plot=reset('graph18');graph(plot,'hit',lines);graph(plot,'roi',lines);
+ const change=reset('change18');
+ add(change,'strong','通過組相對可比較基準');
+ add(change,'div','命中率 '+diff(r.yes.hit,r.base.hit)+' 個百分點　·　ROI '+diff(r.yes.roi,r.base.roi)+' 個百分點');
+ add(change,'small','未過組命中 '+count(r.no)+'，可比較基準命中 '+count(r.base)+'。');
+ $('basis18').textContent='本期 A 組 '+p.all.n+' 場，C 組 '+p.C.n+' 場，另 '+p.missing_C+' 場缺 C 組資格資料。所選 '+g+' 組全體命中率 '+pct(base.hit)+'，ROI '+pct(base.roi,true)+'。';
+ if(r.missing)add(change,'small','另 '+r.missing+' 場無法判定，命中 '+count(r.unknown)+'，ROI '+pct(r.unknown.roi,true)+'。這些場次未列入比較。');
+ const ev=reset('evidence18');
+ if(period!=='2026')add(ev,'span','此期間只呈現描述統計。');
+ else if(!num(r.hit_gap.holm))add(ev,'span','樣本不足，不做顯著性判斷。');
+ else for(const [label,z] of [['通過減未過的命中率差',r.hit_gap],['通過減未過的 ROI 差',r.roi_gap],['通過組 ROI 相對零',r.return]]){
+  if(z.ci)add(ev,'span',label+' '+delta(z.value)+' 個百分點，95% 區間 '+delta(z.ci[0])+' 至 '+delta(z.ci[1])+'，校正後 p = '+z.holm.toFixed(4)+'。 ');
+ }
+ const body=$('compare18').tBodies[0];body.replaceChildren();
+ for(const x of rows){
+  const tr=body.insertRow(),btn=add(tr.insertCell(),'button',x.rule+' '+labels[x.rule]);
+  btn.type='button';btn.setAttribute('aria-pressed',String(x.rule===key));
+  if(x.rule===key)tr.className='base15';
+  btn.onclick=()=>{$('rule18').value=x.rule;research();$('base18').scrollIntoView({block:'center'})};
+  for(const txt of [count(x.yes),pct(x.yes.hit),pct(x.yes.roi,true),pct(x.base.hit),pct(x.base.roi,true),pct(x.no.hit),pct(x.no.roi,true),x.missing])tr.insertCell().textContent=txt;
+  tr.cells[3].className=tone(x.yes.roi);
+ }
+ const m=reset('mechanism18');
+ for(const [key,title,note] of [['allowed4','當場先發失至少四分','P 通過與未過。越低越好。'],['held','六局膠著後守住 +1.5','H 通過與未過。越高越好。']]){
+  const box=add(m,'div','','band');add(box,'b',title);
+  p.checks[key].forEach(([a,b],i)=>add(box,'span',(i?'未過 ':'通過 ')+pct(b?a/b:null)+'　'+a+' / '+b));
+  add(box,'small',note);
+ }
+ $('export18').onclick=()=>{
+  const names=['base','yes','no','unknown'],keys=['n','wins','dates','hit','roi'],tests=['hit_gap','roi_gap','return'];
+  save(period+'_'+g,[['period','group','rule','missing',...names.flatMap(n=>keys.map(k=>n+'_'+k)),...tests.flatMap(k=>[k,k+'_p',k+'_holm'])],
+  ...rows.map(x=>[period,g,x.rule,x.missing,...names.flatMap(n=>keys.map(k=>x[n][k])),...tests.flatMap(k=>[x[k].value,x[k].p,x[k].holm])])]);
+ };
+}
+if($('period18')){
+ for(const id of ['period18','rule18','base18'])$(id).onchange=research;
+ research();
+}
+function groupStats(d,key){
+ return {n:d.length,wins:d.filter(r=>r.hit).length,hit:d.length?d.filter(r=>r.hit).length/d.length:null,
+ roi:d.length?d.reduce((sum,r)=>sum+(r.hit?r[key]:0)-1,0)/d.length:null};
+}
+const summary=r=>r.n?count(r)+' 命中 '+pct(r.hit)+'，ROI '+pct(r.roi,true):'尚無結算';
+function comparison(box,rows,key,price,title){
+ const grp=rows.filter(r=>typeof r[key]==='boolean');
+ const tr=add(box,'div','','card18');
+ add(tr,'strong',title+' · '+summary(groupStats(grp.filter(r=>r[key]),price)));
+ add(tr,'small','可比較基準　'+summary(groupStats(grp,price)));
+ add(tr,'small','未過組　'+summary(groupStats(grp.filter(r=>!r[key]),price)));
+}
+function tracking(){
+ const price=$('book18').value,group=$('group18').value,rows=live.filter(r=>r[group]===true);
+ const done=rows.filter(r=>typeof r.hit==='boolean'&&r[price]>1),box=reset('liveSummary18');
+ add(box,'p','本組 '+rows.length+' 場，已結算且有報價 '+done.length+' 場，C 資料不齊 '+live.filter(r=>r.C==null).length+' 場。','lede');
+ if(done.length)for(const k of ['P','H','PH'])comparison(box,done,k,price,group+' ＋ '+labels[k]);
+ else add(box,'p','等待賽前鎖定、有效報價及終場比分，暫不計命中率與 ROI。','empty18');
+ const list=reset('liveRows18');
+ if(!rows.length)add(list,'p','此組尚無符合兩輪條件的弱隊場次。','empty18');
+ for(const r of rows){
+  const card=add(list,'details','','card18');
+  add(card,'summary',r.local+'　'+r.team+' +1.5　'+(r.hit==null?'待結算':r.hit?'命中':'未中'));
+  add(card,'div',r.away+' @ '+r.home+'　'+(r.score||'')+'　'+(r[price]?r[price].toFixed(3):'尚無合格報價'));
+  add(card,'div','P '+tag(r.P)+'　H '+tag(r.H)+'　PH '+tag(r.PH)+'　C '+tag(r.C));
+  add(card,'small','近五次先發失至少四分 '+(r.sp_bad??'—')+' / '+(r.sp_n??'—')+'，六局膠著後守住 '+(r.kept??'—')+' / '+(r.n??'—')+'，對手 '+(r.opp_kept??'—')+' / '+(r.opp_n??'—')+'。');
+  const why=[...(r.reasons18||[]),...(r.C==null?r.reasons||[]:[]),...(price==='tw_price'&&!r.tw_price?[r.tw_reason]:[])];
+  if(why.length)add(card,'small',why.join(' · '),'warm');
+  add(card,'small',r.M18==null?'四窗實驗 · '+(r.why18||'未收齊'):'四窗實驗 · '+r.book18+'　G 變動 '+delta(r.move18)+' 個百分點　'+tag(r.M18)+'　報價 '+r.price18);
+ }
+ $('exportLive18').disabled=!rows.length;
+ $('exportLive18').onclick=()=>{
+  const keys=['game_pk','local','kickoff_utc','away','home','team','A','C','P','H','PH','sp_bad','sp_n','kept','n','opp_kept','opp_n','as_of18','first_at','intl_at','observed18_a','observed18_b','intl_book','intl_price','tw_price','score','hit','M18','move18','book18','price18','why18','reasons18','tw_reason'];
+  save('games_'+group,[keys,...rows.map(r=>keys.map(k=>r[k]))]);
+ };
+}
+for(const id of ['book18','group18'])$(id).onchange=tracking;
+tracking();
+function market(){
+ const source=$('provider18').value,method=$('method18').value,rows=paths.filter(r=>r.source===source);
+ const slots=['60','30','A','B'],pairs=['60-30','30-A','A-B','30-B'];
+ const read=x=>method==='power'?x?.power:x;
+ const fresh=r=>r.complete&&slots.every(k=>r.ticks[k]?.fresh);
+ const text={ML_DRIVEN:'獨贏為主',RL_DRIVEN:'讓分為主',NO_OBSERVED_CHANGE:'報價相同',MIXED:'混合'};
+ const clock=s=>new Date(s).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+ const panel=reset('pathSummary18');panel.className='stats';
+ for(const [name,n] of [['有擷取紀錄',rows.length],['兩個近窗可比',rows.filter(r=>r.moves['A-B']).length],['四窗可比',rows.filter(r=>r.complete).length],['四窗皆新價',rows.filter(fresh).length]]){
+  const tile=add(panel,'div');add(tile,'small',name);add(tile,'b',n+' 場');
+ }
+ const move=reset('moves18');move.hidden=source!=='intl';
+ if(!move.hidden){
+  const candidates=live.filter(r=>r.M18!=null&&r.price18>1);
+  const done=candidates.filter(r=>typeof r.hit==='boolean');
+  add(move,'strong','國際盤前瞻實驗 · '+candidates.length+' 場可核對');
+  add(move,'small','限原 A 組弱隊、四窗皆新價、同一熱門方，且兩輪與原報價時間相符。固定用冪次法，檢查後窗 G 比 T−60 低至少 2 個百分點，採該家後窗 +1.5 報價。與歷史開收盤分開。');
+  if(done.length)comparison(move,done,'M18','price18','符合降幅');
+  else add(move,'p','尚無已結算的合格樣本。','lede');
+ }
+ const list=reset('paths18');
+ if(!rows.length)add(list,'p','尚無此來源的賽前紀錄。沒有實際擷取時間的歷史價格不會補入。','empty18');
+ for(const r of rows){
+  const card=add(list,'div','','card18');
+  add(card,'strong',r.local+'　'+r.away+' @ '+r.home);
+  add(card,'small',(r.book||'來源待核')+' · '+r.status+(fresh(r)?' · 四窗皆新價':''));
+  const line=add(card,'div','','ticks18');
+  for(const k of slots){
+   const tick=r.ticks[k],c=add(line,'div');
+   add(c,'small',k==='A'?'前窗 A':k==='B'?'後窗 B':'T−'+k);
+   add(c,'b',delta(read(tick)?.g));
+   add(c,'small',tick?clock(tick.at):'—',tick&&!tick.fresh?'warm':'');
+  }
+  for(const key of pairs){
+   const m=read(r.moves[key]);
+   if(m)add(card,'small',key.replace('-',' → ')+'　G '+delta(m.dg)+'　獨贏 '+delta(m.dp)+'　讓分 '+delta(m.dc)+'　'+text[m.driver]);
+  }
+  if(r.reasons.length)add(card,'small',r.reasons.join(' · '),'warm');
+ }
+ $('exportPath18').disabled=!rows.length;
+ $('exportPath18').onclick=()=>{
+  const header=['game_pk','kickoff_utc','away','home','source','book','status','notes','phase','event_id','at','seen','ml_updated','rl_updated','fresh','fav','ml_home','ml_away','line_home','rl_home','rl_away','method','p','c','q','g','segment'];
+  save(source+'_'+method,[header,...rows.flatMap(r=>slots.map(k=>{
+   const t=r.ticks[k]||{},z=read(t)||{};
+   return [r.game_pk,r.kickoff_utc,r.away,r.home,source,r.book,r.status,r.reasons.join(' / '),k,t.event_id,t.at,t.seen,t.ml_updated,t.rl_updated,t.fresh,t.fav,t.ml?.[0],t.ml?.[1],t.line,t.rl?.[0],t.rl?.[1],method,z.p,z.c,z.q,z.g,t.segment];
+  }))]);
+ };
+}
+for(const id of ['provider18','method18'])$(id).onchange=market;
+market();
+})();
+</script><style>
 .lab16 .eyebrow{color:#7fe6d3;font-size:.8rem;font-weight:700;letter-spacing:.08em}
 .lab16 .display{font-weight:750;font-size:clamp(1.2rem,3.5vw,1.65rem);letter-spacing:.01em;line-height:1.42}
 .lab16 .board{background:linear-gradient(110deg,#113450 0%,#0d213a 65%);border:1px solid #326080}
@@ -492,7 +822,7 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
 .lab16 .fig16{font-size:1.75rem;font-weight:780;color:#8ce8d5}
 @media(max-width:770px){.lab16 .ribbon{grid-template-columns:minmax(0,1fr);gap:10px}.lab16 .band{padding:12px}.lab16 .barrow{font-size:.82rem;grid-template-columns:88px 1fr 58px;gap:5px}.lab16 .pin15 :is(td,th):first-child{min-width:92px;max-width:98px}.lab16 .modes a{font-size:.86rem;padding:7px 10px}.lab16 .facts{gap:3px 10px}.lab16 .filters16>*{min-width:0;max-width:100%}}
 </style>
-<section class="f15 lab16 tabpanel active" role="tabpanel" id="v16">
+<section class="f15 lab16 tabpanel" role="tabpanel" id="v16">
  <div class="plate board">
   <div class="line"><div class="eyebrow">v1.6　/　MLB 例行賽</div><small>只作模擬 · 每場 1 單位</small></div>
   <h2 class="display">五組策略並行追蹤</h2>
@@ -920,7 +1250,7 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
    const target=$(location.hash.slice(1));
    const panel=target?.closest('.tabpanel');
    if(panel)show(panel.id,target===panel?null:target);
-   else if(!location.hash)show('v16');
+   else if(!location.hash)show('v18');
  });
  all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});
  function save(name,rows){

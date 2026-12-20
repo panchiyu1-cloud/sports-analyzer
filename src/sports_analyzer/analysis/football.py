@@ -147,6 +147,22 @@ def market_view(event: OddsEvent, method: str, totals_prefer: float | None = 2.5
                 if any(s.point == spread_line for s in b.spreads)
             ],
         }
+        # Keep the provider's paired decimal prices. Consensus probabilities and
+        # best offers cannot reconstruct movement at one bookmaker.
+        view["v18"] = {
+            "id": event.id,
+            "offers": [
+                {
+                    "book": b.book,
+                    "h2h": dict(b.h2h),
+                    "ml_updated": b.updated.get("h2h"),
+                    "rl_updated": b.updated.get("spreads"),
+                    "lines": [[s.point, s.home_price, s.away_price] for s in b.spreads],
+                }
+                for b in event.books
+                if b.h2h or b.spreads
+            ],
+        }
     return view
 
 

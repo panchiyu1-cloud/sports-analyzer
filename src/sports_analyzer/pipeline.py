@@ -22,6 +22,7 @@ import math
 import os
 import sys
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -35,7 +36,7 @@ from . import moves as moves_mod
 from . import notify, review_store, tw_ledger
 from . import sensor as sensor_mod
 from .analysis import fade as fade_mod
-from .analysis import pregame, review, t10_v14, t10_v15, t10_v16, t10_v17
+from .analysis import flow18, pregame, review, t10_v14, t10_v15, t10_v16, t10_v17, t10_v18
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
 from .analysis.mlb import g_value_block, t10_value_block
@@ -1388,7 +1389,26 @@ def render_latest() -> Path:
     except Exception:
         log.exception("T-10 detail unavailable. Retaining the v1.5 dashboard")
     study16 = DATA_DIR / "mlb16_study.json"
+    live18, paths18, history18 = [], [], {}
+    try:
+        live18 = t10_v18.dashboard(SNAPSHOT_DIR, t16, now)
+    except Exception:
+        log.exception("T-10 v1.8 player view unavailable")
+    try:
+        paths18 = flow18.dashboard(SNAPSHOT_DIR, v14, now)
+        live18 = t10_v18.attach_paths(live18, paths18)
+    except Exception:
+        log.exception("T-10 v1.8 price paths unavailable")
+    study18 = DATA_DIR / "mlb18_study.json"
+    try:
+        if study18.is_file():
+            history18 = json.loads(study18.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        log.exception("T-10 v1.8 replay unavailable")
     site = Site(
+        t18_games=live18,
+        t18_paths=paths18,
+        t18_study=history18,
         t16_games=t16,
         t17_reviews=t17,
         t16_study=json.loads(study16.read_text(encoding="utf8")) if study16.is_file() else {},
@@ -1675,6 +1695,10 @@ def _write_snapshot(day: date, sport: str, payload: dict[str, Any]) -> Path:
     if sport == "mlb":
         observed = datetime.now(UTC)
         t10_v14.append(folder, payload.get("games", []), observed)
+        try:
+            flow18.capture(folder, payload.get("games", []), observed)
+        except Exception:
+            log.exception("T-10 price path unavailable. Original snapshots retained.")
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     if sport == "mlb":
         try:
@@ -1682,10 +1706,16 @@ def _write_snapshot(day: date, sport: str, payload: dict[str, Any]) -> Path:
         except Exception:
             log.exception("T-10 v1.5 player capture failed. Original prices retained.")
         else:
-            try:
-                t10_v16.capture(folder, batch)
-            except Exception:
-                log.exception("T-10 v1.6 player update failed. Previous journals retained.")
+            if batch:
+                # Both use the already saved v1.5 identities. Start v1.6 immediately
+                # even if a new data source is slow or fails.
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    jobs = [pool.submit(mod.capture, folder, batch) for mod in (t10_v16, t10_v18)]
+                    for module, job in zip(("v1.6", "v1.8"), jobs, strict=True):
+                        try:
+                            job.result()
+                        except Exception:
+                            log.exception("T-10 %s failed. Previous journals retained.", module)
     log.info("snapshot written: %s", path.relative_to(SNAPSHOT_DIR.parent.parent))
     return path
 

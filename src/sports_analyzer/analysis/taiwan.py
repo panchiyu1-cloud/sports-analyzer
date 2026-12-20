@@ -99,6 +99,43 @@ def is_fresh(
     return abs((captured_at - bought).total_seconds()) <= cfg.max_price_gap_minutes * 60
 
 
+def _mlb_sources(game: TwGame, captured_at: datetime | None) -> dict[str, Any]:
+    """Keep the raw upload independently of prices used for comparison."""
+    block: dict[str, Any] = {}
+    h2h = game.market("h2h")
+    block["v14"] = {
+        "observed": captured_at.isoformat() if captured_at else None,
+        "scheduled": game.kickoff.isoformat(),
+        "home": game.home_key,
+        "away": game.away_key,
+        "ml_updated": h2h.updated.isoformat() if h2h and h2h.updated else None,
+    }
+    # The comparison below only exposes outcomes shared with the consensus.
+    # Audit the original TW market separately, including a draw if offered.
+    lines = []
+    for market in game.markets_of("spread"):
+        sides = {s.side: s for s in market.selections}
+        if len(market.selections) != 2 or set(sides) != {"home", "away"}:
+            continue
+        home, away = sides["home"], sides["away"]
+        if home.line in (-1.5, 1.5) and away.line == -home.line:
+            lines.append((market, [home.line, home.price, away.price]))
+    rl = lines[0][0] if len(lines) == 1 else None
+    block["v18"] = {
+        "id": game.id,
+        "offers": [
+            {
+                "book": "台灣運彩",
+                "h2h": {s.side: s.price for s in h2h.selections} if h2h else {},
+                "ml_updated": block["v14"]["ml_updated"],
+                "rl_updated": rl.updated.isoformat() if rl and rl.updated else None,
+                "lines": [prices for _, prices in lines],
+            }
+        ],
+    }
+    return block
+
+
 def compare(
     card: dict[str, Any],
     game: TwGame,
@@ -136,13 +173,7 @@ def compare(
     }
     h2h = game.market("h2h")
     if card.get("game_pk"):
-        block["v14"] = {
-            "observed": captured_at.isoformat() if captured_at else None,
-            "scheduled": game.kickoff.isoformat(),
-            "home": game.home_key,
-            "away": game.away_key,
-            "ml_updated": h2h.updated.isoformat() if h2h and h2h.updated else None,
-        }
+        block.update(_mlb_sources(game, captured_at))
     if h2h and h2h.min_legs:
         block["legs"]["h2h"] = h2h.min_legs
     if h2h and mv.get("h2h"):
@@ -588,6 +619,21 @@ def annotate(
         # the post-match review needs the last 運彩 price before kickoff.
         card.setdefault("tw", None)
         if not card.get("market"):
+            # No consensus means no comparison or ledger entry. Preserve only
+            # exact MLB matches for the independent single-source price path.
+            if card.get("sport") == "mlb" and card.get("game_pk") and captured_at:
+                try:
+                    kickoff = datetime.fromisoformat(card["kickoff_utc"])
+                except (KeyError, ValueError, TypeError):
+                    continue
+                exact = [
+                    g
+                    for g in games
+                    if g.kickoff == kickoff
+                    and (g.home_key, g.away_key) == (card.get("home_key"), card.get("away_key"))
+                ]
+                if len(exact) == 1:
+                    card["v18_tw"] = _mlb_sources(exact[0], captured_at)
             continue
         game = match_game(card, games, tol)
         if game is None:
@@ -596,6 +642,7 @@ def annotate(
             continue
         used.add(game.id)
         card["tw"] = compare(card, game, captured_at, cfg, calib)
+        card.pop("v18_tw", None)
         fresh.append(card["tw"])
         matched += 1
     unmatched_games = [
