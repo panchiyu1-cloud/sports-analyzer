@@ -47,6 +47,7 @@ from .analysis import (
     t10_v18,
     t10_v19,
     t10_v20,
+    t10_v21,
 )
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
@@ -1448,7 +1449,32 @@ def render_latest() -> Path:
         live20 = t10_v20.dashboard(t16, t15, model20)
     except Exception:
         log.exception("T-10 v2.0 margin view unavailable. Retaining earlier versions.")
+    history21, relief21, live21 = {}, {}, []
+    try:
+        archive = DATA_DIR / "mlb21_study.json"
+        if archive.is_file():
+            history21 = json.loads(archive.read_text(encoding="utf8"))
+            if history21.get("version") != "2.1.0" or not history21.get("periods"):
+                raise ValueError("Unexpected v2.1 archive")
+    except (OSError, ValueError, AttributeError):
+        log.exception("T-10 v2.1 replay unavailable")
+        history21 = {}
+    try:
+        relief = DATA_DIR / "mlb21_relief.json"
+        if relief.is_file():
+            relief21 = json.loads(relief.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        log.exception("T-10 v2.1 bullpen diagnostic unavailable")
+    try:
+        params = DATA_DIR / "mlb21_model.json"
+        model21 = json.loads(params.read_text(encoding="utf8")) if params.is_file() else {}
+        live21 = t10_v21.dashboard(live20, v14.get("rows", []), t15, model21)
+    except Exception:
+        log.exception("T-10 v2.1 paired quotes unavailable. Retaining earlier versions.")
     site = Site(
+        t21_study=history21,
+        t21_relief=relief21,
+        t21_games=live21,
         t20_games=live20,
         t20_study=history20,
         t19_games=live19,

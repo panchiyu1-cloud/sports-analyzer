@@ -67,6 +67,34 @@ def get_pair(block: Row, field: str) -> list[float]:
     return values
 
 
+def _offer21(market: Row, row: Row) -> Row:
+    """Keep the raw offer alongside a DOG lock, never as input to its decision."""
+    try:
+        raw = market["v18"]
+        event_id = raw["id"]
+        if not isinstance(event_id, str) or not event_id.strip() or event_id in ("?", "None"):
+            return {}
+        if raw.get("stale") or market["v14"].get("stale"):
+            return {}
+        if row["phase"] == "A":
+            return {"event_id": event_id}
+        # Only the book of the original +1.5 quote can supply its counterpart.
+        book = row["intl_book"]
+        (offer,) = [o for o in raw["offers"] if o["book"] == book]
+        if book == "?" or any(
+            offer[f"{k}_updated"] not in row["source"][f"{k}_updates"] for k in ("ml", "rl")
+        ):
+            return {}
+        lock = {k: row[k] for k in ("game_pk", "kickoff_utc", "home", "away", "seen", "intl_at")}
+        fields = ("book", "h2h", "lines", "ml_updated", "rl_updated")
+        lock.update(event_id=event_id, offer={k: offer[k] for k in fields})
+        # Detach the raw prices from the mutable card. Invalid decimals must
+        # not spoil the original append.
+        return json.loads(json.dumps(lock, allow_nan=False))
+    except (KeyError, ValueError, TypeError, AttributeError, OverflowError):
+        return {}
+
+
 def observe(card: Row, at: datetime) -> Row | None:
     """One point-in-time observation. A failing TW audit does not erase a valid MLB quote."""
     start = instant(card.get("kickoff_utc"))
@@ -148,6 +176,8 @@ def observe(card: Row, at: datetime) -> Row | None:
             and choice["book"].strip()
         ):
             out.update(intl_price=offer, intl_book=choice["book"])
+    if start.year == 2027 and out["zone"] == "DOG" and (lock := _offer21(mv, out)):
+        out["paired21"] = lock
     if not captured or not same_game(card, meta):
         return skip("缺同場臺彩報價")
     if (
@@ -192,7 +222,9 @@ def append(folder: Path, cards: list[Row], now: datetime) -> None:
 
     def identity(r: Row) -> str:
         return json.dumps(
-            {k: v for k, v in r.items() if k != "seen"}, sort_keys=True, ensure_ascii=False
+            {k: v for k, v in r.items() if k not in ("seen", "paired21")},
+            sort_keys=True,
+            ensure_ascii=False,
         )
 
     known = {identity(r) for r in read_file(path)}
@@ -299,6 +331,12 @@ def decide(events: list[Row], now: datetime) -> Row:
     row.update(target=LABEL[b["zone"]], strong=abs(b["g"]) >= 0.12)
     if "intl_price" in b:
         row.update(intl_price=b["intl_price"], intl_book=b["intl_book"])
+    if isinstance(b.get("paired21"), dict):
+        first_event = a.get("paired21")
+        row["paired21"] = b["paired21"]
+        row["first_event21"] = (
+            first_event.get("event_id") if isinstance(first_event, dict) else None
+        )
     if not full:
         return dict(row, reason="國際兩窗同向，臺彩未完成雙窗")
     x, y = full

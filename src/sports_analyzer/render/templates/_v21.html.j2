@@ -1,0 +1,382 @@
+{% macro seasons21() %}<option value="pooled">2024–26 主樣本</option><option value="2026">2026 主樣本</option><option value="2025">2025</option><option value="2024">2024</option><option value="full">2026 全季</option>{% endmacro %}
+{% macro venues21() %}<option value="both">全部球場</option><option value="away">弱隊作客</option><option value="home">弱隊主場</option>{% endmacro %}
+<style>
+#v21 .nav21{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#v21 .nav21 button{font-weight:650;padding:8px 2px;font-size:.95rem}
+#v21 .lede{max-width:none}
+#v21 .big21{font-size:clamp(1.36rem,3vw,1.85rem);margin:8px 0;letter-spacing:.01em}
+#v21 .lead21{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center}
+#v21 .twin21{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+#v21 .twin21>div{padding:13px;background:#092037;border:1px solid #335778;border-radius:12px}
+#v21 .twin21 span{font-weight:650;font-size:.95rem}
+#v21 .twin21 b{display:block;font-size:clamp(1.46rem,3.3vw,2rem);letter-spacing:-.017em;line-height:1.45}
+#v21 .twin21 .rail{height:7px;margin:8px 0}
+#v21 .ml21{color:var(--aqua)}
+#v21 .rl21{color:#b3caff}
+#v21 .grid21{display:grid;grid-template-columns:1.06fr 1fr 1fr 1fr;gap:6px;text-align:right;align-items:center;padding:8px 0;font-size:.93rem;border-top:1px solid #284661}
+#v21 .grid21 span:first-child{text-align:left}
+#v21 .grid21:first-child{font-size:.82rem;color:var(--dim);border:none}
+#v21 .line h2{flex:1 0 min(155px,100%)}
+#v21 .controls label{display:flex;gap:8px;align-items:center;flex:auto;min-width:0;white-space:nowrap;color:var(--dim)}
+#v21 select{min-width:0;flex:auto;font-size:1rem}
+#v21 .stats b{font-size:1.34rem}
+#v21 .below21{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px;font-size:.93rem;color:#cbdef7}
+#v21 .block21{margin:12px 0}
+#v21 .price21{display:flex;align-items:center;gap:10px;margin:6px 0}
+#v21 .price21 input{flex:1;accent-color:#64e2ca;padding:0;min-width:0}
+#v21 .price21 output{width:53px;font-weight:700;color:var(--aqua);text-align:right}
+#v21 .legend21{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--dim);font-size:.89rem}
+#v21 .legend21 b{color:var(--ink);font-size:1rem}
+#v21 details{overflow-wrap:anywhere}
+#v21 .detail16{margin-top:8px}
+#v21 .band small{margin-top:7px}
+#v21 .tag21{display:inline-block;color:#f5cf87;font-size:.84rem}
+#v21 :is(button,select,input,summary):focus-visible{outline:2px solid var(--aqua)}
+@media(max-width:850px){
+ #v21 .lead21{grid-template-columns:minmax(0,1fr);gap:12px}
+ #v21 .nav21{gap:4px}
+ #v21 .nav21 button{font-size:.86rem}
+ #v21 .controls label{flex-basis:100%;font-size:.91rem}
+ #v21 .band{padding:12px}
+ #v21 .twin21>div{padding:9px}
+ #v21 .twin21 span{font-size:.88rem}
+ #v21 .grid21{gap:3px;font-size:.85rem}
+ #v21 .stats b{font-size:1.19rem}
+}
+@media(max-width:365px){
+ #v21 .nav21 button{font-size:.8rem}
+ #v21 .grid21{font-size:.8rem}
+ #v21 .twin21 small{font-size:.76rem}
+}
+</style>
+<section id="v21" class="f15 lab16 tabpanel active" role="tabpanel">
+ <div class="nav21">
+  <button type="button" aria-controls="back21" aria-pressed="true">同場比較</button>
+  <button type="button" aria-controls="venue21" aria-pressed="false">主客模型</button>
+  <button type="button" aria-controls="factor21" aria-pressed="false">低分牛棚</button>
+  <button type="button" aria-controls="forward21" aria-pressed="false">新季追蹤</button>
+ </div>
+ <div id="back21">
+ {% if t21_study %}
+  <div class="plate board lead21">
+   <div>
+    <div class="line"><span class="eyebrow">MLB　/　原 C 組通過 v2.0 的 138 場</span><span class="chip15 n">研究中</span></div>
+    <h2 class="big21">弱隊改看獨贏，划算嗎？</h2>
+    <div id="headline21" class="twin21"></div>
+    <p class="lede" id="verdict21"></p>
+    <small>受讓 +1.5 多了 25 場只輸一分的命中。獨贏的最大回撤為 9.77 單位，受讓為 4.87 單位。兩種玩法各自每場模擬一單位。</small>
+   </div>
+   <div class="band">
+    <div class="line"><h3>三季同場 ROI</h3><small>同一家業者的收盤價</small></div>
+    <div id="annual21"></div>
+    <div class="below21">
+     <div class="line"><label for="price21"><b>若獨贏賠率降低</b></label><span class="tag21">情境試算</span></div>
+     <div class="price21"><input type="range" min="0" max="5" step=".5" value="0" id="price21"><output id="drop21" for="price21"></output></div>
+     <p id="stress21" aria-live="polite"></p>
+     <small>只調整獨贏十進位賠率，含本金。原 138 場及受讓賠率維持不變。</small>
+    </div>
+   </div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>四個條件逐一比較</h2><button id="save21" type="button">匯出回測 CSV</button></div>
+   <p class="lede">C 組取弱隊受讓、先發修正 FIP 較低且關鍵牛棚負荷較輕的場次。一分敗條件要求模型估計的弱隊恰輸一分機率高於去水盤口推算值。</p>
+   <div class="controls">
+    <label>期間<select id="period21">{{seasons21()}}</select></label>
+    <label>場地<select id="side21">{{venues21()}}</select></label>
+    <label>條件<select id="rule21">
+     <option value="signal20">v2.0 一分敗</option><option value="signal21">v2.1 分主客一分敗</option>
+     <option value="upset21">v2.1 獨贏機率 ≥ 50%</option><option value="priced21">v2.1 預估獨贏 ROI ≥ 3%</option>
+    </select></label>
+   </div>
+   <div class="stats" id="result21" aria-live="polite"></div>
+   <div class="scroll15">
+    <table class="pin15" id="compare21"><thead><tr><th>比較範圍</th><th>獨贏勝場</th><th>勝率</th><th>獨贏 ROI</th><th>受讓命中</th><th>命中率</th><th>受讓 ROI</th><th>獨贏減受讓</th><th>獨贏均價</th><th>受讓均價</th></tr></thead><tbody></tbody></table>
+   </div>
+   <div class="hint16" id="note21"></div>
+   <details class="detail16">
+    <summary>展開檢定、樣本與選場規則</summary>
+    <div id="tests21"></div>
+    <p class="n15">主樣本限 2024 至 2026 年，扣除 2026/7/28 至 8/5 已另行檢視的 26 場。收盤 G ≤ −6 個百分點的 A 組共 2,031 場，47 場缺預測資料，保留 1,984 場。2026 全季包含重疊資料。各期間、各條件都不可相加。</p>
+    <p class="n15 block21">預估獨贏 ROI 等於勝率乘當場獨贏賠率再減一。區間為按官方比賽日分群的單項 95% 估計。同場 ROI 差以逐場配對計算。主樣本各類檢定分別對四個條件作 Holm 校正。每組至少 50 場、30 日、勝敗各 10 場，其餘不推論。</p>
+   </details>
+   <p class="n15">舊賽果曾用於前版研究。收盤價及實際先發未必在 T−10 可知。保留原規則，另以新賽季紀錄檢驗。</p>
+  </div>
+ {% else %}<p class="plate">歷史資料暫無法載入。</p>{% endif %}
+ </div>
+ <div id="venue21" hidden>
+ {% if t21_study %}
+  <div class="plate board">
+   <span class="eyebrow">選場差異　/　原 C 組 418 場</span>
+   <h2 class="big21">通過的 138 場，有 134 場作客</h2>
+   <div class="pair block21">
+    <div class="band" id="mix21"></div>
+    <div class="band"><h3>讓未過組的球季和場地比例相同</h3>
+     <p class="lede" id="matched21"></p>
+     <small>用通過組每年主、客場的比例重新加權未過組。最少的一格只有 10 場。這項比較用來檢查樣本組成的影響，無法證明條件本身有效。</small>
+    </div>
+   </div>
+   <div class="scroll15"><table class="pin15" id="split21"><thead><tr><th>場地</th><th>通過場次</th><th>通過勝率</th><th>未過場次</th><th>未過勝率</th><th>通過獨贏 ROI</th><th>未過獨贏 ROI</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>主客場分開估計，有更準嗎？</h2><button id="saveScores21" type="button">匯出評分 CSV</button></div>
+   <div class="controls">
+    <label>期間<select id="metricPeriod21">{{seasons21()}}</select></label>
+    <label>場地<select id="metricSide21">{{venues21()}}</select></label>
+    <label>母組<select id="metricGroup21"><option value="metrics">A 資料齊全</option><option value="metrics_c">原 C 組</option></select></label>
+    <label>預測<select id="target21"><option value="win">弱隊獨贏</option><option value="loss1">恰輸一分</option><option value="one">任一方一分勝</option><option value="cover">受讓 +1.5</option></select></label>
+   </div>
+   <p class="lede" id="actual21"></p>
+   <div class="scroll15"><table id="scores21" class="pin15"><thead><tr><th>方法</th><th>平均預測</th><th>Brier</th><th>對數損失</th><th>預測減實際</th></tr></thead><tbody></tbody></table></div>
+   <div class="hint16" id="scoreNote21"></div>
+   <p class="n15">Brier 是逐場預測與 0 或 1 賽果之差的平方平均，對數損失會加重過度自信的錯誤。兩者越低越好。現有盤口無法推算任一方一分勝的機率。</p>
+   <details class="detail16"><summary>逐年訓練資料</summary>
+    <div class="scroll15"><table id="fits21"><thead><tr><th>預測年</th><th>訓練至</th><th>主場</th><th>客場</th></tr></thead><tbody></tbody></table></div>
+    <p class="n15">2021–23 起逐年訓練，每季只用先前球季的完整資料。v2.0 以主客場為一個變數。v2.1 各自用一組模型估勝率、敗場中的一分敗率及勝場中的一分勝率，保留同樣的市場起點、預期總分與分差、先發、後援和打線資料。</p>
+   </details>
+  </div>
+ {% else %}<p class="plate">暫無歷史資料。</p>{% endif %}
+ </div>
+ <div id="factor21" hidden>
+ {% if t21_study %}
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">條件交叉檢查　/　2024–26 主樣本</span><span class="chip15 n">探索性</span></div>
+   <h2 class="big21">少失一分，真的能多中幾場？</h2>
+   <p class="lede">依 v1.5 賽前預估的兩隊總分分組。終場總分未參與篩選。下方牛棚檢查使用同一母組，兩項分開比較。</p>
+   <div class="controls"><label>母組<select id="factorGroup21"><option value="C20">原 C 組通過 v2.0 一分敗</option><option value="C">原 C 組</option><option value="A">A 資料齊全</option></select></label></div>
+   <div class="twin21" id="low21"></div>
+   <p class="hint16" id="lowNote21"></p>
+   <div class="scroll15"><table class="pin15" id="lowRows21"><thead><tr><th>預估總分</th><th>受讓命中</th><th>命中率</th><th>受讓 ROI</th><th>一分差率</th><th>一分敗率</th><th>獨贏勝率</th><th>獨贏 ROI</th></tr></thead><tbody></tbody></table></div>
+   <small>下三列只看低於 8.5 分的比賽。小樣本容易受少數賽果影響，暫時只追蹤。</small>
+  </div>
+  <div class="plate">
+   <h2>第七至九局的牛棚守分</h2>
+   <p class="lede">取賽前 60 個日曆日，只計完全由後援投手負責的第七至九局防守半局，雙方各至少 15 個半局。比較弱隊沒有失分的比例是否較高。當場的局數與失分不會進入條件。</p>
+   <div class="scroll15"><table id="relief21" class="pin15"><thead><tr><th>弱隊守分率</th><th>受讓命中</th><th>命中率</th><th>受讓 ROI</th><th>獨贏勝場</th><th>獨贏勝率</th><th>獨贏 ROI</th></tr></thead><tbody></tbody></table></div>
+   <p class="n15" id="reliefNote21"></p>
+  </div>
+ {% else %}<p class="plate">條件檢查暫無資料。</p>{% endif %}
+ </div>
+ <div id="forward21" hidden>
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">2027　/　同場追蹤</span><span class="chip15 n">不更動原規則</span></div>
+   <h2 class="big21">兩個市場，用同一批比賽驗證</h2>
+   <p class="lede">沿用兩輪已鎖定的國際盤及球員資料。後窗的獨贏和受讓必須來自同一業者、相同比賽與同一次讀取。缺價保留原因，只有通過報價檢查且完賽的場次進入配對損益。</p>
+   <div id="watch21"></div>
+   <div class="modes"><a href="#v20" data-open15="v20">一分差追蹤</a><a href="#v17" data-open15="v17">賽後診斷</a></div>
+  </div>
+  <div class="plate"><div class="line"><h2>逐場預測與核對</h2><button id="saveLive21" type="button">匯出逐場 CSV</button></div><div id="log21"></div></div>
+ </div>
+ {{credit()}}
+</section>
+<script>
+(()=>{
+ 'use strict';
+ const archive={{ t21_study|tojson }},periods=archive.periods,relief={{ t21_relief|tojson }},live={{ t21_games|tojson }};
+ const el=id=>document.getElementById(id),val=id=>el(id).value,put=(id,v)=>el(id).textContent=v;
+ function add(n,tag,text,cls){
+   const obj=document.createElement(tag);if(cls)obj.className=cls;
+   if(text!=null)obj.textContent=text;n.appendChild(obj);return obj;
+ }
+ const ok=Number.isFinite, num=(x,d=2)=>ok(x)?x.toFixed(d):'—',signed=(x,d=2)=>ok(x)?(x>0?'+':'')+num(x,d):'—';
+ const pct=x=>ok(x)?num(x*100)+'%':'—',roi=x=>ok(x)?signed(x*100)+'%':'—',pp=x=>ok(x)?signed(x*100)+' 個百分點':'—';
+ const rate=(a,b)=>b?a+' / '+b:'—',tone=x=>!ok(x)||!x?'':x>0?'up':'down';
+ const spans={pooled:'2024–26 主樣本',2024:'2024',2025:'2025',2026:'2026 主樣本',full:'2026 全季'};
+ const venues={home:'弱隊主場',away:'弱隊客場',both:'全部'};
+ const names={signal20:'v2.0 一分敗',signal21:'v2.1 一分敗',upset21:'獨贏機率 ≥ 50%',priced21:'預估獨贏 ROI ≥ 3%'};
+ const years=['2024','2025','2026'];
+ const buttons=[...document.querySelectorAll('#v21 .nav21 button')];
+ buttons.forEach(b=>b.onclick=()=>buttons.forEach(k=>{
+   el(k.getAttribute('aria-controls')).hidden=k!==b;k.setAttribute('aria-pressed',String(k===b));
+ }));
+ function save(key,rows){
+   function col(x){
+     let s=String(x??'').trim();
+     if(/^[=+@-]/.test(s)&&!/^[-+]\d+(\.\d+)?$/.test(s))s="'"+s;
+     return '"'+s.replaceAll('"','""')+'"';
+   }
+   const csv=rows.map(r=>r.map(col).join(',')).join('\r\n');
+   const a=document.createElement('a');a.download='T10_v21_'+key+'.csv';
+   a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ }
+ function table(id,rows){
+   const t=el(id).tBodies[0];t.replaceChildren();
+   for(const cells of rows){
+     const line=add(t,'tr');cells.forEach(x=>add(line,'td',x??'—'));
+   }
+ }
+ function grid(node,values){
+   const row=add(node,'div',null,'grid21');values.forEach(x=>add(row,'span',x));
+ }
+ function facts(node,items){
+   node.replaceChildren();
+   items.forEach(([name,v,c])=>{const box=add(node,'div');add(box,'small',name);add(box,'b',v,c)});
+ }
+ function bar(node,v,kind){
+   const rail=add(node,'div',null,'rail'),fill=add(rail,'i');
+   rail.setAttribute('aria-hidden','true');
+   fill.style.width=v*100+'%';fill.style.background=kind==='ml21'?'#62decb':'#a7bdf4';
+ }
+ function key(node,title,main,caption,footer,cls,prob){
+   const block=add(node,'div');add(block,'span',title);
+   add(block,'b',main,cls);add(block,'small',caption);bar(block,prob,cls);
+   add(block,'span',footer);
+ }
+ const get=(year='pooled',side='both',rule='signal20')=>periods[year][side].rows.find(r=>r.rule===rule);
+ const ci=(t,fmt)=>t.ci?t.ci.map(fmt).join(' 至 '):'—';
+ function headline(){
+   const r=get(),y=r.yes,h=el('headline21');
+   key(h,'弱隊獨贏 ROI',roi(y.ml_roi),rate(y.ml_wins,y.n)+' 勝','勝率 '+pct(y.ml_hit),'ml21',y.ml_hit);
+   key(h,'受讓 +1.5 ROI',roi(y.roi),rate(y.wins,y.n)+' 命中','命中率 '+pct(y.hit),'rl21',y.hit);
+   put('verdict21','獨贏報酬多 '+num(y.paired*100)+' 個百分點，差距的 95% 區間為 '+ci(r.paired_test,roi)+'。目前保留受讓，另追蹤獨贏。');
+   const annual=el('annual21');grid(annual,['球季','場次','獨贏','受讓']);
+   years.forEach(k=>{const s=get(k).yes;grid(annual,[k,s.n,roi(s.ml_roi),roi(s.roi)])});
+   const slider=el('price21');
+   slider.oninput=()=>{
+     const drop=Number(slider.value),ret=(1+y.ml_roi)*(1-drop/100)-1;
+     put('drop21',num(drop,1)+'%');
+     put('stress21','獨贏 ROI '+roi(ret)+'，'+(ret>=y.roi?'高於':'低於')+'受讓 '+num(Math.abs(ret-y.roi)*100)+' 個百分點。');
+   };
+   slider.oninput();
+ }
+ function compare(){
+   const k=val('period21'),side=val('side21'),rule=val('rule21'),p=periods[k][side],r=get(k,side,rule),y=r.yes;
+   facts(el('result21'),[['通過 / 原 C',rate(y.n,p.base.C.n)],['獨贏淨損益',signed(y.ml_net),tone(y.ml_net)],['最大回撤',ok(y.ml_dd)?num(y.ml_dd)+' 單位':'—'],['獨贏最長連敗',y.ml_streak??'—']]);
+   const entries=[['通過',y],['未過',r.no],['原 C 組',p.base.C],['A 資料齊全',p.base.A]];
+   table('compare21',entries.map(([label,s])=>[label,rate(s.ml_wins,s.n),pct(s.ml_hit),roi(s.ml_roi),rate(s.wins,s.n),pct(s.hit),roi(s.roi),roi(s.paired),num(s.ml_price,3),num(s.price,3)]));
+   const note=!y.n?'此條件沒有通過場次，無法估算報酬。':r.ml_test.ci?'通過組獨贏 ROI 的 95% 區間為 '+ci(r.ml_test,roi)+'。同場獨贏減受讓為 '+pp(r.paired_test.value)+'，區間 '+ci(r.paired_test,roi)+'。':'此分組為描述性結果。'+(y.n<30?'樣本僅 '+y.n+' 場。':'')+'三季、全部球場合計才做檢定。';
+   put('note21',note);
+   const box=el('tests21');box.replaceChildren();
+   for(const [text,t] of [['通過組獨贏 ROI 對零',r.ml_test],['同場獨贏減受讓',r.paired_test],['通過減未過的獨贏勝率',r.hit_gap],['通過減未過的獨贏 ROI',r.roi_gap]]){
+     if(t.ci)add(box,'p',text+'　'+roi(t.value)+'（'+ci(t,roi)+'）　校正後 p = '+num(t.holm,3),'lede');
+   }
+ }
+ function composition(){
+   const r=get(),a=get('pooled','away');
+   for(const [label,item,p,cls] of [['通過組',r.yes,a.yes,'ml21'],['未過組',r.no,a.no,'rl21']]){
+     const n=el('mix21'),row=add(n,'div',null,'legend21');
+     add(row,'b',label+'作客');add(row,'span',rate(p.n,item.n)+'　'+pct(p.n/item.n));bar(n,p.n/item.n,cls);
+   }
+   add(el('mix21'),'small','主場通過的 4 場全部來自 2025 年。兩組的主客比例不同，合計差距也會受影響。');
+   table('split21',['away','home','both'].map(s=>{
+     const {yes:y,no:n}=get('pooled',s);
+     return [venues[s],y.n,pct(y.ml_hit),n.n,pct(n.ml_hit),roi(y.ml_roi),roi(n.ml_roi)];
+   }));
+   let weighted=0,hit=0;
+   for(const k of years)for(const side of ['home','away']){
+     const {yes:y,no:n}=get(k,side);if(!y.n)continue;
+     weighted+=y.n*n.ml_roi/r.yes.n;hit+=y.n*n.ml_hit/r.yes.n;
+   }
+   put('matched21','未過組獨贏 ROI 從 '+roi(r.no.ml_roi)+' 變為 '+roi(weighted)+'，與通過組的差距縮至 '+num(100*(r.yes.ml_roi-weighted))+' 個百分點。調整後勝率分別為 '+pct(hit)+' 與 '+pct(r.yes.ml_hit)+'。');
+ }
+ const alias=key=>key.endsWith('21')?'v2.1 分主客':key.startsWith('market_')?'去水盤口':key.startsWith('mc_')?'原模擬':'v2.0 合併';
+ function scores(){
+   const target=val('target21');
+   const m=periods[val('metricPeriod21')][val('metricSide21')][val('metricGroup21')][target];
+   if(!m){put('actual21','無共同樣本');table('scores21',[]);put('scoreNote21','');return}
+   const ours=m.models[target+'21'];
+   put('actual21','實際發生 '+rate(m.hits,m.n)+' 場（'+pct(m.actual)+'）。以下各方法使用相同比賽。');
+   table('scores21',Object.entries(m.models).map(([k,v])=>[alias(k),pct(v.mean),num(v.brier,6),num(v.logloss,5),pp(v.mean-m.actual)]));
+   put('scoreNote21','分主客模型的 Brier 減 v2.0 為 '+signed(ours.delta,6)+'。'+(ours.ci?'單項 95% 區間為 '+ci(ours,x=>signed(x,6))+'。'+(ours.ci[0]<=0&&ours.ci[1]>=0?'尚未看出明確差距。':''):''));
+ }
+ function factors(){
+   const g=val('factorGroup21'),low=k=>periods[k].both.low[g], d=low('pooled');
+   const node=el('low21');node.replaceChildren();
+   for(const [label,s,cls] of [['低於 8.5 分',d.yes,'ml21'],['至少 8.5 分',d.no,'rl21']]){
+     key(node,label,pct(s.hit),rate(s.wins,s.n)+' 受讓命中','ROI '+roi(s.roi),cls,s.hit);
+   }
+   put('lowNote21','兩組直接勝率相差 '+pp(d.yes.ml_hit-d.no.ml_hit)+'，恰輸一分比例相差 '+pp(d.yes.loss1/d.yes.n-d.no.loss1/d.no.n)+'。'+(g==='C20'?'低分組 64 場有 63 場作客。兩組受讓 ROI 差的單項 95% 區間為 −6.21 至 +37.46 個百分點，仍包含零。':''));
+   const entries=[['低於 8.5',d.yes],['至少 8.5',d.no],...years.map(y=>[y+' 低分',low(y).yes])];
+   table('lowRows21',entries.map(([name,s])=>[name,rate(s.wins,s.n),pct(s.hit),roi(s.roi),pct(s.one/s.n),pct(s.loss1/s.n),pct(s.ml_hit),roi(s.ml_roi)]));
+   const block=relief?.[g];table('relief21',[]);
+   if(!block){put('reliefNote21','此組暫無可核對的牛棚資料。');return}
+   table('relief21',[['較高',block.yes],['相同或較低',block.no],['資料不足',block.missing]].map(([name,s])=>[name,rate(s.wins,s.n),pct(s.hit),roi(s.roi),rate(s.ml_wins,s.ml_n),pct(s.ml_hit),roi(s.ml_roi)]));
+   put('reliefNote21','原組共 '+block.base.n+' 場，'+block.missing.n+' 場資料不足。後援守分率較高組的受讓 ROI 減去其餘可比較組為 '+pp(block.yes.roi-block.no.roi)+'。這項歷史檢查未用來修改正式門檻。');
+ }
+ if(periods){
+   headline();compare();composition();scores();factors();
+   table('fits21',archive.fits.map(f=>[f.year,f.through,f.home,f.away]));
+   for(const id of ['period21','side21','rule21'])el(id).onchange=compare;
+   for(const id of ['metricPeriod21','metricSide21','metricGroup21','target21'])el(id).onchange=scores;
+   el('factorGroup21').onchange=factors;
+   el('save21').onclick=()=>{
+     const rows=[['期間','場地','條件','組別','場次','獨贏勝場','勝率','獨贏ROI','受讓命中','命中率','受讓ROI','獨贏減受讓','獨贏均價','受讓均價','獨贏淨損益','最大回撤','最長連敗','配對下限','配對上限','校正p']];
+     for(const [k,p] of Object.entries(periods))for(const [side,q] of Object.entries(p))for(const r of q.rows){
+       for(const [label,s] of [['原 C',q.base.C],['通過',r.yes],['未過',r.no]]){
+         const t=label==='通過'?r.paired_test:{};
+         rows.push([spans[k],venues[side],names[r.rule],label,s.n,s.ml_wins,s.ml_hit,s.ml_roi,s.wins,s.hit,s.roi,s.paired,s.ml_price,s.price,s.ml_net,s.ml_dd,s.ml_streak,...(t.ci||[null,null]),t.holm]);
+       }
+     }
+     save('comparison',rows);
+   };
+   el('saveScores21').onclick=()=>{
+     const rows=[['期間','場地','組別','預測目標','方法','場數','實際比例','平均預測','Brier','對數損失','Brier減v2.0','下限','上限']];
+     for(const [k,p] of Object.entries(periods))for(const [side,q] of Object.entries(p))for(const [g,m] of [['A',q.metrics],['C',q.metrics_c]]){
+       for(const [target,item] of Object.entries(m))if(item)for(const [method,s] of Object.entries(item.models)){
+         rows.push([spans[k],venues[side],g,target,alias(method),item.n,item.actual,s.mean,s.brier,s.logloss,s.delta,...(s.ci||[null,null])]);
+       }
+     }
+     save('scores',rows);
+   };
+ }
+ const pairOK=r=>ok(r.ml_price)&&r.ml_price>1&&ok(r.intl_price)&&r.intl_price>1;
+ const win=r=>['win1','win2'].includes(r.actual20);
+ const settled=r=>['win1','win2','loss1','loss2'].includes(r.actual20);
+ const pl=(r,ml)=>pairOK(r)&&settled(r)?(ml?Number(win(r))*r.ml_price:r.actual20==='loss2'?0:r.intl_price)-1:null;
+ const edge=r=>pairOK(r)&&r.ready21?r.forecast21.win*r.ml_price-1:null;
+ const denom=(rows,f)=>rows.length?rows.reduce((sum,r)=>sum+f(r),0)/rows.length:null;
+ const tally=r=>({win2:'贏兩分以上',win1:'贏一分',loss1:'輸一分',loss2:'輸兩分以上'})[r.actual20]||'待結算';
+ const status=r=>!pairOK(r)?'缺配對':r.ml_fresh?'後窗新價':'沿用現價';
+ const flags=r=>{
+   const f=r.forecast21;
+   return {signal20:r.signal20,signal21:r.ready21?f.loss1>f.market_loss1:null,
+           upset21:r.ready21?f.win>=.50:null,priced21:ok(edge(r))?edge(r)>=.03:null,
+           low:r.ready21&&r.signal20!=null?r.signal20&&f.total<8.5:null};
+ };
+ const watch=el('watch21'),log=el('log21');
+ if(!live.length){
+   add(watch,'p','等待 2027 年第一場兩輪同向的弱隊受讓紀錄。','hint16');
+   add(log,'p','有紀錄後可查看弱隊勝率、兩種報價、預估總分及終場損益。','lede');
+ }else{
+   const ready=live.filter(r=>r.ready21),priced=ready.filter(pairOK),done=priced.filter(settled);
+   facts(add(watch,'div',null,'stats'),[['預測 / A 組',rate(ready.length,live.length)],['配對報價',priced.length],['後窗新價',priced.filter(r=>r.ml_fresh).length],['配對已結算',done.length]]);
+   const c=ready.filter(r=>r.C===true), entries=[['原 C 組',c]];
+   for(const [key,label] of Object.entries({...names,low:'v2.0 且低分'})){
+     entries.push([label,c.filter(r=>flags(r)[key]===true)],[label+' 未過',c.filter(r=>flags(r)[key]===false&&(key!=='low'||r.signal20))]);
+   }
+   const t=add(add(watch,'div',null,'scroll15'),'table',null,'pin15');
+   t.id='pairs21';const head=add(add(t,'thead'),'tr');
+   ['C 組內條件','場次','配對結算','獨贏勝率','獨贏 ROI','受讓命中率','受讓 ROI','獨贏減受讓','獨贏 Brier'].forEach(h=>add(head,'th',h));add(t,'tbody');
+   table(t.id,entries.map(([name,rows])=>{
+     const paired=rows.filter(r=>pairOK(r)&&settled(r));
+     return [name,rows.length,paired.length,pct(denom(paired,r=>Number(win(r)))),roi(denom(paired,r=>pl(r,true))),
+       pct(denom(paired,r=>Number(r.actual20!=='loss2'))),roi(denom(paired,r=>pl(r,false))),
+       roi(denom(paired,r=>pl(r,true)-pl(r,false))),num(denom(paired,r=>(r.forecast21.win-Number(win(r)))**2),5)];
+   }));
+   add(watch,'small','每場各模擬一單位。盈虧與預測評分均限配對已結算場次。低分對照限原 C 組通過 v2.0 且預估總分至少 8.5。沿用現價表示本次讀取有效，但至少一盤在後窗之前已報價。');
+   for(const r of live){
+     const node=add(log,'details',null,'detail16'),f=r.forecast21;
+     add(node,'summary',[r.local||r.kickoff_utc,r.away+' @ '+r.home,r.team,r.ready21?'勝率 '+pct(f.win):'無預測',status(r),tally(r)].join('　'));
+     if(r.ready21){
+       facts(add(node,'div',null,'stats'),[['預估總分',num(f.total)],['預測獨贏',pct(f.win)],['受讓機率',pct(f.cover)],['預估獨贏 ROI',roi(edge(r))]]);
+       const pass=Object.entries({...names,low:'v2.0 且低分'}).filter(([k])=>flags(r)[k]===true).map(([,name])=>name);
+       add(node,'p',r.C===true?'C 組通過。'+(pass.length?'符合 '+pass.join('、'):'未符合額外條件'):'未通過 C 組。','lede');
+       add(node,'p','獨贏去水機率 '+pct(f.market_win)+'，模型與盤口差 '+pp(f.win-f.market_win)+'。預測一分敗 '+pct(f.loss1)+'。','n15');
+     }else add(node,'p',r.why21,'warm');
+     if(pairOK(r)){
+       add(node,'p',r.intl_book+'　獨贏 '+num(r.ml_price,3)+'　受讓 '+num(r.intl_price,3)+'　·　客主比分 '+(r.score||'—'),'lede');
+       add(node,'p','獨贏淨損益 '+signed(pl(r,true))+'　受讓淨損益 '+signed(pl(r,false))+'　·　讀取 '+r.intl_at,'n15');
+     }else add(node,'p',r.ml_why||'缺同一業者配對賠率','warm');
+   }
+ }
+ el('saveLive21').disabled=!live.length;
+ el('saveLive21').onclick=()=>{
+   const rows=[['場號','開賽 UTC','客隊','主隊','弱隊','C組','前窗','後窗','業者','報價狀態','獨贏更新','受讓更新','獨贏價格','受讓價格','缺價原因','預測原因','總分','預測獨贏','市場獨贏','預測受讓','預測一分敗','預估獨贏ROI','v2.0一分敗','v2.1一分敗','獨贏至少五成','預估報酬達3%','v2.0且低分','客主比分','結果','獨贏損益','受讓損益']];
+   for(const r of live){
+     const f=r.forecast21||{};
+     rows.push([r.game_pk,r.kickoff_utc,r.away,r.home,r.team,r.C,r.first_at,r.intl_at,r.intl_book,status(r),r.ml_updated,r.rl_updated,r.ml_price,r.intl_price,r.ml_why,r.why21,f.total,f.win,f.market_win,f.cover,f.loss1,edge(r),...Object.values(flags(r)),r.score,tally(r),pl(r,true),pl(r,false)]);
+   }
+   save('2027',rows);
+ };
+})();
+</script>

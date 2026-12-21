@@ -92,12 +92,22 @@ def coefficients(z, y, offset):
     return result.x.tolist()
 
 
-def fit(x, year):
+def fit(x, year, *, side=None):
     d = x[(x.year < year) & x.eligible20]
+    if side is not None:
+        if side not in ("home", "away"):
+            raise ValueError("Invalid venue")
+        d = d[d.side == side]
     if year not in range(2024, 2028) or len(d) < 100 or not d.year.max() == year - 1:
         raise ValueError("No valid previous-season history")
     mat = np.asarray([model.features(row) for row in d.to_dict("records")])
     mu, sd = mat.mean(axis=0), mat.std(axis=0)
+    if side is not None:
+        # v2.1 uses one fit per venue. The constant flag centers to zero, so
+        # its contribution is identically zero without changing v2.0 inputs.
+        if sd[0] != 0 or mu[0] != int(side == "home"):
+            raise ValueError("Incorrect venue in training data")
+        sd[0] = 1
     if not np.isfinite(mat).all() or np.any(sd <= 0):
         raise ValueError("Invalid or constant features")
     z = np.column_stack([np.ones(len(d)), np.clip((mat - mu) / sd, -4, 4)])
