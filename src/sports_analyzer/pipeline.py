@@ -48,6 +48,7 @@ from .analysis import (
     t10_v19,
     t10_v20,
     t10_v21,
+    t10_v22,
 )
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
@@ -1471,7 +1472,36 @@ def render_latest() -> Path:
         live21 = t10_v21.dashboard(live20, v14.get("rows", []), t15, model21)
     except Exception:
         log.exception("T-10 v2.1 paired quotes unavailable. Retaining earlier versions.")
+    history22, endings22, live22 = {}, {}, []
+    try:
+        archive = DATA_DIR / "mlb22_study.json"
+        if archive.is_file():
+            history22 = json.loads(archive.read_text(encoding="utf8"))
+            if (
+                history22.get("version") != "2.2.0"
+                or not history22.get("cross")
+                or not history22.get("mlb")
+            ):
+                raise ValueError("Unexpected v2.2 archive")
+    except (OSError, ValueError, AttributeError):
+        log.exception("T-10 v2.2 replay unavailable")
+        history22 = {}
+    try:
+        endings = DATA_DIR / "mlb22_endings.json"
+        if endings.is_file():
+            endings22 = json.loads(endings.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        log.exception("T-10 v2.2 historical endings unavailable")
+    try:
+        params = DATA_DIR / "mlb22_model.json"
+        model22 = json.loads(params.read_text(encoding="utf8")) if params.is_file() else {}
+        live22 = t10_v22.dashboard(live21, t15, model22)
+    except Exception:
+        log.exception("T-10 v2.2 low totals unavailable. Retaining earlier versions.")
     site = Site(
+        t22_study=history22,
+        t22_endings=endings22,
+        t22_games=live22,
         t21_study=history21,
         t21_relief=relief21,
         t21_games=live21,
