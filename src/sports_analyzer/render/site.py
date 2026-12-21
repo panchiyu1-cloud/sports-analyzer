@@ -124,6 +124,8 @@ class Site:
     t25_study: dict[str, Any] = field(default_factory=dict)
     t26_study: dict[str, Any] = field(default_factory=dict)
     t27_study: dict[str, Any] = field(default_factory=dict)
+    t28_study: dict[str, Any] = field(default_factory=dict)
+    t28_live: dict[str, Any] = field(default_factory=dict)
     t27_live: dict[str, Any] = field(default_factory=dict)
     t26_live: dict[str, Any] = field(default_factory=dict)
     t24_models: dict[str, Any] = field(default_factory=dict)
@@ -935,6 +937,8 @@ def t10_page(site: Site, by_match: Mapping[tuple[str, str], list]) -> dict[str, 
         "t25_study": site.t25_study,
         "t26_study": site.t26_study,
         "t27_study": site.t27_study,
+        "t28_study": site.t28_study,
+        "t28_live": site.t28_live,
         "t27_live": site.t27_live,
         "t26_live": site.t26_live,
         "t24_models": site.t24_models,

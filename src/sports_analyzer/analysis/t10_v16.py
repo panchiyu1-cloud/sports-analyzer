@@ -165,7 +165,59 @@ def _worked_both(record):
         return None
 
 
-def _paired(base, player, records):
+def _platoon28(a, b, player):
+    """Require both prior-day splits and confirmed opposing hands. Return B only."""
+    try:
+        season = player["season28"]
+        sides = ("home", "away")
+        if (
+            a["v15_seen"] != season["first_seen"]
+            or a["intl_at"] != season["first_at"]
+            or b["as_of"] != season["as_of"]
+            or tuple(map(tuple, b["identities"])) != season["identities"]
+            or b["team_ids"] != [season[s]["team_id"] for s in sides]
+        ):
+            return {}
+        out = dict(
+            as_of=b["as_of"],
+            first_seen=a["v15_seen"],
+            seen=b["v15_seen"],
+            observed_a=a["seen"],
+            observed_b=b["seen"],
+        )
+        for r in (a, b):
+            x = r["inputs"]
+            if (
+                x["as_of"] != b["as_of"]
+                or x["split_through"] != b["as_of"]
+                or type(x["split_first_year"]) is not int
+                or x["split_first_year"] != 2025
+            ):
+                return {}
+            for side, opp in (("home", "away"), ("away", "home")):
+                hand = x[opp + "_sp_hand"]
+                pa = x[side + "_pa_by_slot"]
+                n = x[side + "_split_n"]
+                split, long = (baseball16.number(x[side + k]) for k in ("_split_ops", "_long_ops"))
+                if (
+                    hand not in ("L", "R")
+                    or hand != a["inputs"][opp + "_sp_hand"]
+                    or len(pa) != 9
+                    or any(type(p) is not int or p < 0 for p in pa)
+                    or type(n) is not int
+                    or n < 7
+                    or n != sum(p >= 30 for p in pa)
+                    or x[side + "_split_pa"] != sum(pa)
+                    or not (0 < split < 5 and 0 < long < 5)
+                ):
+                    return {}
+                out[side] = dict(split_ops=split, long_ops=long, opp_hand=hand)
+        return out
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError):
+        return {}
+
+
+def _paired(base, player, records, duplicates=()):
     keys = [(players._key(base), p, base[k]) for p, k in (("A", "first_at"), ("B", "intl_at"))]
     a, b = (records.get(k) for k in keys)
     if not a or not b:
@@ -203,6 +255,8 @@ def _paired(base, player, records):
             out[name] = None
     if out["E"] is not None:
         out["prob"] = b["flags"]["prob"]
+    if start.year == 2027 and base["zone"] == "DOG" and not any(k in duplicates for k in keys):
+        out["platoon28"] = _platoon28(a, b, player)
     if start.year == 2027 and base["fav"] == "home" and base["zone"] == "DOG":
         if type(a.get("c")) in (int, float) and 0 < a["c"] < 1:
             out["q_first26"] = 1 - a["c"]
@@ -213,8 +267,12 @@ def _paired(base, player, records):
 
 def dashboard(folder: Path, v14: Row, v15: list[Row], now: datetime) -> list[Row]:
     records = {}
+    duplicates = set()
     for row in _load(folder, now):
-        records.setdefault((players._key(row), row["phase"], row["intl_at"]), row)
+        key = (players._key(row), row["phase"], row["intl_at"])
+        if key in records:
+            duplicates.add(key)
+        records.setdefault(key, row)
     models = {players._key(r): r for r in v15}
     out = []
     for base in v14["rows"]:
@@ -258,7 +316,7 @@ def dashboard(folder: Path, v14: Row, v15: list[Row], now: datetime) -> list[Row
         else:
             row["B"] = all(v[k] for k in ("sp", "pen", "bat", "mc"))
             row["mc_prob"] = v["prob"]
-            extra, why = _paired(base, v, records)
+            extra, why = _paired(base, v, records, duplicates)
             row.update(extra, reasons=why)
         out.append(row)
     return out

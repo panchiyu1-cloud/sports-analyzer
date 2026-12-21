@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -137,6 +138,58 @@ def _names(r: Row) -> tuple:
     )
 
 
+def _season28(a: Row, b: Row, events: list[Row]) -> Row:
+    """Split the already locked lineup OPS into its two components for v2.8 only."""
+    try:
+        start = _key(b)[1]
+        age = (start.date() - date.fromisoformat(b["as_of"])).days
+        if a["as_of"] != b["as_of"] or age not in (1, 2):
+            return {}
+        for r in (a, b):
+            if sum(e["phase"] == r["phase"] and e["intl_at"] == r["intl_at"] for e in events) != 1:
+                return {}
+            seen = price.instant(r["seen"])
+            fetched = price.instant(r["observed_at"])
+            if not (
+                price.instant(r["feed_at"]) <= fetched
+                and price.instant(r["intl_at"]) <= fetched <= seen < start
+                and price.window((start - seen).total_seconds()) == r["phase"]
+            ):
+                return {}
+        ids = _names(b)
+        if any(type(i) is not int or i <= 0 for team in ids for i in team):
+            return {}
+        if set(ids[0]) & set(ids[1]):
+            return {}
+        out = dict(identities=ids, first_seen=a["seen"], first_at=a["intl_at"], as_of=b["as_of"])
+        for side in ("home", "away"):
+            club = b["inputs"][side]
+            ops = bb.team(club)["ops"]
+            team_id = club["team_id"]
+            if (
+                type(team_id) is not int
+                or team_id <= 0
+                or a["inputs"][side]["team_id"] != team_id
+                or ops != b["model"][side]["ops"]
+            ):
+                return {}
+            obp = (
+                math.fsum(
+                    (1.12 - i * 0.03)
+                    * (h["h"] + h["bb"] + h["hbp"] + 32)
+                    / (h["ab"] + h["bb"] + h["hbp"] + h["sf"] + 100)
+                    for i, h in enumerate(club["lineup"])
+                )
+                / 9
+            )
+            out[side] = dict(obp=obp, slg=ops - obp, team_id=team_id)
+        if out["home"]["team_id"] == out["away"]["team_id"]:
+            return {}
+        return out
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError):
+        return {}
+
+
 def combine(base: Row, events: list[Row]) -> Row:
     """Link by MLB ID, exact schedule and the two original locked quote timestamps."""
     events = sorted(events, key=lambda r: price.instant(r["seen"]))
@@ -174,6 +227,8 @@ def combine(base: Row, events: list[Row]) -> Row:
     fair = base["p"] if zone == "FAV" else 1 - base["c"]
     row.update(locked=True, side=side, fair=fair, target=base["target"], eligible=base["eligible"])
     row.update(bb.signals(b["model"], side, zone, fair))
+    if zone == "DOG" and (start := _key(b)[1]) and start.year == 2027:
+        row["season28"] = _season28(a, b, events)
     for k in ("price", "hit", "net"):
         if k in base and (k != "net" or base["eligible"]):
             row[k] = base[k]
