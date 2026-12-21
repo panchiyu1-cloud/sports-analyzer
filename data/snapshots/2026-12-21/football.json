@@ -1,0 +1,1199 @@
+{
+ "generated_at": "2026-12-21T05:28:38+00:00",
+ "date": "2026-12-21",
+ "credits_remaining": 175,
+ "odds_markets": [
+  "h2h",
+  "totals"
+ ],
+ "competitions": [
+  {
+   "code": "PL",
+   "name": "英超",
+   "model": {
+    "n_matches": 919,
+    "n_teams": 25,
+    "home_advantage": 0.196,
+    "rho": -0.117,
+    "as_of": "2026-12-21"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "PL",
+     "competition_name": "英超",
+     "match_id": 560701,
+     "kickoff_utc": "2026-12-21T20:00:00+00:00",
+     "kickoff_local": "12/22 (週二) 04:00",
+     "matchday": 16,
+     "home": "Chelsea FC",
+     "away": "Aston Villa FC",
+     "home_key": "chelsea",
+     "away_key": "aston villa",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 919,
+      "home_matches": 91,
+      "away_matches": 91,
+      "n_teams": 25,
+      "lambda_home": 2.24,
+      "mu_away": 1.96,
+      "p_home": 0.4459,
+      "p_draw": 0.2151,
+      "p_away": 0.339,
+      "over25": 0.7902,
+      "most_likely": "2-1（7%）",
+      "home_attack_rank": 2,
+      "home_defence_rank": 17,
+      "away_attack_rank": 4,
+      "away_defence_rank": 16,
+      "home_advantage": 0.196
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 9,
+       "played": 15,
+       "won": 7,
+       "drawn": 2,
+       "lost": 6,
+       "gf": 30,
+       "ga": 27,
+       "points": 23
+      },
+      "away": {
+       "position": 11,
+       "played": 15,
+       "won": 5,
+       "drawn": 7,
+       "lost": 3,
+       "gf": 27,
+       "ga": 23,
+       "points": 22
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-03-04",
+       "home": "aston villa",
+       "away": "chelsea",
+       "score": "1-4"
+      },
+      {
+       "date": "2025-12-27",
+       "home": "chelsea",
+       "away": "aston villa",
+       "score": "1-2"
+      },
+      {
+       "date": "2025-02-22",
+       "home": "aston villa",
+       "away": "chelsea",
+       "score": "2-1"
+      },
+      {
+       "date": "2024-12-01",
+       "home": "chelsea",
+       "away": "aston villa",
+       "score": "3-0"
+      }
+     ],
+     "market": {
+      "books": 25,
+      "h2h": {
+       "home": {
+        "fair": 0.4676,
+        "fair_odds": 2.14,
+        "best": 2.16,
+        "book": "betfair_ex_eu"
+       },
+       "draw": {
+        "fair": 0.248,
+        "fair_odds": 4.03,
+        "best": 3.96,
+        "book": "onexbet"
+       },
+       "away": {
+        "fair": 0.2844,
+        "fair_odds": 3.52,
+        "best": 3.5,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-21T05:28+00:00"
+      },
+      "totals": {
+       "line": 3.5,
+       "over": {
+        "fair": 0.4038,
+        "fair_odds": 2.48,
+        "best": 2.36,
+        "book": "onexbet"
+       },
+       "under": {
+        "fair": 0.5962,
+        "fair_odds": 1.68,
+        "best": 1.69,
+        "book": "onexbet"
+       },
+       "odds_at": "2026-12-21T05:28+00:00"
+      },
+      "spread": null
+     },
+     "edges": {
+      "home": -0.0217,
+      "draw": -0.0329,
+      "away": 0.0546,
+      "over": 0.2014,
+      "under": -0.2014
+     },
+     "recommendation": {
+      "market": "大小",
+      "selection_key": "over",
+      "selection": "大分 3.5",
+      "line": 3.5,
+      "model_p": 0.6052,
+      "market_p": 0.4038,
+      "price": 2.36,
+      "book": "onexbet",
+      "edge": 0.2014,
+      "ev": 0.4284,
+      "kelly": 0.0787,
+      "confidence": "高"
+     },
+     "notes": [],
+     "tw": {
+      "game_no": "1185",
+      "home_zh": "切爾西",
+      "away_zh": "阿斯頓維拉",
+      "captured_at": "2026-12-21T08:00+08:00",
+      "fair_at": "2026-12-21T13:28+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.85,
+        "fair_odds": 2.14,
+        "fair_prob": 0.4676,
+        "ev": -0.1349
+       },
+       "draw": {
+        "price": 3.2,
+        "fair_odds": 4.03,
+        "fair_prob": 0.248,
+        "ev": -0.2064
+       },
+       "away": {
+        "price": 2.85,
+        "fair_odds": 3.52,
+        "fair_prob": 0.2844,
+        "ev": -0.1895
+       }
+      },
+      "totals": {
+       "line": 3.5,
+       "over": {
+        "price": 2.0,
+        "fair_odds": 2.48,
+        "fair_prob": 0.4038,
+        "ev": -0.1924
+       },
+       "under": {
+        "price": 1.48,
+        "fair_odds": 1.68,
+        "fair_prob": 0.5962,
+        "ev": -0.1176
+       }
+      },
+      "spread": null,
+      "values": [],
+      "id": "3515561.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "[總分]大小 4.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "切爾西 大小 1.5": 1,
+       "阿斯頓維拉 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1,
+       "totals": 1
+      },
+      "derived": [
+       {
+        "market": "[總分]大小 4.5",
+        "selection_key": "under",
+        "selection": "小 4.5",
+        "line": 4.5,
+        "tw_price": 1.18,
+        "fair_odds": 1.26,
+        "fair_prob": 0.7917,
+        "ev": -0.0658,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_away",
+        "selection": "讓分2:0 客（阿斯頓維拉）",
+        "line": -2.0,
+        "tw_price": 1.21,
+        "fair_odds": 1.3,
+        "fair_prob": 0.7705,
+        "ev": -0.0677,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:1 主（切爾西）",
+        "line": 1.0,
+        "tw_price": 1.26,
+        "fair_odds": 1.4,
+        "fair_prob": 0.7156,
+        "ev": -0.0983,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分1:0 和",
+        "line": -1.0,
+        "tw_price": 3.8,
+        "fair_odds": 4.25,
+        "fair_prob": 0.2351,
+        "ev": -0.1064,
+        "derived": true
+       },
+       {
+        "market": "[總分]大小 2.5",
+        "selection_key": "over",
+        "selection": "大 2.5",
+        "line": 2.5,
+        "tw_price": 1.42,
+        "fair_odds": 1.6,
+        "fair_prob": 0.626,
+        "ev": -0.1111,
+        "derived": true
+       },
+       {
+        "market": "[上半場]大小 1.5",
+        "selection_key": "ht_under",
+        "selection": "上半場 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.52,
+        "fair_odds": 1.71,
+        "fair_prob": 0.5843,
+        "ev": -0.1118,
+        "derived": true
+       },
+       {
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_yes",
+        "selection": "兩隊都進球：是",
+        "line": null,
+        "tw_price": 1.38,
+        "fair_odds": 1.57,
+        "fair_prob": 0.6373,
+        "ev": -0.1205,
+        "derived": true
+       },
+       {
+        "market": "阿斯頓維拉 大小 1.5",
+        "selection_key": "team_away_under",
+        "selection": "阿斯頓維拉 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.48,
+        "fair_odds": 1.69,
+        "fair_prob": 0.5927,
+        "ev": -0.1228,
+        "derived": true
+       },
+       {
+        "market": "[總分]單雙",
+        "selection_key": "odd",
+        "selection": "總進球：單",
+        "line": null,
+        "tw_price": 1.76,
+        "fair_odds": 2.01,
+        "fair_prob": 0.498,
+        "ev": -0.1234,
+        "derived": true
+       },
+       {
+        "market": "切爾西 大小 1.5",
+        "selection_key": "team_home_over",
+        "selection": "切爾西 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.6,
+        "fair_odds": 1.83,
+        "fair_prob": 0.5463,
+        "ev": -0.1259,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_home",
+        "selection": "上半場 主勝",
+        "line": null,
+        "tw_price": 2.3,
+        "fair_odds": 2.7,
+        "fair_prob": 0.3709,
+        "ev": -0.1469,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_away",
+        "selection": "讓分1:0 客（阿斯頓維拉）",
+        "line": -1.0,
+        "tw_price": 1.6,
+        "fair_odds": 1.88,
+        "fair_prob": 0.5324,
+        "ev": -0.1482,
+        "derived": true
+       },
+       {
+        "market": "切爾西 大小 1.5",
+        "selection_key": "team_home_under",
+        "selection": "切爾西 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.85,
+        "fair_odds": 2.2,
+        "fair_prob": 0.4537,
+        "ev": -0.1607,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_draw",
+        "selection": "上半場 和局",
+        "line": null,
+        "tw_price": 2.25,
+        "fair_odds": 2.68,
+        "fair_prob": 0.3728,
+        "ev": -0.1612,
+        "derived": true
+       },
+       {
+        "market": "[總分]單雙",
+        "selection_key": "even",
+        "selection": "總進球：雙",
+        "line": null,
+        "tw_price": 1.66,
+        "fair_odds": 1.99,
+        "fair_prob": 0.502,
+        "ev": -0.1667,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_away",
+        "selection": "上半場 客勝",
+        "line": null,
+        "tw_price": 3.2,
+        "fair_odds": 3.9,
+        "fair_prob": 0.2563,
+        "ev": -0.18,
+        "derived": true
+       },
+       {
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_no",
+        "selection": "兩隊都進球：否",
+        "line": null,
+        "tw_price": 2.25,
+        "fair_odds": 2.76,
+        "fair_prob": 0.3627,
+        "ev": -0.184,
+        "derived": true
+       },
+       {
+        "market": "阿斯頓維拉 大小 1.5",
+        "selection_key": "team_away_over",
+        "selection": "阿斯頓維拉 大 1.5",
+        "line": 1.5,
+        "tw_price": 2.0,
+        "fair_odds": 2.46,
+        "fair_prob": 0.4073,
+        "ev": -0.1854,
+        "derived": true
+       },
+       {
+        "market": "[上半場]大小 1.5",
+        "selection_key": "ht_over",
+        "selection": "上半場 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.94,
+        "fair_odds": 2.41,
+        "fair_prob": 0.4157,
+        "ev": -0.1936,
+        "derived": true
+       },
+       {
+        "market": "[總分]大小 2.5",
+        "selection_key": "under",
+        "selection": "小 2.5",
+        "line": 2.5,
+        "tw_price": 2.15,
+        "fair_odds": 2.67,
+        "fair_prob": 0.374,
+        "ev": -0.1959,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_home",
+        "selection": "讓分1:0 主（切爾西）",
+        "line": -1.0,
+        "tw_price": 3.15,
+        "fair_odds": 4.3,
+        "fair_prob": 0.2325,
+        "ev": -0.2678,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分0:1 和",
+        "line": 1.0,
+        "tw_price": 4.45,
+        "fair_odds": 6.27,
+        "fair_prob": 0.1594,
+        "ev": -0.2908,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_away",
+        "selection": "讓分0:1 客（阿斯頓維拉）",
+        "line": 1.0,
+        "tw_price": 5.4,
+        "fair_odds": 8.0,
+        "fair_prob": 0.125,
+        "ev": -0.3248,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分2:0 和",
+        "line": -2.0,
+        "tw_price": 4.9,
+        "fair_odds": 7.42,
+        "fair_prob": 0.1348,
+        "ev": -0.3394,
+        "derived": true
+       },
+       {
+        "market": "[總分]大小 4.5",
+        "selection_key": "over",
+        "selection": "大 4.5",
+        "line": 4.5,
+        "tw_price": 3.1,
+        "fair_odds": 4.8,
+        "fair_prob": 0.2083,
+        "ev": -0.3543,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_home",
+        "selection": "讓分2:0 主（切爾西）",
+        "line": -2.0,
+        "tw_price": 5.85,
+        "fair_odds": 10.56,
+        "fair_prob": 0.0947,
+        "ev": -0.4462,
+        "derived": true
+       }
+      ]
+     }
+    }
+   ],
+   "signals": [
+    {
+     "sport": "football",
+     "competition": "PL",
+     "competition_name": "英超",
+     "match_id": 560701,
+     "kickoff_utc": "2026-12-21T20:00:00+00:00",
+     "kickoff_local": "12/22 (週二) 04:00",
+     "home": "Chelsea FC",
+     "away": "Aston Villa FC",
+     "market": "大小",
+     "selection_key": "over",
+     "selection": "大分 3.5",
+     "line": 3.5,
+     "model_p": 0.6052,
+     "market_p": 0.4038,
+     "price": 2.36,
+     "book": "onexbet",
+     "edge": 0.2014,
+     "ev": 0.4284,
+     "kelly": 0.0787,
+     "confidence": "高"
+    }
+   ],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "burnley",
+     "leicester",
+     "southampton",
+     "west ham",
+     "wolves"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "PD",
+   "name": "西甲",
+   "model": {
+    "n_matches": 932,
+    "n_teams": 26,
+    "home_advantage": 0.16,
+    "rho": -0.112,
+    "as_of": "2026-12-21"
+   },
+   "cards": [
+    {
+     "sport": "football",
+     "competition": "PD",
+     "competition_name": "西甲",
+     "match_id": 564788,
+     "kickoff_utc": "2026-12-21T20:00:00+00:00",
+     "kickoff_local": "12/22 (週二) 04:00",
+     "matchday": 17,
+     "home": "Athletic Club",
+     "away": "Real Betis Balompié",
+     "home_key": "athletic bilbao",
+     "away_key": "real betis",
+     "model": {
+      "fitted": true,
+      "data_ok": true,
+      "n_matches": 932,
+      "home_matches": 93,
+      "away_matches": 92,
+      "n_teams": 26,
+      "lambda_home": 1.78,
+      "mu_away": 1.29,
+      "p_home": 0.4762,
+      "p_draw": 0.2563,
+      "p_away": 0.2674,
+      "over25": 0.5927,
+      "most_likely": "1-1（12%）",
+      "home_attack_rank": 5,
+      "home_defence_rank": 5,
+      "away_attack_rank": 6,
+      "away_defence_rank": 12,
+      "home_advantage": 0.16
+     },
+     "form": {
+      "home": "",
+      "away": ""
+     },
+     "table": {
+      "home": {
+       "position": 8,
+       "played": 16,
+       "won": 6,
+       "drawn": 6,
+       "lost": 4,
+       "gf": 26,
+       "ga": 17,
+       "points": 24
+      },
+      "away": {
+       "position": 4,
+       "played": 16,
+       "won": 9,
+       "drawn": 4,
+       "lost": 3,
+       "gf": 28,
+       "ga": 23,
+       "points": 31
+      }
+     },
+     "h2h": [
+      {
+       "date": "2026-03-22",
+       "home": "athletic bilbao",
+       "away": "real betis",
+       "score": "2-1"
+      },
+      {
+       "date": "2025-08-31",
+       "home": "real betis",
+       "away": "athletic bilbao",
+       "score": "1-2"
+      },
+      {
+       "date": "2025-02-02",
+       "home": "real betis",
+       "away": "athletic bilbao",
+       "score": "2-2"
+      },
+      {
+       "date": "2024-11-03",
+       "home": "athletic bilbao",
+       "away": "real betis",
+       "score": "1-1"
+      }
+     ],
+     "market": {
+      "books": 21,
+      "h2h": {
+       "home": {
+        "fair": 0.5096,
+        "fair_odds": 1.96,
+        "best": 2.01,
+        "book": "onexbet"
+       },
+       "draw": {
+        "fair": 0.2432,
+        "fair_odds": 4.11,
+        "best": 4.0,
+        "book": "betfair_ex_eu"
+       },
+       "away": {
+        "fair": 0.2472,
+        "fair_odds": 4.05,
+        "best": 3.95,
+        "book": "betfair_ex_eu"
+       },
+       "odds_at": "2026-12-21T05:28+00:00"
+      },
+      "totals": {
+       "line": 2.5,
+       "over": {
+        "fair": 0.5851,
+        "fair_odds": 1.71,
+        "best": 1.77,
+        "book": "onexbet"
+       },
+       "under": {
+        "fair": 0.4149,
+        "fair_odds": 2.41,
+        "best": 2.26,
+        "book": "betsson"
+       },
+       "odds_at": "2026-12-21T05:28+00:00"
+      },
+      "spread": null
+     },
+     "edges": {
+      "home": -0.0334,
+      "draw": 0.0131,
+      "away": 0.0202,
+      "over": 0.0076,
+      "under": -0.0076
+     },
+     "recommendation": null,
+     "notes": [],
+     "tw": {
+      "game_no": "1162",
+      "home_zh": "畢爾包",
+      "away_zh": "皇家貝提斯",
+      "captured_at": "2026-12-21T08:00+08:00",
+      "fair_at": "2026-12-21T13:28+08:00",
+      "fair_fresh": false,
+      "h2h": {
+       "line": null,
+       "home": {
+        "price": 1.75,
+        "fair_odds": 1.96,
+        "fair_prob": 0.5096,
+        "ev": -0.1082
+       },
+       "draw": {
+        "price": 3.2,
+        "fair_odds": 4.11,
+        "fair_prob": 0.2432,
+        "ev": -0.2218
+       },
+       "away": {
+        "price": 3.15,
+        "fair_odds": 4.05,
+        "fair_prob": 0.2472,
+        "ev": -0.2213
+       }
+      },
+      "totals": {
+       "line": 2.5,
+       "over": {
+        "price": 1.52,
+        "fair_odds": 1.71,
+        "fair_prob": 0.5851,
+        "ev": -0.1106
+       },
+       "under": {
+        "price": 1.94,
+        "fair_odds": 2.41,
+        "fair_prob": 0.4149,
+        "ev": -0.1951
+       }
+      },
+      "spread": null,
+      "values": [],
+      "id": "3515554.1",
+      "legs": {
+       "不讓分": 1,
+       "讓分 2:0": 1,
+       "讓分 1:0": 1,
+       "讓分 0:1": 1,
+       "[總分]大小 1.5": 1,
+       "[總分]大小 2.5": 1,
+       "[總分]大小 3.5": 1,
+       "兩隊是否都進球": 1,
+       "[上半場]不讓分": 1,
+       "畢爾包 大小 1.5": 1,
+       "皇家貝提斯 大小 1.5": 1,
+       "[上半場]大小 1.5": 1,
+       "[總分]單雙": 1,
+       "h2h": 1,
+       "totals": 1
+      },
+      "derived": [
+       {
+        "market": "[總分]大小 1.5",
+        "selection_key": "over",
+        "selection": "大 1.5",
+        "line": 1.5,
+        "tw_price": 1.15,
+        "fair_odds": 1.23,
+        "fair_prob": 0.8132,
+        "ev": -0.0649,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_away",
+        "selection": "讓分2:0 客（皇家貝提斯）",
+        "line": -2.0,
+        "tw_price": 1.24,
+        "fair_odds": 1.34,
+        "fair_prob": 0.7464,
+        "ev": -0.0744,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分1:0 和",
+        "line": -1.0,
+        "tw_price": 3.6,
+        "fair_odds": 3.9,
+        "fair_prob": 0.2562,
+        "ev": -0.0776,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_home",
+        "selection": "讓分0:1 主（畢爾包）",
+        "line": 1.0,
+        "tw_price": 1.21,
+        "fair_odds": 1.33,
+        "fair_prob": 0.7528,
+        "ev": -0.0891,
+        "derived": true
+       },
+       {
+        "market": "皇家貝提斯 大小 1.5",
+        "selection_key": "team_away_under",
+        "selection": "皇家貝提斯 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.36,
+        "fair_odds": 1.52,
+        "fair_prob": 0.6574,
+        "ev": -0.1059,
+        "derived": true
+       },
+       {
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_yes",
+        "selection": "兩隊都進球：是",
+        "line": null,
+        "tw_price": 1.48,
+        "fair_odds": 1.67,
+        "fair_prob": 0.6,
+        "ev": -0.112,
+        "derived": true
+       },
+       {
+        "market": "畢爾包 大小 1.5",
+        "selection_key": "team_home_over",
+        "selection": "畢爾包 大 1.5",
+        "line": 1.5,
+        "tw_price": 1.63,
+        "fair_odds": 1.84,
+        "fair_prob": 0.5439,
+        "ev": -0.1134,
+        "derived": true
+       },
+       {
+        "market": "[上半場]大小 1.5",
+        "selection_key": "ht_under",
+        "selection": "上半場 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.43,
+        "fair_odds": 1.62,
+        "fair_prob": 0.6175,
+        "ev": -0.117,
+        "derived": true
+       },
+       {
+        "market": "[總分]大小 3.5",
+        "selection_key": "under",
+        "selection": "小 3.5",
+        "line": 3.5,
+        "tw_price": 1.38,
+        "fair_odds": 1.57,
+        "fair_prob": 0.6389,
+        "ev": -0.1183,
+        "derived": true
+       },
+       {
+        "market": "[總分]單雙",
+        "selection_key": "odd",
+        "selection": "總進球：單",
+        "line": null,
+        "tw_price": 1.75,
+        "fair_odds": 1.99,
+        "fair_prob": 0.5014,
+        "ev": -0.1225,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_home",
+        "selection": "上半場 主勝",
+        "line": null,
+        "tw_price": 2.2,
+        "fair_odds": 2.57,
+        "fair_prob": 0.3892,
+        "ev": -0.1437,
+        "derived": true
+       },
+       {
+        "market": "[總分]單雙",
+        "selection_key": "even",
+        "selection": "總進球：雙",
+        "line": null,
+        "tw_price": 1.68,
+        "fair_odds": 2.01,
+        "fair_prob": 0.4986,
+        "ev": -0.1624,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_away",
+        "selection": "讓分1:0 客（皇家貝提斯）",
+        "line": -1.0,
+        "tw_price": 1.7,
+        "fair_odds": 2.04,
+        "fair_prob": 0.4904,
+        "ev": -0.1663,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_draw",
+        "selection": "上半場 和局",
+        "line": null,
+        "tw_price": 2.15,
+        "fair_odds": 2.59,
+        "fair_prob": 0.3854,
+        "ev": -0.1715,
+        "derived": true
+       },
+       {
+        "market": "畢爾包 大小 1.5",
+        "selection_key": "team_home_under",
+        "selection": "畢爾包 小 1.5",
+        "line": 1.5,
+        "tw_price": 1.8,
+        "fair_odds": 2.19,
+        "fair_prob": 0.4561,
+        "ev": -0.1791,
+        "derived": true
+       },
+       {
+        "market": "[總分]大小 3.5",
+        "selection_key": "over",
+        "selection": "大 3.5",
+        "line": 3.5,
+        "tw_price": 2.25,
+        "fair_odds": 2.77,
+        "fair_prob": 0.3611,
+        "ev": -0.1875,
+        "derived": true
+       },
+       {
+        "market": "[上半場]不讓分",
+        "selection_key": "ht_away",
+        "selection": "上半場 客勝",
+        "line": null,
+        "tw_price": 3.6,
+        "fair_odds": 4.44,
+        "fair_prob": 0.2254,
+        "ev": -0.1886,
+        "derived": true
+       },
+       {
+        "market": "[上半場]大小 1.5",
+        "selection_key": "ht_over",
+        "selection": "上半場 大 1.5",
+        "line": 1.5,
+        "tw_price": 2.1,
+        "fair_odds": 2.61,
+        "fair_prob": 0.3825,
+        "ev": -0.1967,
+        "derived": true
+       },
+       {
+        "market": "兩隊是否都進球",
+        "selection_key": "btts_no",
+        "selection": "兩隊都進球：否",
+        "line": null,
+        "tw_price": 2.0,
+        "fair_odds": 2.5,
+        "fair_prob": 0.4,
+        "ev": -0.2001,
+        "derived": true
+       },
+       {
+        "market": "皇家貝提斯 大小 1.5",
+        "selection_key": "team_away_over",
+        "selection": "皇家貝提斯 大 1.5",
+        "line": 1.5,
+        "tw_price": 2.28,
+        "fair_odds": 2.92,
+        "fair_prob": 0.3426,
+        "ev": -0.219,
+        "derived": true
+       },
+       {
+        "market": "讓分 1:0",
+        "selection_key": "hcp3_home",
+        "selection": "讓分1:0 主（畢爾包）",
+        "line": -1.0,
+        "tw_price": 2.95,
+        "fair_odds": 3.95,
+        "fair_prob": 0.2534,
+        "ev": -0.2525,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分2:0 和",
+        "line": -2.0,
+        "tw_price": 4.65,
+        "fair_odds": 6.76,
+        "fair_prob": 0.148,
+        "ev": -0.3117,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_draw",
+        "selection": "讓分0:1 和",
+        "line": 1.0,
+        "tw_price": 4.55,
+        "fair_odds": 6.7,
+        "fair_prob": 0.1493,
+        "ev": -0.3207,
+        "derived": true
+       },
+       {
+        "market": "讓分 0:1",
+        "selection_key": "hcp3_away",
+        "selection": "讓分0:1 客（皇家貝提斯）",
+        "line": 1.0,
+        "tw_price": 6.5,
+        "fair_odds": 10.21,
+        "fair_prob": 0.0979,
+        "ev": -0.3636,
+        "derived": true
+       },
+       {
+        "market": "[總分]大小 1.5",
+        "selection_key": "under",
+        "selection": "小 1.5",
+        "line": 1.5,
+        "tw_price": 3.3,
+        "fair_odds": 5.35,
+        "fair_prob": 0.1868,
+        "ev": -0.3835,
+        "derived": true
+       },
+       {
+        "market": "讓分 2:0",
+        "selection_key": "hcp3_home",
+        "selection": "讓分2:0 主（畢爾包）",
+        "line": -2.0,
+        "tw_price": 5.55,
+        "fair_odds": 9.47,
+        "fair_prob": 0.1056,
+        "ev": -0.4142,
+        "derived": true
+       }
+      ]
+     }
+    }
+   ],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "girona",
+     "las palmas",
+     "leganes",
+     "mallorca",
+     "oviedo",
+     "valladolid"
+    ],
+    "odds_unmatched": []
+   }
+  },
+  {
+   "code": "BL1",
+   "name": "德甲",
+   "model": {
+    "n_matches": 738,
+    "n_teams": 23,
+    "home_advantage": 0.298,
+    "rho": -0.036,
+    "as_of": "2026-12-21"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "bochum",
+     "heidenheim",
+     "holstein kiel",
+     "st pauli",
+     "wolfsburg"
+    ]
+   }
+  },
+  {
+   "code": "SA",
+   "name": "義甲",
+   "model": {
+    "n_matches": 920,
+    "n_teams": 24,
+    "home_advantage": 0.137,
+    "rho": 0.096,
+    "as_of": "2026-12-21"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "cremonese",
+     "empoli",
+     "pisa",
+     "verona"
+    ]
+   }
+  },
+  {
+   "code": "FL1",
+   "name": "法甲",
+   "model": {
+    "n_matches": 738,
+    "n_teams": 23,
+    "home_advantage": 0.189,
+    "rho": 0.015,
+    "as_of": "2026-12-21"
+   },
+   "cards": [],
+   "signals": [],
+   "name_check": {
+    "api_only": [],
+    "csv_only": [
+     "metz",
+     "montpellier",
+     "nantes",
+     "reims",
+     "saint etienne"
+    ]
+   }
+  },
+  {
+   "code": "CL",
+   "name": "歐冠",
+   "model": null,
+   "cards": [],
+   "signals": [],
+   "name_check": {}
+  }
+ ],
+ "tw_report": {
+  "matched": 2,
+  "unmatched_cards": [],
+  "unmatched_games": [
+   "中岸水手 @ 麥克阿瑟FC (2026-12-21T08:00+00:00)",
+   "PSM望加錫 @ 伊森穆朗中加里曼丹 (2026-12-21T08:30+00:00)",
+   "昌馬里 @ 班加羅爾聯 (2026-12-21T10:00+00:00)",
+   "胡志明市公安 @ 海防 (2026-12-21T11:00+00:00)",
+   "清化 @ 北寧 (2026-12-21T11:00+00:00)",
+   "河內公安 @ 峴港SHB (2026-12-21T11:00+00:00)",
+   "南定 @ 河內 (2026-12-21T12:15+00:00)",
+   "彭迪克體育 @ 馬爾丁1969 (2026-12-21T14:00+00:00)",
+   "國際喀什 @ 孟買城 (2026-12-21T14:00+00:00)",
+   "阿爾希拉爾 @ 阿爾利雅德 (2026-12-21T14:45+00:00)",
+   "薩里耶體育 @ 馬尼薩 (2026-12-21T17:00+00:00)",
+   "科賈埃利體育 @ 特拉布宗體育 (2026-12-21T17:00+00:00)",
+   "阿爾沙巴布利雅德 @ 伊蒂哈德俱樂部 (2026-12-21T17:00+00:00)",
+   "康斯溫格 @ 漢坎 (2026-12-21T17:00+00:00)",
+   "帕福斯 @ 尼古西亞奧林匹亞科斯 (2026-12-21T17:00+00:00)",
+   "奧莫尼亞阿拉迪普 @ 伊普索納斯足球俱樂部 (2026-12-21T17:00+00:00)",
+   "本菲卡 @ 里奧艾維 (2026-12-21T18:45+00:00)",
+   "埃登斯 @ 塞爾塔維戈B隊 (2026-12-21T19:30+00:00)",
+   "波圖 @ 法馬利康 (2026-12-21T20:45+00:00)",
+   "維塞烏學院 @ 布拉加 (2026-12-22T18:45+00:00)",
+   "拉齊歐 @ 國際米蘭 (2026-12-22T20:00+00:00)",
+   "埃斯托里爾 @ 里斯本體育 (2026-12-22T20:45+00:00)"
+  ],
+  "tw_games": 24,
+  "avg_overround": 0.2027,
+  "file": "2026-12-21-0800.json",
+  "unknown_teams": [],
+  "unknown_markets": {
+   "半/全場賽果": 24,
+   "[上半場]單雙": 24,
+   "第 1 球": 23,
+   "正確進球數": 16,
+   "總進球數": 16,
+   "得分較高半場": 16,
+   "[上半場]正確進球數": 16,
+   "正確比數": 16,
+   "[角球數]不讓分": 11,
+   "[上半場]正確比數": 9,
+   "[角球數]大小 9.5": 6,
+   "[角球數]大小 10.5": 5
+  },
+  "pregame": {
+   "due": 0,
+   "refreshed": 0
+  },
+  "values_added": 0
+ }
+}
