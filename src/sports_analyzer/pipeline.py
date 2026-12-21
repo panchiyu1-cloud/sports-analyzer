@@ -49,6 +49,7 @@ from .analysis import (
     t10_v20,
     t10_v21,
     t10_v22,
+    t10_v23,
 )
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
@@ -1498,7 +1499,27 @@ def render_latest() -> Path:
         live22 = t10_v22.dashboard(live21, t15, model22)
     except Exception:
         log.exception("T-10 v2.2 low totals unavailable. Retaining earlier versions.")
+    history23, models23, live23 = {}, {}, []
+    try:
+        archive = DATA_DIR / "t23_study.json"
+        if archive.is_file():
+            history23 = json.loads(archive.read_text(encoding="utf8"))
+            if history23.get("version") != "2.3.0" or not history23.get("leagues") or not history23.get("mlb"):
+                raise ValueError("Unexpected v2.3 archive")
+    except (OSError, ValueError, AttributeError):
+        log.exception("T-10 v2.3 historical replay unavailable")
+        history23 = {}
+    try:
+        params = DATA_DIR / "t23_models.json"
+        models23 = json.loads(params.read_text(encoding="utf8")) if params.is_file() else {}
+        live23 = t10_v23.dashboard(live22, t15, models23.get("MLB", {}))
+    except Exception:
+        log.exception("T-10 v2.3 replay unavailable. Retaining earlier versions.")
+        models23 = {}
     site = Site(
+        t23_study=history23,
+        t23_models=models23,
+        t23_games=live23,
         t22_study=history22,
         t22_endings=endings22,
         t22_games=live22,

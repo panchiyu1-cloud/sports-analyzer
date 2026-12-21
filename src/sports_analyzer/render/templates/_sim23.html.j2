@@ -1,0 +1,186 @@
+{% if t23_models %}
+<style>
+#sim23 .layout23{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+#sim23 .inputs23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+#sim23 .inputs23 label{font-size:.9rem;font-weight:600;color:#c8dcf3;min-width:0}
+#sim23 .inputs23 :is(input,select){display:block;width:100%;font-size:1rem;margin-top:4px;padding:8px;min-width:0}
+#sim23 .switch23{display:flex;gap:9px;align-items:center;font-size:.91rem;cursor:pointer;min-height:44px}
+#sim23 .switch23 input{accent-color:var(--aqua);min-height:20px;width:20px;height:20px;margin:0}
+#sim23 .actions23{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}
+#sim23 .actions23 button{font-size:.93rem;line-height:1.45;padding:8px}
+#sim23 #runSim23{font-weight:750;background:var(--aqua);color:#092239;border-color:var(--aqua)}
+#sim23 #runSim23:hover{background:#9df3dc}
+#sim23 :is(input,select,button):focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#sim23 .bigprob23{font-size:clamp(1.6rem,4vw,2rem);line-height:1.3;color:var(--aqua)}
+#sim23 .stack23{display:flex;height:13px;border-radius:5px;overflow:hidden;margin:13px 0 8px}
+#sim23 .dist23{display:grid;grid-template-columns:auto 1fr auto auto;gap:5px 12px;align-items:center;font-size:.94rem}
+#sim23 .dist23 span{width:10px;height:10px;border-radius:3px}
+#sim23 .dist23 :is(small,b){text-align:right}
+#sim23 .events23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;padding-top:10px;border-top:1px solid var(--edge);margin-top:12px}
+#sim23 .events23 b{font-size:1.06rem}
+#sim23 .note23{margin-top:12px}
+@media(min-width:600px){ #sim23 .events23{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:860px){ #sim23 .layout23{grid-template-columns:0.9fr 1.1fr;gap:26px;align-items:start}}
+@media(max-width:380px){ #sim23 .inputs23{gap:8px}#sim23 .dist23{gap:6px 8px;font-size:.87rem}#sim23 .actions23 button{font-size:.85rem;padding:6px}}
+</style>
+<div class="plate board">
+ <div class="line"><span class="eyebrow">Monte Carlo　/　5 萬場</span><span class="chip15 n">假設情境</span></div>
+ <h2 class="display">逐半局試算</h2>
+ <p class="lede">選擇聯盟，調整兩隊打滿九局的預期得分，觀察主客場與延長賽規則如何影響分差。</p>
+ <div class="layout23">
+  <form id="simForm23" autocomplete="off">
+   <div class="inputs23">
+    <label>聯盟<select id="simLeague23">{% for code,label in [('MLB','美職 MLB'),('NPB','日職 NPB'),('CPBL','中職 CPBL'),('KBO','韓職 KBO')] %}{% if code in t23_models %}<option value="{{ code }}">{{ label }}</option>{% endif %}{% endfor %}</select></label>
+    <label>觀察方<select id="simSide23"><option value="away">客隊 +1.5</option><option value="home">主隊 +1.5</option></select></label>
+    <label>客隊預期得分<input type="number" min="1" max="10" step="any" inputmode="decimal" required id="simAway23"></label>
+    <label>主隊預期得分<input type="number" min="1" max="10" step="any" inputmode="decimal" required id="simHome23"></label>
+   </div>
+   <small style="margin-top:6px">每隊可輸入 1 至 10 分。切換聯盟會帶入該聯盟的模型基準值。</small>
+   <label class="switch23" id="simSwitch23" hidden><input id="simDH23" type="checkbox">雙重賽適用九局和局規定</label>
+   <div class="actions23"><button type="submit" id="runSim23">執行 5 萬次模擬</button><button type="button" id="resetSim23">還原基準</button></div>
+   <p class="n15" id="simRule23"></p>
+  </form>
+  <div class="band" id="simResult23" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <small class="note23">+1.5 涵蓋贏球、和局及恰輸一分，依分差統計。這裡不使用即時盤口，也不計算投報率。</small>
+ <details class="detail16 note23"><summary>比賽如何結束？</summary>
+  <p class="lede">主隊在九局上結束時領先就免打九局下。從九局下開始，主隊一旦超前便結束比賽。再見得分的最終分差按聯盟歷史分布抽樣，可包含再見全壘打。</p>
+  <p class="lede">每次試算使用相同亂數起點，方便重複比較。五萬次模擬在機率接近 50% 時，抽樣標準誤約 0.22 個百分點，尚未計入模型及輸入誤差。</p>
+ </details>
+</div>
+<script>
+(()=>{
+ 'use strict';
+ const models={{ t23_models|tojson }}, trials=50000;
+ const get=id=>document.getElementById(id);
+ const league=get('simLeague23'), side=get('simSide23'), dh=get('simDH23'), result=get('simResult23');
+ const inputs=[get('simAway23'),get('simHome23')];
+ const pct=n=>(100*n/trials).toFixed(2)+'%';
+ function node(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+ }
+ function distribution(values,size){
+  return Array.isArray(values)&&values.length===size&&size>0&&
+   values.every(x=>Number.isFinite(x)&&x>=0)&&Math.abs(values.reduce((a,b)=>a+b,0)-1)<1e-8;
+ }
+ function categorical(mass){
+  let s=0;
+  const cdf=mass.map(x=>s+=x);
+  if(!(s>0))throw Error('empty');
+  return u=>{
+   let i=0;
+   while(i<cdf.length-1&&u*s>=cdf[i])i++;
+   return i+1;
+  };
+ }
+ // Independent of the historical replay. Both teams use the same simulated finals.
+ function simulate(fit,mu,cap){
+  let state=20270203;
+  function random(){
+   state=(state+0x6D2B79F5)|0;
+   let t=Math.imul(state^(state>>>15),1|state);
+   t^=t+Math.imul(t^(t>>>7),61|t);
+   return ((t^(t>>>14))>>>0)/4294967296;
+  }
+  const pos=categorical(fit.positive), extra=categorical(fit.extra.slice(1)), walk=categorical(fit.walk);
+  const mean=fit.positive.reduce((sum,p,j)=>sum+(j+1)*p,0);
+  const probs=mu.map((v,k)=>[...fit.weights[k].map(w=>v*w/mean),(1-fit.extra[0])*v/fit.base[k]]);
+  if(probs.some(row=>row.length!==10||row.some(x=>!Number.isFinite(x)||x<0)))throw Error('weights');
+  const runs=(k,i)=>random()<Math.min(.98,probs[k][Math.min(i,9)])?(i<9?pos:extra)(random()):0;
+  const counts=[0,0,0,0,0]; // Away wins by 2+, away by 1, tie, home by 1, home by 2+.
+  let extras=0,skips=0,walks=0,low=0;
+  for(let game=0;game<trials;game++){
+   let a=0,h=0;
+   for(let i=0;;i++){
+    if(i>=100)throw Error('simulation limit');
+    if(i===9)extras++;
+    a+=runs(0,i);
+    if(i===8&&h>a){skips++;break;}
+    h+=runs(1,i);
+    if(i<8)continue;
+    if(h>a){h=a+walk(random());walks++;break;}
+    if(h<a||cap===i+1)break;
+   }
+   counts[Math.max(0,Math.min(4,2+h-a))]++;
+   if(a+h<=8)low++;
+  }
+  return {counts,extras,skips,walks,low};
+ }
+ let stats=null;
+ function render(){
+  if(!stats)return;
+  result.replaceChildren();
+  const home=side.value==='home', name=home?'主隊':'客隊';
+  const [big,small,tied,loss,other]=home?stats.counts.slice().reverse():stats.counts;
+  const line=node(result,'div','','line');
+  node(line,'h3',name+' +1.5 涵蓋率');
+  node(line,'b',pct(trials-other),'bigprob23');
+  const stack=node(result,'div','','stack23');
+  stack.setAttribute('aria-hidden','true');
+  const dist=node(result,'div','','dist23');
+  for(const [text,count,color] of [['贏球',big+small,'#58dbc0'],['和局',tied,'#bfa8f9'],['恰輸一分',loss,'#8cbfff'],['輸兩分以上',other,'#e9a66c']]){
+   const seg=node(stack,'span','');
+   seg.style.width=(100*count/trials)+'%';
+   seg.style.background=color;
+   node(dist,'span','').style.background=color;
+   node(dist,'div',text);
+   node(dist,'small',count.toLocaleString('zh-TW')+' 場');
+   node(dist,'b',pct(count));
+  }
+  const events=node(result,'div','','events23');
+  for(const [label,count] of [['一分差完賽',small+loss],['總分 ≤ 8',stats.low],['進入延長賽',stats.extras],['免打九局下',stats.skips],['主隊再見得分',stats.walks],[name+'贏一分',small]]){
+   const cell=node(events,'div','');
+   node(cell,'small',label);
+   node(cell,'b',pct(count));
+  }
+ }
+ function run(){
+  const fit=models[league.value], cap=dh.checked?9:fit?.cap;
+  stats=null;
+  const rules=get('simRule23');
+  if(!fit||fit.league!==league.value||fit.year!==2027||![0,9,11,12].includes(cap)||
+     !Array.isArray(fit.base)||fit.base.length!==2||!fit.base.every(n=>Number.isFinite(n)&&n>=1&&n<=10)||
+     !Array.isArray(fit.weights)||fit.weights.length!==2||!fit.weights.every(w=>distribution(w,9)&&w.every(x=>x>0))||
+     !distribution(fit.walk,4)||!distribution(fit.positive,fit.positive?.length)||
+     !distribution(fit.extra,fit.extra?.length)||fit.extra[0]<=0||fit.extra[0]>=1){
+   rules.textContent='';
+   result.textContent='暫無這個聯盟的模型。';
+   return;
+  }
+  const runner=['MLB','CPBL'].includes(fit.league)?'二壘有人':'壘上無人';
+  rules.textContent=fit.year+' 年試算暫沿用上季規則　'+(cap===9?'九局平手即和局。':'延長賽每半局從'+runner+'開始，'+(cap?'最多打 '+cap+' 局，平手算和局。':'打到分出勝負。'));
+  if(inputs.some(x=>!x.validity.valid)){
+   result.textContent='請輸入兩隊的預期得分，每隊 1 至 10 分。';
+   return;
+  }
+  try{
+   stats=simulate(fit,inputs.map(x=>x.valueAsNumber),cap);
+   render();
+  }catch{
+   result.textContent='無法完成試算，請檢查聯盟模型參數。';
+  }
+ }
+ function reset(){
+  const fit=models[league.value];
+  inputs.forEach((el,i)=>{el.value=Number(fit?.base?.[i]).toFixed(2);});
+  dh.checked=false;
+  get('simSwitch23').hidden=!['CPBL','KBO'].includes(league.value);
+  run();
+ }
+ inputs.forEach(el=>el.addEventListener('input',()=>{
+  stats=null;
+  result.textContent='得分已調整，請執行模擬以更新結果。';
+ }));
+ get('simForm23').addEventListener('submit',e=>{e.preventDefault();run();});
+ get('resetSim23').addEventListener('click',reset);
+ league.addEventListener('change',reset);
+ dh.addEventListener('change',run);
+ side.addEventListener('change',render);
+ reset();
+})();
+</script>
+{% else %}<p class="plate">四聯盟試算模型尚未載入。</p>{% endif %}

@@ -115,6 +115,9 @@ class Site:
     t22_games: list[dict[str, Any]] = field(default_factory=list)
     t22_study: dict[str, Any] = field(default_factory=dict)
     t22_endings: dict[str, Any] = field(default_factory=dict)
+    t23_games: list[dict[str, Any]] = field(default_factory=list)
+    t23_study: dict[str, Any] = field(default_factory=dict)
+    t23_models: dict[str, Any] = field(default_factory=dict)
     t18_games: list[dict[str, Any]] = field(default_factory=list)
     t18_paths: list[dict[str, Any]] = field(default_factory=list)
     t18_study: dict[str, Any] = field(default_factory=dict)
@@ -914,6 +917,9 @@ def t10_page(site: Site, by_match: Mapping[tuple[str, str], list]) -> dict[str, 
         "t22_games": site.t22_games,
         "t22_study": site.t22_study,
         "t22_endings": site.t22_endings,
+        "t23_games": site.t23_games,
+        "t23_study": site.t23_study,
+        "t23_models": site.t23_models,
         "t18_games": site.t18_games,
         "t18_paths": site.t18_paths,
         "t18_study": site.t18_study,

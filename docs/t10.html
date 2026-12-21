@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1630">
 <title>T-10 v1.9 跨季驗證與機率校準｜比賽分析</title>
-<meta name="description" content="T-10 v2.2 低比分與主客場影響、MLB 日職中職韓職跨聯盟回測、弱隊獨贏與受讓同場比較、主客場模型、一分差模型、弱隊受讓勝負拆解、跨季驗證、機率校準、受讓 1.5 分回測、賽前四個時點的盤口變化、五組並行驗證與賽後診斷，追蹤 MLB 先發、牛棚疲勞、打線強度和 Monte Carlo 模擬。比較交叉條件的歷史命中率、報酬與賽後結果。">
+<meta name="description" content="T-10 v2.3 四聯盟逐半局模擬、逐季回測與獨贏試算、低比分與主客場影響、MLB 日職中職韓職跨聯盟回測、弱隊獨贏與受讓同場比較、主客場模型、一分差模型、弱隊受讓勝負拆解、跨季驗證、機率校準、受讓 1.5 分回測、賽前四個時點的盤口變化、五組並行驗證與賽後診斷，追蹤 MLB 先發、牛棚疲勞、打線強度和 Monte Carlo 模擬。比較交叉條件的歷史命中率、報酬與賽後結果。">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -347,7 +347,7 @@
 <div class="masthead">
   <div class="bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#2A93D8" stroke-width="2.4"/><path d="M9.5 6.6c3 2.6 4.7 5.9 4.7 9.4s-1.7 6.8-4.7 9.4M22.5 6.6c-3 2.6-4.7 5.9-4.7 9.4s1.7 6.8 4.7 9.4" fill="none" stroke="#CC7F1A" stroke-width="2"/></svg><span>比賽分析</span></a>
-    <span class="stamp">更新 <b>12/21 14:59</b> 台灣時間</span>
+    <span class="stamp">更新 <b>12/21 15:27</b> 台灣時間</span>
   </div>
   <nav class="nav" aria-label="分析方法">
     <a href="live/" class="nav-live">即時精選</a><a href="index.html">總覽</a><a href="value.html">運彩價值</a><a href="t10.html" aria-current="page">T-10</a><a href="nba.html">NBA</a><a href="radar.html">延遲雷達</a><a href="moves.html">盤口移動</a><a href="model.html">模型分歧</a><a href="fade.html">反者道之動</a><a href="reviews.html">全部檢討</a>  </nav>
@@ -452,13 +452,444 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
    <g fill="#fff"><path d="m38 25 4 4-4 4-4-4ZM21 42l4 4-4 4-4-4ZM55 42l4 4-4 4-4-4ZM34 59h8v4l-4 3-4-3Z"/></g>
    <circle cx="38" cy="48" r="4" fill="#72e3c2"/><path d="M10 28Q38 -6 66 28" fill="none" stroke="#5ea1c8" stroke-dasharray="3 3"/>
   </svg>
-  <div><h1>T-10 <span>v2.2</span>　職棒</h1><p>MLB 賽前追蹤　·　四聯盟回測　·　賽後診斷</p></div>
+  <div><h1>T-10 <span>v2.3</span>　職棒</h1><p>MLB 賽前追蹤　·　四聯盟回測　·　賽後診斷</p></div>
  </div>
 </header>
 <div class="tabs" role="tablist">
-<a role="tab" href="#v22" aria-controls="v22" aria-selected="true">低分與主客</a><a role="tab" href="#v21" aria-controls="v21" aria-selected="false">弱隊獨贏</a><a role="tab" href="#v20" aria-controls="v20" aria-selected="false">一分差</a><a role="tab" href="#v19" aria-controls="v19" aria-selected="false">跨季驗證</a><a role="tab" href="#v18" aria-controls="v18" aria-selected="false">受讓研究</a><a role="tab" href="#v16" aria-controls="v16" aria-selected="false">五組追蹤</a><a role="tab" href="#v16study" aria-controls="v16study" aria-selected="false">延伸回測</a><a role="tab" href="#v17" aria-controls="v17" aria-selected="false">賽後診斷</a><a role="tab" href="#v15" aria-controls="v15" aria-selected="false">v1.5 模型</a><a role="tab" href="#v15study" aria-controls="v15study" aria-selected="false">模型回測</a><a role="tab" href="#journal" aria-controls="journal" aria-selected="false">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
+<a role="tab" href="#v23" aria-controls="v23" aria-selected="true">逐半局模擬</a><a role="tab" href="#v22" aria-controls="v22" aria-selected="false">低分與主客</a><a role="tab" href="#v21" aria-controls="v21" aria-selected="false">弱隊獨贏</a><a role="tab" href="#v20" aria-controls="v20" aria-selected="false">一分差</a><a role="tab" href="#v19" aria-controls="v19" aria-selected="false">跨季驗證</a><a role="tab" href="#v18" aria-controls="v18" aria-selected="false">受讓研究</a><a role="tab" href="#v16" aria-controls="v16" aria-selected="false">五組追蹤</a><a role="tab" href="#v16study" aria-controls="v16study" aria-selected="false">延伸回測</a><a role="tab" href="#v17" aria-controls="v17" aria-selected="false">賽後診斷</a><a role="tab" href="#v15" aria-controls="v15" aria-selected="false">v1.5 模型</a><a role="tab" href="#v15study" aria-controls="v15study" aria-selected="false">模型回測</a><a role="tab" href="#journal" aria-controls="journal" aria-selected="false">逐場追蹤</a><a role="tab" href="#study" aria-controls="study" aria-selected="false">條件交集</a><a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="false">原站比價<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">原站檢討<span class="num">11</span></a></div>
 
 <style>
+#v23>div[id]{scroll-margin-top:222px}
+#v23 .nav23{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#v23 .nav23 button{font-weight:650;padding:8px 2px;font-size:.95rem}
+#v23 .display{font-size:clamp(1.32rem,3vw,1.85rem);line-height:1.4;margin:7px 0 10px}
+#v23 .lede{max-width:none}
+#v23 .hero23{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+#v23 .hero23>div,#v23 .band{min-width:0}
+#v23 .line h2{flex:1 0 min(160px,100%)}
+#v23 .controls label{display:flex;align-items:center;gap:8px;color:var(--dim);flex:auto;min-width:0;white-space:nowrap}
+#v23 .controls select{min-width:0;flex:auto;font-size:1rem}
+#v23 .duo23{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#v23 .duo23>div{padding:11px 13px;border:1px solid #325675;border-radius:12px;background:#0a2036}
+#v23 .duo23>div:first-child{border-color:#328777;background:#0b2c3c}
+#v23 .duo23 span{font-size:.9rem;font-weight:600}
+#v23 .duo23 b{display:block;line-height:1.5;font-size:clamp(1.38rem,3vw,1.9rem)}
+#v23 .duo23 small{margin:0;line-height:1.55}
+#v23 .duo23>div:first-child b,#v23 .newColor{color:var(--aqua)}
+#v23 .duo23>div+div b,#v23 .oldColor{color:#b1c9fc}
+#v23 .key23{display:flex;gap:7px 15px;flex-wrap:wrap;margin:8px 0;font-size:.85rem}
+#v23 .key23 span:before{content:"";background:currentColor;display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#v23 .bar23{display:grid;gap:7px;align-items:center;grid-template-columns:48px minmax(24px,1fr) 68px 68px;padding:9px 0;border-top:1px solid var(--edge)}
+#v23 .bar23 b{font-size:.95rem}
+#v23 .bar23 b:nth-child(n+3){text-align:right}
+#v23 .bar23 .rail{height:7px;margin:6px 0;background:#203853}
+#v23 .bar23 .rail i{background:var(--aqua)}
+#v23 .bar23 .rail+.rail i{background:#a9c5ff}
+#v23 .cap23{margin-top:10px;padding-top:9px;border-top:1px solid var(--edge);color:#c2d5ec;font-size:.93rem}
+#v23 details{overflow-wrap:anywhere;margin:10px 0}
+#v23 .credit15{overflow-wrap:anywhere}
+#v23 .stats b{font-size:1.3rem}
+#v23 button:focus-visible,#v23 select:focus-visible,#v23 input:focus-visible,#v23 summary:focus-visible{outline:2px solid var(--aqua)}
+@media(max-width:850px){
+ #v23 .hero23{grid-template-columns:minmax(0,1fr);gap:14px}
+ #v23 .nav23{gap:4px}
+ #v23 .nav23 button{font-size:.88rem}
+ #v23 .controls label{flex-basis:100%;font-size:.92rem}
+ #v23 .band{padding:12px}
+ #v23 .duo23>div{padding:9px}
+ #v23 .duo23 span{font-size:.87rem}
+ #v23 .bar23{grid-template-columns:37px minmax(22px,1fr) 58px 58px;gap:6px}
+ #v23 .bar23 b{font-size:.86rem}
+ #v23 .stats b{font-size:1.15rem}
+}
+@media(max-width:365px){ #v23 .nav23 button{font-size:.81rem}#v23 .bar23{gap:4px}#v23 .duo23 small{font-size:.77rem}}
+</style>
+<section id="v23" class="f15 lab16 tabpanel active" role="tabpanel">
+ <div class="nav23">
+  <button type="button" aria-controls="cross23" aria-pressed="true">四聯盟</button>
+  <button type="button" aria-controls="market23" aria-pressed="false">美職盤口</button>
+  <button type="button" aria-controls="sim23" aria-pressed="false">逐局試算</button>
+  <button type="button" aria-controls="new23" aria-pressed="false">新季追蹤</button>
+ </div>
+ <div id="cross23">
+  <div class="plate board hero23">
+   <div>
+    <div class="line"><span class="eyebrow">2024–26　/　11,295 場例行賽</span><span class="chip15 n">平行觀察</span></div>
+    <h2 class="display">逐半局能提高勝方命中率嗎？</h2>
+    <div id="hero23" class="duo23"></div>
+    <p class="lede">相較整場卜瓦松模型，四聯盟都更準確估計一分差機率，猜對勝隊的比例卻略降。改跟聯盟過去的一分差比例比較，只有日職的機率誤差較小。</p>
+    <small>每場各跑 10 萬次。兩模型使用相同的賽前得分估計和延長賽規則。勝方命中率排除和局。</small>
+   </div>
+   <div class="band">
+    <div class="line"><h3>各聯盟勝方命中率</h3><small>0–100%</small></div>
+    <div class="key23"><span class="newColor">逐半局</span><span class="oldColor">整場卜瓦松</span></div>
+    <div id="bars23"></div>
+    <div class="cap23">原 MLB 受讓條件改用新版篩選後，模擬 ROI 從 +10.12% 降至 −1.30%。正式通知維持原設定。</div>
+    <div class="modes"><button type="button" id="seeMarket23">核對美職盤口</button><button type="button" id="try23">試算一場</button></div>
+   </div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>逐季比較</h2><button type="button" id="saveCross23">匯出四聯盟 CSV</button></div>
+   <div class="controls"><label>球季<select id="period23"><option value="pooled">2024–26 合計</option><option>2026</option><option>2025</option><option>2024</option></select></label>
+    <label>指標<select id="metric23"><option value="one">一分差機率</option><option value="winner">預測勝方</option><option value="loss1">弱方恰輸一分</option><option value="cover">弱方 +1.5 涵蓋</option><option value="low">總分不超過 8 分</option><option value="ml">獨贏 ROI 試算</option></select></label></div>
+   <p id="explain23" class="lede"></p>
+   <div class="scroll15"><table class="pin15" id="league23"><thead></thead><tbody></tbody></table></div>
+   <p id="limits23" class="hint16"></p>
+   <details class="detail16"><summary>逐局模型如何使用歷史資料？</summary>
+    <p class="lede">每聯盟從 2023 年起只用前幾季完整逐局紀錄建模。每個半局先估計能否得分，再由該聯盟的得分分布抽出分數。九局上結束時主隊領先即結束，九局下及延長賽下半主隊一旦超前，最後一擊的勝分差另按過去再見得分分布抽樣。</p>
+    <p class="n15">美職與中職採二壘有人的延長賽得分分布。中職 2024 年改制時尚無新制樣本，該季延長先用固定假設。美職打至分勝負，日職和中職上限 12 局，韓職 2024 年 12 局，2025 年起 11 局，已辨識的韓職雙重賽為 9 局。未預測天候、場地時間或臨時提前結束。</p>
+    <div class="scroll15"><table id="fits23" class="pin15"><thead></thead><tbody></tbody></table></div>
+    <p class="n15">從 13,086 場篩出雙方同季至前日各打滿 20 場的比賽。不重用同一天的結果。混合近 20 場得分、對手失分和聯盟均值，再依歷史主客差異修正。整場對照組各自抽出九局總分，若平手則套用相同延長規則。兩組皆以勝率較高一方為預測勝隊，機率相同取主隊。</p>
+    <p class="n15">單項 95% 區間按比賽日分群。四聯盟一分差 Brier 與美職 C 組換篩選後的受讓命中率、ROI 共六項做 Holm 校正。其餘比較屬探索性。歷年比例使用截至前一季的完整逐局樣本。</p>
+   </details>
+  </div>
+ </div>
+ <div id="market23" hidden>
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">MLB　/　弱隊 +1.5　·　歷史收盤</span><span class="chip15 n">原門檻保留</span></div>
+   <h2 class="display">換模型，受讓績效有改善嗎？</h2>
+   <p class="lede">沿用球員模型估計得分與原 C 組。當模型估計弱隊恰輸一分的機率高於去水盤口推算值，就列入該版本通過組。這裡是有收盤價的獨立比較，與四聯盟研究有重疊。</p>
+   <div class="controls"><label>球季<select id="season23"><option value="pooled">2024–26 合計</option><option>2026</option><option>2025</option><option>2024</option></select></label><label>比較<select id="change23"><option value="new">以 v2.3 取代 v2.0</option><option value="both">兩版都通過</option><option value="bothLow">低分組內兩版都通過</option></select></label></div>
+   <div id="pair23" class="duo23"></div>
+   <div id="diff23" aria-live="polite"></div>
+   <div class="line"><h3>各條件的實際場數</h3><button id="saveM23" type="button">匯出美職 CSV</button></div>
+   <div class="scroll15"><table class="pin15" id="group23"><thead></thead><tbody></tbody></table></div>
+   <p class="n15">A 組為收盤 G ≤ −6 個百分點且資料完整的比賽。C 組另要求弱隊先發修正 FIP 較低、關鍵牛棚負荷較輕。低分沿用 v2.2 賽前預估總分低於 8.5。各列可能重疊。每場依收盤十進位價格模擬 1 單位，這些報價和實際先發未必能在開賽前 10 分鐘取得。</p>
+   <h3>改跑 100 萬次會如何？</h3><p id="sense23" class="hint16"></p>
+   <details class="detail16"><summary>比較模型機率的 Brier 分數</summary>
+    <div class="scroll15"><table id="quality23" class="pin15"><thead></thead><tbody></tbody></table></div>
+    <p class="n15">Brier 為每場預測機率與實際 0 或 1 的平方差平均，越低越好。前三項舊版指 v2.0，低分用 v2.2。機率誤差與篩選後損益衡量的目標不同。</p>
+   </details>
+  </div>
+ </div>
+ <div id="sim23" hidden><style>
+#sim23 .layout23{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+#sim23 .inputs23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+#sim23 .inputs23 label{font-size:.9rem;font-weight:600;color:#c8dcf3;min-width:0}
+#sim23 .inputs23 :is(input,select){display:block;width:100%;font-size:1rem;margin-top:4px;padding:8px;min-width:0}
+#sim23 .switch23{display:flex;gap:9px;align-items:center;font-size:.91rem;cursor:pointer;min-height:44px}
+#sim23 .switch23 input{accent-color:var(--aqua);min-height:20px;width:20px;height:20px;margin:0}
+#sim23 .actions23{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}
+#sim23 .actions23 button{font-size:.93rem;line-height:1.45;padding:8px}
+#sim23 #runSim23{font-weight:750;background:var(--aqua);color:#092239;border-color:var(--aqua)}
+#sim23 #runSim23:hover{background:#9df3dc}
+#sim23 :is(input,select,button):focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#sim23 .bigprob23{font-size:clamp(1.6rem,4vw,2rem);line-height:1.3;color:var(--aqua)}
+#sim23 .stack23{display:flex;height:13px;border-radius:5px;overflow:hidden;margin:13px 0 8px}
+#sim23 .dist23{display:grid;grid-template-columns:auto 1fr auto auto;gap:5px 12px;align-items:center;font-size:.94rem}
+#sim23 .dist23 span{width:10px;height:10px;border-radius:3px}
+#sim23 .dist23 :is(small,b){text-align:right}
+#sim23 .events23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;padding-top:10px;border-top:1px solid var(--edge);margin-top:12px}
+#sim23 .events23 b{font-size:1.06rem}
+#sim23 .note23{margin-top:12px}
+@media(min-width:600px){ #sim23 .events23{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:860px){ #sim23 .layout23{grid-template-columns:0.9fr 1.1fr;gap:26px;align-items:start}}
+@media(max-width:380px){ #sim23 .inputs23{gap:8px}#sim23 .dist23{gap:6px 8px;font-size:.87rem}#sim23 .actions23 button{font-size:.85rem;padding:6px}}
+</style>
+<div class="plate board">
+ <div class="line"><span class="eyebrow">Monte Carlo　/　5 萬場</span><span class="chip15 n">假設情境</span></div>
+ <h2 class="display">逐半局試算</h2>
+ <p class="lede">選擇聯盟，調整兩隊打滿九局的預期得分，觀察主客場與延長賽規則如何影響分差。</p>
+ <div class="layout23">
+  <form id="simForm23" autocomplete="off">
+   <div class="inputs23">
+    <label>聯盟<select id="simLeague23"><option value="MLB">美職 MLB</option><option value="NPB">日職 NPB</option><option value="CPBL">中職 CPBL</option><option value="KBO">韓職 KBO</option></select></label>
+    <label>觀察方<select id="simSide23"><option value="away">客隊 +1.5</option><option value="home">主隊 +1.5</option></select></label>
+    <label>客隊預期得分<input type="number" min="1" max="10" step="any" inputmode="decimal" required id="simAway23"></label>
+    <label>主隊預期得分<input type="number" min="1" max="10" step="any" inputmode="decimal" required id="simHome23"></label>
+   </div>
+   <small style="margin-top:6px">每隊可輸入 1 至 10 分。切換聯盟會帶入該聯盟的模型基準值。</small>
+   <label class="switch23" id="simSwitch23" hidden><input id="simDH23" type="checkbox">雙重賽適用九局和局規定</label>
+   <div class="actions23"><button type="submit" id="runSim23">執行 5 萬次模擬</button><button type="button" id="resetSim23">還原基準</button></div>
+   <p class="n15" id="simRule23"></p>
+  </form>
+  <div class="band" id="simResult23" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <small class="note23">+1.5 涵蓋贏球、和局及恰輸一分，依分差統計。這裡不使用即時盤口，也不計算投報率。</small>
+ <details class="detail16 note23"><summary>比賽如何結束？</summary>
+  <p class="lede">主隊在九局上結束時領先就免打九局下。從九局下開始，主隊一旦超前便結束比賽。再見得分的最終分差按聯盟歷史分布抽樣，可包含再見全壘打。</p>
+  <p class="lede">每次試算使用相同亂數起點，方便重複比較。五萬次模擬在機率接近 50% 時，抽樣標準誤約 0.22 個百分點，尚未計入模型及輸入誤差。</p>
+ </details>
+</div>
+<script>
+(()=>{
+ 'use strict';
+ const models={"CPBL": {"base": [3.936531365313653, 4.173431734317344], "cap": 12, "extra": [0.36137931034482756, 0.36620689655172417, 0.15517241379310345, 0.04793103448275862, 0.05344827586206897, 0.00896551724137931, 0.0, 0.0, 0.006896551724137931], "extras_n": 115, "last": "2026-10-06", "league": "CPBL", "n": 1355, "positive": [0.5435277631809424, 0.25731301453844807, 0.11070239971974076, 0.05027150113855316, 0.020493956910141883, 0.009108425293396392, 0.005254860746190226, 0.0019267822736030828, 0.0005254860746190226, 0.0005254860746190226, 0.0, 0.0, 0.0003503240497460151], "through": 2026, "version": "2.3.0", "walk": [0.9549180327868853, 0.03278688524590164, 0.003278688524590164, 0.009016393442622951], "walk_n": 112, "weights": [[0.1204773036810913, 0.09466581950568077, 0.10250728305264091, 0.10904183600844106, 0.11753675485098122, 0.11688329955540122, 0.12292776103951636, 0.10936856365623107, 0.106591378650016], [0.10890247843346856, 0.10058158322932688, 0.12153791189160965, 0.10766975321804016, 0.10797793452189726, 0.12107563993582396, 0.1186101895049672, 0.10289294300825512, 0.11075156625661116]], "year": 2027}, "KBO": {"base": [4.876836948915326, 5.263470958712386], "cap": 11, "extra": [0.6649509151673167, 0.16532061922434038, 0.07805026622364022, 0.03779272183547918, 0.03172381618847679, 0.014672980044677566, 0.007294456236451351, 0.00010291030337957437, 4.783154945811203e-05, 2.3191054282720983e-05, 1.3044968034030554e-05, 2.898881785340123e-06, 1.4494408926700614e-06, 2.898881785340123e-06], "extras_n": 396, "last": "2026-10-12", "league": "KBO", "n": 2858, "positive": [0.507001414427157, 0.2576379066478076, 0.12595473833097595, 0.05891089108910891, 0.028712871287128714, 0.012305516265912305, 0.0050212164073550215, 0.002333804809052334, 0.0011315417256011315, 0.0006364922206506365, 0.00014144271570014144, 7.072135785007072e-05, 0.00014144271570014144], "through": 2026, "version": "2.3.0", "walk": [0.9078947368421053, 0.05789473684210526, 0.017894736842105262, 0.01631578947368421], "walk_n": 180, "weights": [[0.10389163720876307, 0.09276068363796029, 0.11602839983716857, 0.10791487343917373, 0.11099935454915523, 0.11220632541827845, 0.11824117976389444, 0.12957329514621777, 0.10838425099938831], [0.11791762434691552, 0.09735311833326303, 0.11083498481351253, 0.11189116790182704, 0.11145626898310931, 0.10779069238248848, 0.11139414056614963, 0.11710995492643976, 0.11425204774629469]], "year": 2027}, "MLB": {"base": [4.340970072239422, 4.676831785345718], "cap": 0, "extra": [0.4231543624161074, 0.29874161073825506, 0.12793624161073824, 0.08049496644295302, 0.0350251677852349, 0.019546979865771814, 0.008389261744966443, 0.0041946308724832215, 0.0008389261744966443, 0.0008389261744966443, 0.0008389261744966443], "extras_n": 1162, "last": "2026-09-27", "league": "MLB", "n": 9690, "positive": [0.5327881672140671, 0.2549768751256787, 0.11893111692025829, 0.053421811113345395, 0.022476930982863016, 0.010277721920593426, 0.004155774515718211, 0.0016086869093102755, 0.0008043434546551378, 0.0004021717273275689, 4.468574748084099e-05, 2.2342873740420493e-05, 6.702862122126148e-05, 2.2342873740420493e-05], "through": 2026, "version": "2.3.0", "walk": [0.8816105769230769, 0.0733173076923077, 0.030528846153846153, 0.014543269230769231], "walk_n": 822, "weights": [[0.10839105963322766, 0.10326670004596865, 0.11332907887185908, 0.11572821086043945, 0.11670649769073434, 0.11379492974342807, 0.11048738855528817, 0.10811154911028627, 0.11018458548876832], [0.12316655976931587, 0.10277907491085543, 0.11410785758936368, 0.1086380445785572, 0.11242151207615061, 0.11300524706149359, 0.10619500556582548, 0.11105946377701698, 0.10862723467142124]], "year": 2027}, "NPB": {"base": [3.275102759835584, 3.659718144450969], "cap": 12, "extra": [0.8053371657396892, 0.09928085199696725, 0.04930291786934929, 0.02119258172008554, 0.015209297112357616, 0.006888466533674827, 0.0027489711696929973, 2.1617256204884724e-05, 1.045996267978293e-05, 4.1839850719131725e-06, 2.789323381275449e-06, 6.973308453188622e-07], "extras_n": 713, "last": "2026-10-08", "league": "NPB", "n": 3406, "positive": [0.5675907848496681, 0.24599765716516986, 0.11245607184693479, 0.04529480671612651, 0.01780554470909801, 0.006403748535728231, 0.002420929324482624, 0.0011714174150722373, 0.00046856696602889497, 0.00031237797735259666, 7.809449433814917e-05], "through": 2026, "version": "2.3.0", "walk": [0.9340836012861736, 0.05787781350482315, 0.0077170418006430866, 0.0003215434083601286], "walk_n": 301, "weights": [[0.12343586151396384, 0.09735631333327091, 0.10531565595984603, 0.1169159744687906, 0.11098880442772403, 0.11979488563159438, 0.10963402270405168, 0.10810989326492026, 0.10844858869583836], [0.12399288167712634, 0.10883785748181429, 0.11330858961943135, 0.10853475699790806, 0.10861053211888462, 0.11406634082919696, 0.11103533599013454, 0.10406402486029101, 0.10754968042521278]], "year": 2027}}, trials=50000;
+ const get=id=>document.getElementById(id);
+ const league=get('simLeague23'), side=get('simSide23'), dh=get('simDH23'), result=get('simResult23');
+ const inputs=[get('simAway23'),get('simHome23')];
+ const pct=n=>(100*n/trials).toFixed(2)+'%';
+ function node(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+ }
+ function distribution(values,size){
+  return Array.isArray(values)&&values.length===size&&size>0&&
+   values.every(x=>Number.isFinite(x)&&x>=0)&&Math.abs(values.reduce((a,b)=>a+b,0)-1)<1e-8;
+ }
+ function categorical(mass){
+  let s=0;
+  const cdf=mass.map(x=>s+=x);
+  if(!(s>0))throw Error('empty');
+  return u=>{
+   let i=0;
+   while(i<cdf.length-1&&u*s>=cdf[i])i++;
+   return i+1;
+  };
+ }
+ // Independent of the historical replay. Both teams use the same simulated finals.
+ function simulate(fit,mu,cap){
+  let state=20270203;
+  function random(){
+   state=(state+0x6D2B79F5)|0;
+   let t=Math.imul(state^(state>>>15),1|state);
+   t^=t+Math.imul(t^(t>>>7),61|t);
+   return ((t^(t>>>14))>>>0)/4294967296;
+  }
+  const pos=categorical(fit.positive), extra=categorical(fit.extra.slice(1)), walk=categorical(fit.walk);
+  const mean=fit.positive.reduce((sum,p,j)=>sum+(j+1)*p,0);
+  const probs=mu.map((v,k)=>[...fit.weights[k].map(w=>v*w/mean),(1-fit.extra[0])*v/fit.base[k]]);
+  if(probs.some(row=>row.length!==10||row.some(x=>!Number.isFinite(x)||x<0)))throw Error('weights');
+  const runs=(k,i)=>random()<Math.min(.98,probs[k][Math.min(i,9)])?(i<9?pos:extra)(random()):0;
+  const counts=[0,0,0,0,0]; // Away wins by 2+, away by 1, tie, home by 1, home by 2+.
+  let extras=0,skips=0,walks=0,low=0;
+  for(let game=0;game<trials;game++){
+   let a=0,h=0;
+   for(let i=0;;i++){
+    if(i>=100)throw Error('simulation limit');
+    if(i===9)extras++;
+    a+=runs(0,i);
+    if(i===8&&h>a){skips++;break;}
+    h+=runs(1,i);
+    if(i<8)continue;
+    if(h>a){h=a+walk(random());walks++;break;}
+    if(h<a||cap===i+1)break;
+   }
+   counts[Math.max(0,Math.min(4,2+h-a))]++;
+   if(a+h<=8)low++;
+  }
+  return {counts,extras,skips,walks,low};
+ }
+ let stats=null;
+ function render(){
+  if(!stats)return;
+  result.replaceChildren();
+  const home=side.value==='home', name=home?'主隊':'客隊';
+  const [big,small,tied,loss,other]=home?stats.counts.slice().reverse():stats.counts;
+  const line=node(result,'div','','line');
+  node(line,'h3',name+' +1.5 涵蓋率');
+  node(line,'b',pct(trials-other),'bigprob23');
+  const stack=node(result,'div','','stack23');
+  stack.setAttribute('aria-hidden','true');
+  const dist=node(result,'div','','dist23');
+  for(const [text,count,color] of [['贏球',big+small,'#58dbc0'],['和局',tied,'#bfa8f9'],['恰輸一分',loss,'#8cbfff'],['輸兩分以上',other,'#e9a66c']]){
+   const seg=node(stack,'span','');
+   seg.style.width=(100*count/trials)+'%';
+   seg.style.background=color;
+   node(dist,'span','').style.background=color;
+   node(dist,'div',text);
+   node(dist,'small',count.toLocaleString('zh-TW')+' 場');
+   node(dist,'b',pct(count));
+  }
+  const events=node(result,'div','','events23');
+  for(const [label,count] of [['一分差完賽',small+loss],['總分 ≤ 8',stats.low],['進入延長賽',stats.extras],['免打九局下',stats.skips],['主隊再見得分',stats.walks],[name+'贏一分',small]]){
+   const cell=node(events,'div','');
+   node(cell,'small',label);
+   node(cell,'b',pct(count));
+  }
+ }
+ function run(){
+  const fit=models[league.value], cap=dh.checked?9:fit?.cap;
+  stats=null;
+  const rules=get('simRule23');
+  if(!fit||fit.league!==league.value||fit.year!==2027||![0,9,11,12].includes(cap)||
+     !Array.isArray(fit.base)||fit.base.length!==2||!fit.base.every(n=>Number.isFinite(n)&&n>=1&&n<=10)||
+     !Array.isArray(fit.weights)||fit.weights.length!==2||!fit.weights.every(w=>distribution(w,9)&&w.every(x=>x>0))||
+     !distribution(fit.walk,4)||!distribution(fit.positive,fit.positive?.length)||
+     !distribution(fit.extra,fit.extra?.length)||fit.extra[0]<=0||fit.extra[0]>=1){
+   rules.textContent='';
+   result.textContent='暫無這個聯盟的模型。';
+   return;
+  }
+  const runner=['MLB','CPBL'].includes(fit.league)?'二壘有人':'壘上無人';
+  rules.textContent=fit.year+' 年試算暫沿用上季規則　'+(cap===9?'九局平手即和局。':'延長賽每半局從'+runner+'開始，'+(cap?'最多打 '+cap+' 局，平手算和局。':'打到分出勝負。'));
+  if(inputs.some(x=>!x.validity.valid)){
+   result.textContent='請輸入兩隊的預期得分，每隊 1 至 10 分。';
+   return;
+  }
+  try{
+   stats=simulate(fit,inputs.map(x=>x.valueAsNumber),cap);
+   render();
+  }catch{
+   result.textContent='無法完成試算，請檢查聯盟模型參數。';
+  }
+ }
+ function reset(){
+  const fit=models[league.value];
+  inputs.forEach((el,i)=>{el.value=Number(fit?.base?.[i]).toFixed(2);});
+  dh.checked=false;
+  get('simSwitch23').hidden=!['CPBL','KBO'].includes(league.value);
+  run();
+ }
+ inputs.forEach(el=>el.addEventListener('input',()=>{
+  stats=null;
+  result.textContent='得分已調整，請執行模擬以更新結果。';
+ }));
+ get('simForm23').addEventListener('submit',e=>{e.preventDefault();run();});
+ get('resetSim23').addEventListener('click',reset);
+ league.addEventListener('change',reset);
+ dh.addEventListener('change',run);
+ side.addEventListener('change',render);
+ reset();
+})();
+</script>
+</div>
+ <div id="new23" hidden>
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">2027　/　MLB 雙窗鎖定</span><span class="chip15 n">觀察用</span></div>
+   <h2 class="display">同場追蹤新舊模型</h2>
+   <p class="lede">沿用原兩輪賽前紀錄。只對通過資料核對的 MLB 弱隊模擬 10 萬次，賽後以核實比分及有效後窗國際報價比較 +1.5 績效。</p>
+   <div id="watch23"></div>
+   <div class="modes"><a href="#v22" data-open15="v22">低分與主客</a><a href="#v17" data-open15="v17">賽後診斷</a></div>
+  </div>
+  <div class="plate"><div class="line"><h2>逐場預測</h2><button type="button" id="saveLive23">匯出逐場 CSV</button></div><div id="log23"></div></div>
+ </div>
+ <div class="credit15">逐局資料經重新彙整。中職含<a href="https://github.com/rebas-tw/rebas.tw-open-data">野球革命 rebas.tw Open Data</a> 資料，原資料庫依 <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a> 授權。韓職由 slothman3878 的 <a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">KBO Play-by-Play v0</a> 逐球資料轉為每半局得分，依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權。亞洲獨贏價來自 <a href="https://www.betexplorer.com/baseball/">BetExplorer</a>。<br><span lang="en">This uses data sourced from the Nippon Baseball Data Repository, which can be accessed here: <a href="https://github.com/armstjc/Nippon-Baseball-Data-Repository">https://github.com/armstjc/Nippon-Baseball-Data-Repository</a></span></div>
+ <p class="credit15">歷史球員資料來自 <a href="https://www.retrosheet.org/downloads/csvdownloads.html" rel="noopener">Retrosheet</a>。<span lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</span></p>
+
+</section>
+<script>
+(()=>{
+ 'use strict';
+ const data={"fits": [{"base": [4.509706732755059, 4.818256918628666], "cap": 0, "extras_n": 275, "last": "2023-10-01", "league": "MLB", "n": 2421, "walk_n": 192, "year": 2024}, {"base": [4.388808589717117, 4.6712781333883955], "cap": 0, "extras_n": 577, "last": "2024-09-30", "league": "MLB", "n": 4843, "walk_n": 400, "year": 2025}, {"base": [4.351459251101321, 4.677794603524229], "cap": 0, "extras_n": 877, "last": "2025-09-28", "league": "MLB", "n": 7264, "walk_n": 620, "year": 2026}, {"base": [4.340970072239422, 4.676831785345718], "cap": 0, "extras_n": 1162, "last": "2026-09-27", "league": "MLB", "n": 9690, "walk_n": 822, "year": 2027}, {"base": [3.35906432748538, 3.7362573099415206], "cap": 12, "extras_n": 169, "last": "2023-10-10", "league": "NPB", "n": 855, "walk_n": 78, "year": 2024}, {"base": [3.2586713697824807, 3.6184597295708407], "cap": 12, "extras_n": 374, "last": "2024-10-09", "league": "NPB", "n": 1701, "walk_n": 157, "year": 2025}, {"base": [3.2164383561643834, 3.5853228962818005], "cap": 12, "extras_n": 571, "last": "2025-10-05", "league": "NPB", "n": 2555, "walk_n": 229, "year": 2026}, {"base": [3.275102759835584, 3.659718144450969], "cap": 12, "extras_n": 713, "last": "2026-10-08", "league": "NPB", "n": 3406, "walk_n": 301, "year": 2027}, {"base": [4.1331058020477816, 4.389078498293515], "cap": 12, "extras_n": 0, "last": "2023-10-25", "league": "CPBL", "n": 293, "walk_n": 19, "year": 2024}, {"base": [4.145285935085008, 4.3639876352395675], "cap": 12, "extras_n": 34, "last": "2024-10-11", "league": "CPBL", "n": 647, "walk_n": 53, "year": 2025}, {"base": [3.999000999000999, 4.322177822177822], "cap": 12, "extras_n": 76, "last": "2025-10-06", "league": "CPBL", "n": 1001, "walk_n": 81, "year": 2026}, {"base": [3.936531365313653, 4.173431734317344], "cap": 12, "extras_n": 115, "last": "2026-10-06", "league": "CPBL", "n": 1355, "walk_n": 112, "year": 2027}, {"base": [4.388268156424581, 4.979050279329609], "cap": 12, "extras_n": 125, "last": "2023-10-17", "league": "KBO", "n": 716, "walk_n": 47, "year": 2024}, {"base": [4.83717679944095, 5.389587700908455], "cap": 11, "extras_n": 225, "last": "2024-10-01", "league": "KBO", "n": 1431, "walk_n": 95, "year": 2025}, {"base": [4.801587301587301, 5.259103641456582], "cap": 11, "extras_n": 320, "last": "2025-10-04", "league": "KBO", "n": 2142, "walk_n": 134, "year": 2026}, {"base": [4.876836948915326, 5.263470958712386], "cap": 11, "extras_n": 396, "last": "2026-10-12", "league": "KBO", "n": 2858, "walk_n": 180, "year": 2027}], "leagues": {"CPBL": {"2024": {"changed": 4, "cover": {"actual": 0.6404109589041096, "full": {"mean": 0.6432203767123288, "score": 0.23197471961541094}, "half": {"mean": 0.6314267123287671, "score": 0.23109815531849312}, "n": 292}, "decisive": 293, "extras": 0.1033066440677966, "full": {"correct": 154, "roi": -0.07453287197231834, "wins": 151}, "half": {"correct": 150, "roi": -0.10186851211072663, "wins": 147}, "loss1": {"actual": 0.14726027397260275, "full": {"mean": 0.19109318493150684, "score": 0.12719416407226028}, "half": {"mean": 0.16616404109589045, "score": 0.1252396364191781}, "n": 292}, "low": {"actual": 0.576271186440678, "full": {"mean": 0.48222772881355935, "score": 0.254889406938983}, "half": {"mean": 0.547912406779661, "score": 0.2458678351661017}, "n": 295}, "n": 295, "one": {"actual": 0.2711864406779661, "full": {"mean": 0.36371766101694913, "score": 0.20594806016440678}, "half": {"mean": 0.3168322711864407, "score": 0.1993532454440678}, "n": 295}, "priced": 289, "prior": {"actual": 0.2711864406779661, "half": {"mean": 0.3168322711864407, "score": 0.1993532454440678}, "historical": {"mean": 0.25938566552901016, "score": 0.19778361336449832}, "n": 295}, "refund": 2, "skips": 0.4268850169491526, "walk": 0.09517569491525424}, "2025": {"changed": 3, "cover": {"actual": 0.6288659793814433, "full": {"mean": 0.6499853608247422, "score": 0.2359965287814433}, "half": {"mean": 0.6365647766323024, "score": 0.23397500360034362}, "n": 291}, "decisive": 294, "extras": 0.10559530405405407, "full": {"correct": 148, "roi": -0.13976351351351352, "wins": 148}, "half": {"correct": 145, "roi": -0.15807432432432433, "wins": 145}, "loss1": {"actual": 0.140893470790378, "full": {"mean": 0.19270862542955325, "score": 0.12277368413780067}, "half": {"mean": 0.16750670103092782, "score": 0.11949411390412372}, "n": 291}, "low": {"actual": 0.581081081081081, "full": {"mean": 0.5227003378378378, "score": 0.24896816431959462}, "half": {"mean": 0.5747737837837837, "score": 0.24362850875202705}, "n": 296}, "n": 296, "one": {"actual": 0.26013513513513514, "full": {"mean": 0.3693216554054054, "score": 0.20537258236993244}, "half": {"mean": 0.3231922635135135, "score": 0.19680409220844597}, "n": 296}, "priced": 296, "prior": {"actual": 0.26013513513513514, "half": {"mean": 0.3231922635135135, "score": 0.19680409220844597}, "historical": {"mean": 0.276661514683153, "score": 0.19273796782432528}, "n": 296}, "refund": 2, "skips": 0.41904787162162166, "walk": 0.09732378378378378}, "2026": {"changed": 1, "cover": {"actual": 0.5951557093425606, "full": {"mean": 0.6518145328719722, "score": 0.2468012242858132}, "half": {"mean": 0.6378932179930795, "score": 0.2433031933065744}, "n": 289}, "decisive": 294, "extras": 0.11153430508474575, "full": {"correct": 151, "roi": -0.10066202090592333, "wins": 145}, "half": {"correct": 152, "roi": -0.0949477351916376, "wins": 146}, "loss1": {"actual": 0.1522491349480969, "full": {"mean": 0.20015512110726644, "score": 0.1315583025816609}, "half": {"mean": 0.17313868512110725, "score": 0.13018848948235293}, "n": 289}, "low": {"actual": 0.6406779661016949, "full": {"mean": 0.6099749491525424, "score": 0.23590116285050852}, "half": {"mean": 0.6368546440677966, "score": 0.2328465693945763}, "n": 295}, "n": 295, "one": {"actual": 0.288135593220339, "full": {"mean": 0.38190505084745763, "score": 0.2135489255020339}, "half": {"mean": 0.33374166101694913, "score": 0.20713864531016948}, "n": 295}, "priced": 287, "prior": {"actual": 0.288135593220339, "half": {"mean": 0.33374166101694913, "score": 0.20713864531016948}, "historical": {"mean": 0.2767232767232768, "score": 0.2052437141077314}, "n": 295}, "refund": 1, "skips": 0.43138762711864403, "walk": 0.09973959322033898}, "pooled": {"changed": 8, "cover": {"actual": 0.6215596330275229, "delta": {"ci": [-0.004148283158489091, -0.00010665160160264588], "holm": null, "p": 0.039128477872937745, "value": -0.002127467380045868}, "full": {"mean": 0.6483262500000001, "score": 0.2382306901625}, "half": {"mean": 0.635284506880734, "score": 0.23610322278245416}, "n": 872}, "decisive": 881, "extras": 0.10681071106094808, "full": {"correct": 453, "roi": -0.10527522935779816, "wins": 444}, "half": {"correct": 447, "roi": -0.1186697247706422, "wins": 438}, "hitGap": {"ci": [-0.013076999374106162, -0.0005438859834420778], "holm": null, "p": 0.03324697002797472, "value": -0.00681044267877412}, "loss1": {"actual": 0.14678899082568808, "delta": {"ci": [-0.0035048747574044246, -0.0009009807435130062], "holm": null, "p": 0.0009644930522365252, "value": -0.0022029277504587155}, "full": {"mean": 0.19463560779816513, "score": 0.1271653525680046}, "half": {"mean": 0.16892365825688074, "score": 0.12496242481754587}, "n": 872}, "low": {"actual": 0.5993227990970654, "delta": {"ci": [-0.009219314713839466, -0.002390181427244054], "holm": null, "p": 0.0009131386085397609, "value": -0.00580474807054176}, "full": {"mean": 0.5382833972911963, "score": 0.24658893309988714}, "half": {"mean": 0.5865003611738149, "score": 0.24078418502934537}, "n": 886}, "n": 886, "one": {"actual": 0.27313769751693, "delta": {"ci": [-0.009959101534615992, -0.004426397532878367], "holm": 2.030948939247999e-06, "p": 5.077372348119998e-07, "value": -0.007192749533747179}, "full": {"mean": 0.3716454966139955, "score": 0.20828656337821666}, "half": {"mean": 0.3245871557562076, "score": 0.2010938138444695}, "n": 886}, "priced": 872, "prior": {"actual": 0.27313769751693, "delta": {"ci": [-0.0006293105167093668, 0.005653281139490294], "holm": null, "p": 0.11670342892034893, "value": 0.0025119853113904633}, "half": {"mean": 0.3245871557562076, "score": 0.2010938138444695}, "historical": {"mean": 0.27092996197588926, "score": 0.1985818285330791}, "n": 886}, "refund": 5, "roiGap": {"ci": [-0.02537794487782575, -0.0014110459478623247], "holm": null, "p": 0.028572688416455896, "value": -0.013394495412844036}, "skips": 0.425765914221219, "walk": 0.09741292325056433}}, "KBO": {"2024": {"changed": 7, "cover": {"actual": 0.6146179401993356, "full": {"mean": 0.6214649169435217, "score": 0.24040815247740863}, "half": {"mean": 0.6160229235880399, "score": 0.2375166119242525}, "n": 602}, "decisive": 607, "extras": 0.08535204545454544, "full": {"correct": 306, "roi": -0.10386824324324324, "wins": 293}, "half": {"correct": 305, "roi": -0.10645270270270271, "wins": 292}, "loss1": {"actual": 0.09966777408637874, "full": {"mean": 0.15754397009966778, "score": 0.09367425251046513}, "half": {"mean": 0.14234546511627907, "score": 0.09382845504036545}, "n": 602}, "low": {"actual": 0.3685064935064935, "full": {"mean": 0.2418753246753247, "score": 0.2517204415405844}, "half": {"mean": 0.36701430194805196, "score": 0.23507657290535716}, "n": 616}, "n": 616, "one": {"actual": 0.19805194805194806, "full": {"mean": 0.3046920454545455, "score": 0.1704638615318182}, "half": {"mean": 0.2751716233766234, "score": 0.1649950626142857}, "n": 616}, "priced": 592, "prior": {"actual": 0.19805194805194806, "half": {"mean": 0.2751716233766234, "score": 0.1649950626142857}, "historical": {"mean": 0.24022346368715083, "score": 0.1606058106557467}, "n": 616}, "refund": 6, "skips": 0.4595515746753247, "walk": 0.09374926948051948}, "2025": {"changed": 5, "cover": {"actual": 0.6151315789473685, "full": {"mean": 0.6244446546052632, "score": 0.2401199241620066}, "half": {"mean": 0.6166854605263158, "score": 0.2361810785861842}, "n": 608}, "decisive": 594, "extras": 0.09020273170731707, "full": {"correct": 321, "roi": -0.06448453608247422, "wins": 305}, "half": {"correct": 320, "roi": -0.07216494845360824, "wins": 303}, "loss1": {"actual": 0.11842105263157894, "full": {"mean": 0.16098598684210527, "score": 0.10563000402861841}, "half": {"mean": 0.142270625, "score": 0.10415843344276317}, "n": 608}, "low": {"actual": 0.4715447154471545, "full": {"mean": 0.3775567479674797, "score": 0.2588027652084553}, "half": {"mean": 0.47732265040650407, "score": 0.2492333036411382}, "n": 615}, "n": 615, "one": {"actual": 0.2601626016260163, "full": {"mean": 0.3074348943089431, "score": 0.195106564462439}, "half": {"mean": 0.2724787642276423, "score": 0.19281959760585365}, "n": 615}, "priced": 582, "prior": {"actual": 0.2601626016260163, "half": {"mean": 0.2724787642276423, "score": 0.19281959760585365}, "historical": {"mean": 0.22152341020265554, "score": 0.19397100945505008}, "n": 615}, "refund": 20, "skips": 0.4473105528455285, "walk": 0.08500858536585365}, "2026": {"changed": 5, "cover": {"actual": 0.5818476499189628, "full": {"mean": 0.617823776337115, "score": 0.2461814871606159}, "half": {"mean": 0.6123310858995137, "score": 0.2432401478936791}, "n": 617}, "decisive": 603, "extras": 0.090861647819063, "full": {"correct": 319, "roi": -0.06900974025974026, "wins": 318}, "half": {"correct": 318, "roi": -0.07193181818181818, "wins": 317}, "loss1": {"actual": 0.1312803889789303, "full": {"mean": 0.15797200972447326, "score": 0.11424503678622365}, "half": {"mean": 0.1409018152350081, "score": 0.11329171380551054}, "n": 617}, "low": {"actual": 0.3974151857835218, "full": {"mean": 0.3007577382875606, "score": 0.25247348829983846}, "half": {"mean": 0.41590109854604207, "score": 0.24234560999030694}, "n": 619}, "n": 619, "one": {"actual": 0.2294022617124394, "full": {"mean": 0.3025213408723748, "score": 0.18150870242439418}, "half": {"mean": 0.2711975767366721, "score": 0.1782079729147011}, "n": 619}, "priced": 616, "prior": {"actual": 0.2294022617124394, "half": {"mean": 0.2711975767366721, "score": 0.1782079729147011}, "historical": {"mean": 0.23249299719887953, "score": 0.176786416679504}, "n": 619}, "refund": 16, "skips": 0.44256087237479813, "walk": 0.08689100161550889}, "pooled": {"changed": 17, "cover": {"actual": 0.6037219485495348, "delta": {"ci": [-0.005050244068918387, -0.0014635291667685361], "holm": null, "p": 0.000398417371421601, "value": -0.003256886617843462}, "full": {"mean": 0.6212268746579092, "score": 0.2422619590914067}, "half": {"mean": 0.6149966283524905, "score": 0.23900507247356323}, "n": 1827}, "decisive": 1804, "extras": 0.08880805405405406, "full": {"correct": 946, "roi": -0.07906703910614525, "wins": 916}, "half": {"correct": 943, "roi": -0.08342458100558658, "wins": 912}, "hitGap": {"ci": [-0.005883151434476831, 0.0025572090841442362], "holm": null, "p": 0.4390396655132348, "value": -0.0016629711751662971}, "loss1": {"actual": 0.11658456486042693, "delta": {"ci": [-0.00152688859297173, 5.175103863904623e-06], "holm": null, "p": 0.05156082828213785, "value": -0.0007608567445539127}, "full": {"mean": 0.15883397920087575, "score": 0.10459996177219485}, "half": {"mean": 0.1418330213464696, "score": 0.10383910502764095}, "n": 1827}, "low": {"actual": 0.41243243243243244, "delta": {"ci": [-0.017171785193008694, -0.007051997095423743], "holm": null, "p": 3.443332480982038e-06, "value": -0.012111891144216218}, "full": {"mean": 0.30668196756756755, "score": 0.2543268009998919}, "half": {"mean": 0.4200416324324324, "score": 0.24221490985567568}, "n": 1850}, "n": 1850, "one": {"actual": 0.22918918918918918, "delta": {"ci": [-0.004994851503143994, -0.002376409379558706], "holm": 2.758184013999252e-07, "p": 5.5163680279985034e-08, "value": -0.00368563044135135}, "full": {"mean": 0.30487755135135136, "score": 0.18235143926956757}, "half": {"mean": 0.2729467351351351, "score": 0.1786658088282162}, "n": 1850}, "priced": 1790, "prior": {"actual": 0.22918918918918918, "delta": {"ci": [-0.00014148264044869284, 0.00325024396887167], "holm": null, "p": 0.07231986352117435, "value": 0.0015543806642114885}, "half": {"mean": 0.2729467351351351, "score": 0.1786658088282162}, "historical": {"mean": 0.2314203871200132, "score": 0.17711142816400471}, "n": 1850}, "refund": 42, "roiGap": {"ci": [-0.012220003111021602, 0.0035049193121389184], "holm": null, "p": 0.27660903172715545, "value": -0.004357541899441341}, "skips": 0.4497972648648649, "walk": 0.08854884324324325}}, "MLB": {"2024": {"changed": 26, "cover": {"actual": 0.588968824940048, "full": {"mean": 0.6306919184652278, "score": 0.2443921837733813}, "half": {"mean": 0.6203485035971222, "score": 0.2430215561416307}, "n": 2085}, "decisive": 2115, "extras": 0.10034744208037825, "full": {"correct": 1151, "roi": null, "wins": 0}, "half": {"correct": 1149, "roi": null, "wins": 0}, "loss1": {"actual": 0.13717026378896882, "full": {"mean": 0.18123202877697842, "score": 0.11971019678839329}, "half": {"mean": 0.15729576978417267, "score": 0.11805563947510792}, "n": 2085}, "low": {"actual": 0.51725768321513, "full": {"mean": 0.43065662884160755, "score": 0.2554721991203309}, "half": {"mean": 0.5093294373522459, "score": 0.24792149181957443}, "n": 2115}, "n": 2115, "one": {"actual": 0.2784869976359338, "full": {"mean": 0.34667676122931446, "score": 0.20574533263673758}, "half": {"mean": 0.30304994326241136, "score": 0.20159738677536643}, "n": 2115}, "priced": 0, "prior": {"actual": 0.2784869976359338, "half": {"mean": 0.30304994326241136, "score": 0.20159738677536643}, "historical": {"mean": 0.27715819909128464, "score": 0.20093375548922945}, "n": 2115}, "refund": 0, "skips": 0.428775938534279, "walk": 0.09898243971631206}, "2025": {"changed": 24, "cover": {"actual": 0.6207556193208991, "full": {"mean": 0.6276011095169776, "score": 0.2344080439631755}, "half": {"mean": 0.6176569918699187, "score": 0.23396281185743664}, "n": 2091}, "decisive": 2118, "extras": 0.09995228989612841, "full": {"correct": 1146, "roi": null, "wins": 0}, "half": {"correct": 1142, "roi": null, "wins": 0}, "loss1": {"actual": 0.15016738402678145, "full": {"mean": 0.18083974653275944, "score": 0.1275032035934481}, "half": {"mean": 0.15656687709230035, "score": 0.12611139196021043}, "n": 2091}, "low": {"actual": 0.5070821529745042, "full": {"mean": 0.42180955618508026, "score": 0.25738310131029274}, "half": {"mean": 0.5017009867799811, "score": 0.24938298884254012}, "n": 2118}, "n": 2118, "one": {"actual": 0.29650613786591123, "full": {"mean": 0.3455572710103872, "score": 0.21078017226373938}, "half": {"mean": 0.3021535033050047, "score": 0.2084409644611898}, "n": 2118}, "priced": 0, "prior": {"actual": 0.29650613786591123, "half": {"mean": 0.3021535033050047, "score": 0.2084409644611898}, "historical": {"mean": 0.27772042122651247, "score": 0.2089431512234082}, "n": 2118}, "refund": 0, "skips": 0.4283562039660057, "walk": 0.0977956090651558}, "2026": {"changed": 25, "cover": {"actual": 0.6161904761904762, "full": {"mean": 0.6322254238095237, "score": 0.23785858053147618}, "half": {"mean": 0.6218221238095238, "score": 0.23665495871619047}, "n": 2100}, "decisive": 2122, "extras": 0.09932942978322339, "full": {"correct": 1136, "roi": null, "wins": 0}, "half": {"correct": 1129, "roi": null, "wins": 0}, "loss1": {"actual": 0.14809523809523809, "full": {"mean": 0.17954616666666667, "score": 0.12663724498128573}, "half": {"mean": 0.15637441904761903, "score": 0.12557388022247618}, "n": 2100}, "low": {"actual": 0.5084825636192272, "full": {"mean": 0.4090676908576814, "score": 0.26060764342507065}, "half": {"mean": 0.4932424835061263, "score": 0.250296414354524}, "n": 2122}, "n": 2122, "one": {"actual": 0.2770970782280867, "full": {"mean": 0.3447695523091423, "score": 0.20520728431211122}, "half": {"mean": 0.3027365975494816, "score": 0.20106691567445806}, "n": 2122}, "priced": 0, "prior": {"actual": 0.2770970782280867, "half": {"mean": 0.3027365975494816, "score": 0.20106691567445806}, "historical": {"mean": 0.28303964757709243, "score": 0.20034960159601206}, "n": 2122}, "refund": 0, "skips": 0.43186709236569276, "walk": 0.09835222902921772}, "pooled": {"changed": 75, "cover": {"actual": 0.6086679413639261, "delta": {"ci": [-0.0017600725774796744, -0.0002527842604425688], "holm": null, "p": 0.008967839068650361, "value": -0.0010064284189611216}, "full": {"mean": 0.6301752644996813, "score": 0.2388795319009879}, "half": {"mean": 0.6199448470363289, "score": 0.23787310348202678}, "n": 6276}, "decisive": 6355, "extras": 0.09987582061369, "full": {"correct": 3433, "roi": null, "wins": 0}, "half": {"correct": 3420, "roi": null, "wins": 0}, "hitGap": {"ci": [-0.0047219347281629315, 0.0006306680090441279], "holm": null, "p": 0.13378310840502725, "value": -0.002045633359559402}, "loss1": {"actual": 0.1451561504142766, "delta": {"ci": [-0.0018528382265997755, -0.0008855607908635763], "holm": null, "p": 4.421892376136816e-08, "value": -0.001369199508731676}, "full": {"mean": 0.1805372275334608, "score": 0.12462446996150416}, "half": {"mean": 0.15674463033779476, "score": 0.12325527045277246}, "n": 6276}, "low": {"actual": 0.5109362706530292, "delta": {"ci": [-0.010699728503096058, -0.006544775740963736], "holm": null, "p": 3.0835012307977662e-15, "value": -0.008622252122029897}, "full": {"mean": 0.42049929976396533, "score": 0.2578238440696617}, "half": {"mean": 0.5014154209284029, "score": 0.2492015919476318}, "n": 6355}, "n": 6355, "one": {"actual": 0.2840283241542093, "delta": {"ci": [-0.004490184724048813, -0.0025950111443068117], "holm": 5.31678562429002e-12, "p": 8.8613093738167e-13, "value": -0.003542597934177812}, "full": {"mean": 0.3456668198269079, "score": 0.20724368854313138}, "half": {"mean": 0.30264654760031473, "score": 0.20370109060895358}, "n": 6355}, "priced": 0, "prior": {"actual": 0.2840283241542093, "delta": {"ci": [-0.0002238526228768694, 0.0008098759375152527], "holm": null, "p": 0.2658708100497486, "value": 0.0002930116573191916}, "half": {"mean": 0.30264654760031473, "score": 0.20370109060895358}, "historical": {"mean": 0.2793094532485304, "score": 0.20340807895163437}, "n": 6355}, "refund": 0, "roiGap": {"ci": null, "holm": null, "p": null, "value": null}, "skips": 0.429668217151849, "walk": 0.09837645790715971}}, "NPB": {"2024": {"changed": 6, "cover": {"actual": 0.6460905349794238, "full": {"mean": 0.6644799314128944, "score": 0.22926254584348424}, "half": {"mean": 0.6513114677640603, "score": 0.2282323823185185}, "n": 729}, "decisive": 714, "extras": 0.12368171428571428, "full": {"correct": 384, "roi": -0.05368131868131868, "wins": 380}, "half": {"correct": 382, "roi": -0.05947802197802196, "wins": 378}, "loss1": {"actual": 0.16323731138545952, "full": {"mean": 0.1882637997256516, "score": 0.13628867176255144}, "half": {"mean": 0.1684316049382716, "score": 0.13521517971412894}, "n": 729}, "low": {"actual": 0.7156462585034014, "full": {"mean": 0.7554022721088436, "score": 0.20424775441863943}, "half": {"mean": 0.7353531156462584, "score": 0.20264843064816324}, "n": 735}, "n": 735, "one": {"actual": 0.3142857142857143, "full": {"mean": 0.36002789115646255, "score": 0.21738083295972788}, "half": {"mean": 0.3253009523809524, "score": 0.2154483096519728}, "n": 735}, "priced": 728, "prior": {"actual": 0.3142857142857143, "half": {"mean": 0.3253009523809524, "score": 0.2154483096519728}, "historical": {"mean": 0.32748538011695905, "score": 0.2156844352596892}, "n": 735}, "refund": 21, "skips": 0.4316771972789116, "walk": 0.08538742857142857}, "2025": {"changed": 9, "cover": {"actual": 0.6372413793103449, "full": {"mean": 0.6723392689655172, "score": 0.23060678317586206}, "half": {"mean": 0.6565290482758621, "score": 0.22965991005462072}, "n": 725}, "decisive": 717, "extras": 0.12501370572207085, "full": {"correct": 413, "roi": 0.011109589041095885, "wins": 411}, "half": {"correct": 412, "roi": 0.008739726027397256, "wins": 410}, "loss1": {"actual": 0.16827586206896553, "full": {"mean": 0.19221855172413793, "score": 0.13886473783186207}, "half": {"mean": 0.17049160000000002, "score": 0.13734539551572414}, "n": 725}, "low": {"actual": 0.7138964577656676, "full": {"mean": 0.7687287057220707, "score": 0.20556840353365124}, "half": {"mean": 0.7448951634877384, "score": 0.20335438033092643}, "n": 734}, "n": 734, "one": {"actual": 0.3460490463215259, "full": {"mean": 0.36859257493188013, "score": 0.22666389741430518}, "half": {"mean": 0.3304409400544959, "score": 0.22627427470395095}, "n": 734}, "priced": 730, "prior": {"actual": 0.3460490463215259, "half": {"mean": 0.3304409400544959, "score": 0.22627427470395095}, "historical": {"mean": 0.32216343327454444, "score": 0.2268696263721184}, "n": 734}, "refund": 17, "skips": 0.43130252043596734, "walk": 0.08491623978201635}, "2026": {"changed": 7, "cover": {"actual": 0.5986301369863014, "full": {"mean": 0.6585295616438356, "score": 0.24486699692328767}, "half": {"mean": 0.6460209452054794, "score": 0.2419711144519178}, "n": 730}, "decisive": 720, "extras": 0.11626921088435374, "full": {"correct": 409, "roi": -0.007066848567530699, "wins": 409}, "half": {"correct": 408, "roi": -0.009208731241473402, "wins": 408}, "loss1": {"actual": 0.1410958904109589, "full": {"mean": 0.18704380821917807, "score": 0.12173363152410958}, "half": {"mean": 0.1672493424657534, "score": 0.11944109677671232}, "n": 730}, "low": {"actual": 0.6761904761904762, "full": {"mean": 0.6714719863945579, "score": 0.22075303858462586}, "half": {"mean": 0.6760511564625851, "score": 0.21967105350503402}, "n": 735}, "n": 735, "one": {"actual": 0.28435374149659864, "full": {"mean": 0.35906989115646265, "score": 0.20905360532530612}, "half": {"mean": 0.32476749659863946, "score": 0.20501994198217688}, "n": 735}, "priced": 733, "prior": {"actual": 0.28435374149659864, "half": {"mean": 0.32476749659863946, "score": 0.20501994198217688}, "historical": {"mean": 0.3291585127201566, "score": 0.2055041587178795}, "n": 735}, "refund": 15, "skips": 0.43788117006802724, "walk": 0.08768216326530613}, "pooled": {"changed": 22, "cover": {"actual": 0.6272893772893773, "delta": {"ci": [-0.0030089767239511677, -0.00024328190855798766], "holm": null, "p": 0.021287543050193713, "value": -0.0016261293162545777}, "full": {"mean": 0.6651000091575092, "score": 0.2349245519580586}, "half": {"mean": 0.651275141941392, "score": 0.23329842264180403}, "n": 2184}, "decisive": 2151, "extras": 0.12165335299455532, "full": {"correct": 1206, "roi": -0.01649931538110452, "wins": 1200}, "half": {"correct": 1202, "roi": -0.019931538110451848, "wins": 1196}, "hitGap": {"ci": [-0.006145382726574685, 0.0024261823546546483], "holm": null, "p": 0.3942430032595271, "value": -0.0018596001859600185}, "loss1": {"actual": 0.1575091575091575, "delta": {"ci": [-0.0023796146574439877, -0.0008783058994241415], "holm": null, "p": 2.451461698687696e-05, "value": -0.0016289602784340645}, "full": {"mean": 0.189168836996337, "score": 0.13227881302912087}, "half": {"mean": 0.16872027014652016, "score": 0.13064985275068677}, "n": 2184}, "low": {"actual": 0.7019056261343013, "delta": {"ci": [-0.002488708810888101, -0.0007743175372062726], "holm": null, "p": 0.00020784825353594553, "value": -0.0016315131740471868}, "full": {"mean": 0.7318509301270417, "score": 0.21019182897055355}, "half": {"mean": 0.7187546234119782, "score": 0.20856031579650636}, "n": 2204}, "n": 2204, "one": {"actual": 0.31488203266787657, "delta": {"ci": [-0.0035397751170117807, -0.0006990000715544609], "holm": 0.01061278939352554, "p": 0.003537596464508513, "value": -0.002119387594283121}, "full": {"mean": 0.36256071687840286, "score": 0.217695377877314}, "half": {"mean": 0.3268348275862069, "score": 0.21557599028303087}, "n": 2204}, "priced": 2191, "prior": {"actual": 0.31488203266787657, "delta": {"ci": [-0.0007735863319104756, -0.00010340073419472506], "holm": null, "p": 0.010443983185177613, "value": -0.0004384935330526003}, "half": {"mean": 0.3268348275862069, "score": 0.21557599028303087}, "historical": {"mean": 0.32627097153302886, "score": 0.21601448381608343}, "n": 2204}, "refund": 53, "roiGap": {"ci": [-0.011147485992378279, 0.004283040533683618], "holm": null, "p": 0.38241864149479626, "value": -0.00343222272934733}, "skips": 0.4336213475499093, "walk": 0.0859957667876588}}}, "mlb": {"2024": {"accuracy": {"cover": {"actual": 0.6302864938608458, "half": {"mean": 0.6485838062755798, "score": 0.23444598543751705}, "n": 733, "v15": {"mean": 0.6280896316507504, "score": 0.2345390258196453}, "v20": {"mean": 0.649773767301897, "score": 0.2332082903823357}}, "loss1": {"actual": 0.165075034106412, "half": {"mean": 0.1615461937244202, "score": 0.13769894130122784}, "n": 733, "v15": {"mean": 0.13950331514324693, "score": 0.13819314456466575}, "v20": {"mean": 0.1657656977755327, "score": 0.1376558041632308}}, "low": {"actual": 0.5225102319236017, "half": {"mean": 0.5337171623465211, "score": 0.24780816015579807}, "n": 733, "poisson": {"mean": 0.5227524203898938, "score": 0.24825112156259269}, "v22": {"mean": 0.5366613447839268, "score": 0.24782336383596157}}, "one": {"actual": 0.3015006821282401, "half": {"mean": 0.30453410641200546, "score": 0.21046027304665757}, "n": 733, "v15": {"mean": 0.27250462482946797, "score": 0.21106992662387447}, "v20": {"mean": 0.31693531056393925, "score": 0.21065071868204105}}}, "both": {"hit": {"ci": null, "holm": null, "p": null, "value": -0.09422492401215798}, "roi": {"ci": null, "holm": null, "p": null, "value": -0.13445931001202646}}, "bothLow": {"hit": {"ci": null, "holm": null, "p": null, "value": -0.12571428571428567}, "roi": {"ci": null, "holm": null, "p": null, "value": -0.18170035615813243}}, "groups": {"a": {"away": 462, "hit": 462, "loss1": 121, "ml": -0.06046407150829554, "n": 733, "profit": -26.55125140757256, "roi": -0.03622271679068562, "win": 341}, "both": {"away": 21, "hit": 15, "loss1": 3, "ml": 0.1768934240362811, "n": 21, "profit": 1.9015418409878717, "roi": 0.09054961147561294, "win": 12}, "bothLow": {"away": 14, "hit": 10, "loss1": 2, "ml": 0.1901700680272108, "n": 14, "profit": 1.2907614177074482, "roi": 0.09219724412196059, "win": 8}, "c": {"away": 126, "hit": 134, "loss1": 36, "ml": 0.03419396027690478, "n": 191, "profit": 13.044692464421061, "roi": 0.06829681918545058, "win": 98}, "new": {"away": 67, "hit": 63, "loss1": 10, "ml": 0.14733929761760245, "n": 93, "profit": 3.0243023316616355, "roi": 0.032519379910340165, "win": 53}, "newLow": {"away": 44, "hit": 37, "loss1": 6, "ml": 0.12348794568332382, "n": 56, "profit": 0.4255380419907273, "roi": 0.007598893606977274, "win": 31}, "old": {"away": 47, "hit": 38, "loss1": 13, "ml": 0.09674772036474161, "n": 47, "profit": 10.575419309919052, "roi": 0.2250089214876394, "win": 25}, "oldLow": {"away": 25, "hit": 21, "loss1": 8, "ml": 0.07809523809523806, "n": 25, "profit": 6.847440007002326, "roi": 0.273897600280093, "win": 13}}, "new": {"hit": {"ci": [-0.2581889963152266, -0.003993570603098684], "holm": null, "p": 0.04336401201289288, "value": -0.13109128345916266}, "roi": {"ci": [-0.38555727699061204, 0.0005781938360135408], "holm": null, "p": 0.050675457575754757, "value": -0.19248954157729925}}, "sensitivity": {"both": {"away": 22, "hit": 16, "loss1": 3, "ml": 0.21521645021645017, "n": 22, "profit": 2.406592346038377, "roi": 0.10939056118356259, "win": 13}, "changed": 3, "n": 191, "repeat": {"away": 69, "hit": 66, "loss1": 12, "ml": 0.1325266112337191, "n": 96, "profit": 4.6025851599444625, "roi": 0.04794359541608815, "win": 54}}}, "2025": {"accuracy": {"cover": {"actual": 0.6248062015503876, "half": {"mean": 0.6462271627906976, "score": 0.2365885036613954}, "n": 645, "v15": {"mean": 0.6261102790697675, "score": 0.23606672010899224}, "v20": {"mean": 0.6375526698931562, "score": 0.23360265657728016}}, "loss1": {"actual": 0.16589147286821707, "half": {"mean": 0.15930249612403102, "score": 0.13586993409658915}, "n": 645, "v15": {"mean": 0.13764922480620154, "score": 0.1380251814872868}, "v20": {"mean": 0.16678737856197934, "score": 0.13663947476134802}}, "low": {"actual": 0.5348837209302325, "half": {"mean": 0.522603519379845, "score": 0.24634863983984498}, "n": 645, "poisson": {"mean": 0.5079488082710423, "score": 0.24757375914991644}, "v22": {"mean": 0.5231375979367623, "score": 0.2464149261942579}}, "one": {"actual": 0.31007751937984496, "half": {"mean": 0.3035611937984496, "score": 0.21368076158744184}, "n": 645, "v15": {"mean": 0.2700469302325581, "score": 0.21551304940263566}, "v20": {"mean": 0.31171786838290155, "score": 0.21414863303836085}}}, "both": {"hit": {"ci": null, "holm": null, "p": null, "value": 0.0235294117647058}, "roi": {"ci": null, "holm": null, "p": null, "value": 0.02994568611064364}}, "bothLow": {"hit": {"ci": null, "holm": null, "p": null, "value": -0.08333333333333337}, "roi": {"ci": null, "holm": null, "p": null, "value": -0.13245160967138153}}, "groups": {"a": {"away": 386, "hit": 403, "loss1": 107, "ml": -0.07250753276883828, "n": 645, "profit": -27.092157977307103, "roi": -0.042003345701251325, "win": 296}, "both": {"away": 10, "hit": 7, "loss1": 0, "ml": 0.4097142857142856, "n": 10, "profit": 0.6143267019611975, "roi": 0.061432670196119754, "win": 7}, "bothLow": {"away": 4, "hit": 3, "loss1": 0, "ml": 0.5105952380952381, "n": 4, "profit": 0.5221109720483939, "roi": 0.13052774301209846, "win": 3}, "c": {"away": 94, "hit": 85, "loss1": 23, "ml": -0.011756399007023313, "n": 128, "profit": 0.9579091779343982, "roi": 0.007483665452612486, "win": 62}, "new": {"away": 44, "hit": 35, "loss1": 9, "ml": -0.09432776824257556, "n": 58, "profit": -4.8972241363237785, "roi": -0.08443489890213411, "win": 26}, "newLow": {"away": 21, "hit": 17, "loss1": 4, "ml": -0.09483048391770502, "n": 29, "profit": -3.3269448244219264, "roi": -0.11472223532489402, "win": 13}, "old": {"away": 30, "hit": 23, "loss1": 3, "ml": 0.20670374031965733, "n": 34, "profit": 1.070557458906188, "roi": 0.031486984085476115, "win": 20}, "oldLow": {"away": 11, "hit": 10, "loss1": 1, "ml": 0.5260644257703081, "n": 12, "profit": 3.1557522322017597, "roi": 0.26297935268348, "win": 9}}, "new": {"hit": {"ci": [-0.24649353331364607, 0.10044890856719565], "holm": null, "p": 0.4041661001609496, "value": -0.0730223123732252}, "roi": {"ci": [-0.3811976048037812, 0.1493538388285607], "holm": null, "p": 0.386585925692963, "value": -0.11592188298761022}}, "sensitivity": {"both": {"away": 10, "hit": 7, "loss1": 0, "ml": 0.4097142857142856, "n": 10, "profit": 0.6143267019611975, "roi": 0.061432670196119754, "win": 7}, "changed": 4, "n": 128, "repeat": {"away": 43, "hit": 33, "loss1": 9, "ml": -0.13577484840089885, "n": 56, "profit": -5.917532953516011, "roi": -0.1056702313127859, "win": 24}}}, "2026": {"accuracy": {"cover": {"actual": 0.5775577557755776, "half": {"mean": 0.6496560396039603, "score": 0.249141231479868}, "n": 606, "v15": {"mean": 0.6288984983498349, "score": 0.24697327123085808}, "v20": {"mean": 0.631588376868742, "score": 0.2465219915984006}}, "loss1": {"actual": 0.1353135313531353, "half": {"mean": 0.15930412541254124, "score": 0.11762673855214523}, "n": 606, "v15": {"mean": 0.13738663366336634, "score": 0.11676108762442243}, "v20": {"mean": 0.17019645019934013, "score": 0.12026588376997921}}, "low": {"actual": 0.5, "half": {"mean": 0.5261716336633663, "score": 0.25090420423217824}, "n": 606, "poisson": {"mean": 0.5108097624523678, "score": 0.2515100394330403}, "v22": {"mean": 0.5271302207182308, "score": 0.2508072651292432}}, "one": {"actual": 0.2590759075907591, "half": {"mean": 0.3056362706270627, "score": 0.1939999993831683}, "n": 606, "v15": {"mean": 0.27040531353135316, "score": 0.19178133261815183}, "v20": {"mean": 0.31356535686843257, "score": 0.1957595151410135}}}, "both": {"hit": {"ci": null, "holm": null, "p": null, "value": 0.06578947368421051}, "roi": {"ci": null, "holm": null, "p": null, "value": 0.0974162715467726}}, "bothLow": {"hit": {"ci": null, "holm": null, "p": null, "value": 0.15343915343915338}, "roi": {"ci": null, "holm": null, "p": null, "value": 0.23134594068219205}}, "groups": {"a": {"away": 356, "hit": 350, "loss1": 82, "ml": -0.08869656676666525, "n": 606, "profit": -65.56827714251133, "roi": -0.10819847713285699, "win": 268}, "both": {"away": 24, "hit": 18, "loss1": 5, "ml": 0.12708333333333333, "n": 24, "profit": 3.315291122392172, "roi": 0.13813713009967385, "win": 13}, "bothLow": {"away": 14, "hit": 12, "loss1": 5, "ml": 0.04571428571428569, "n": 14, "profit": 4.1916037983024195, "roi": 0.29940027130731567, "win": 7}, "c": {"away": 67, "hit": 63, "loss1": 15, "ml": 0.006951917875192424, "n": 99, "profit": -2.33414611280259, "roi": -0.023577233462652423, "win": 48}, "new": {"away": 29, "hit": 27, "loss1": 8, "ml": -0.07160945741010401, "n": 42, "profit": -0.6288876716895051, "roi": -0.014973515992607263, "win": 19}, "newLow": {"away": 18, "hit": 17, "loss1": 6, "ml": -0.12980878476480456, "n": 26, "profit": -0.03887739098883802, "roi": -0.0014952842688014624, "win": 11}, "old": {"away": 57, "hit": 39, "loss1": 9, "ml": 0.11035087719298242, "n": 57, "profit": 2.3210889375153716, "roi": 0.04072085855290126, "win": 30}, "oldLow": {"away": 27, "hit": 19, "loss1": 6, "ml": 0.020370370370370348, "n": 27, "profit": 1.8374669268783372, "roi": 0.0680543306251236, "win": 13}}, "new": {"hit": {"ci": [-0.18982318395728603, 0.10711641703999286], "holm": null, "p": 0.5793043790235447, "value": -0.041353383458646586}, "roi": {"ci": [-0.28498231372719807, 0.17359356463618103], "holm": null, "p": 0.6286432283005454, "value": -0.05569437454550852}}, "sensitivity": {"both": {"away": 22, "hit": 16, "loss1": 5, "ml": 0.03954545454545455, "n": 22, "profit": 2.241971601213535, "roi": 0.10190780005516067, "win": 11}, "changed": 5, "n": 99, "repeat": {"away": 26, "hit": 25, "loss1": 8, "ml": -0.10839992849293252, "n": 39, "profit": -0.6132844286404999, "roi": -0.015725241760012817, "win": 17}}}, "pooled": {"accuracy": {"cover": {"actual": 0.6123991935483871, "delta": {"ci": [0.00034666612329358436, 0.004109343163875216], "holm": null, "p": 0.020376205067979124, "value": 0.0022280046435844}, "half": {"mean": 0.6481451663306451, "score": 0.23963108793553428}, "n": 1984, "v15": {"mean": 0.6276932056451613, "score": 0.23883364050504033}, "v20": {"mean": 0.640246068495884, "score": 0.23740308329194987}}, "loss1": {"actual": 0.15625, "delta": {"ci": [-0.001843398894685631, -0.000237302928525119], "holm": null, "p": 0.011216577937370308, "value": -0.001040350911605375}, "half": {"mean": 0.16013194052419355, "score": 0.13097340475236893}, "n": 1984, "v15": {"mean": 0.13825402217741936, "score": 0.13159225611169353}, "v20": {"mean": 0.16745119176549508, "score": 0.13201375566397433}}, "low": {"actual": 0.5196572580645161, "delta": {"ci": [-0.0005223130887970539, 0.0005271982704729411], "holm": null, "p": 0.9927070577956315, "value": 2.442590837943604e-06}, "half": {"mean": 0.5277993750000001, "score": 0.2482793356127016}, "n": 1984, "poisson": {"mean": 0.514291946334047, "score": 0.24902632593422327}, "v22": {"mean": 0.5293535434229222, "score": 0.24827689302186368}}, "one": {"actual": 0.2913306451612903, "delta": {"ci": [-0.0017264871037838004, 0.00020668842854894049], "holm": null, "p": 0.12307896274606729, "value": -0.00075989933761743}, "half": {"mean": 0.30455446068548386, "score": 0.2064795720732359}, "n": 1984, "v15": {"mean": 0.2710644052419355, "score": 0.20662281282590728}, "v20": {"mean": 0.3142097852886134, "score": 0.2072394714108533}}}, "both": {"hit": {"ci": [-0.08670009066687019, 0.0919701828934842], "holm": null, "p": 0.9535389504949364, "value": 0.0026350461133070047}, "roi": {"ci": [-0.13107096342711613, 0.14069189095501014], "holm": null, "p": 0.9442505667613473, "value": 0.004810463763947004}}, "bothLow": {"hit": {"ci": [-0.10366966500079818, 0.10366966500079818], "holm": null, "p": 1.0, "value": 0.0}, "roi": {"ci": [-0.1547500318029809, 0.16000919461654659], "holm": null, "p": 0.973463010010991, "value": 0.0026295814067828494}}, "groups": {"a": {"away": 1204, "hit": 1215, "loss1": 310, "ml": -0.07300284400810507, "n": 1984, "profit": -119.21168652739101, "roi": -0.06008653554808015, "win": 905}, "both": {"away": 55, "hit": 40, "loss1": 8, "ml": 0.1974891774891774, "n": 55, "profit": 5.831159665341241, "roi": 0.1060210848243862, "win": 32}, "bothLow": {"away": 32, "hit": 25, "loss1": 7, "ml": 0.1670238095238095, "n": 32, "profit": 6.004476188058263, "roi": 0.1876398808768207, "win": 18}, "c": {"away": 287, "hit": 282, "loss1": 74, "ml": 0.013670974185726973, "n": 418, "profit": 11.668455529552867, "roi": 0.027914965381705424, "win": 208}, "new": {"away": 140, "hit": 125, "loss1": 27, "ml": 0.02706708243079419, "n": 193, "profit": -2.5018094763516476, "roi": -0.012962743400785738, "win": 98}, "newLow": {"away": 83, "hit": 71, "loss1": 16, "ml": 0.007119031718628548, "n": 111, "profit": -2.9402841734200367, "roi": -0.02648904660738772, "win": 55}, "old": {"away": 134, "hit": 100, "loss1": 25, "ml": 0.12945702918848698, "n": 138, "profit": 13.967065706340609, "roi": 0.1012106210604392, "win": 75}, "oldLow": {"away": 63, "hit": 50, "loss1": 15, "ml": 0.13773678221288516, "n": 64, "profit": 11.840659166082423, "roi": 0.18501029947003786, "win": 35}}, "new": {"hit": {"ci": [-0.16113862939825965, 0.007200054644185855], "holm": 0.14576348073840362, "p": 0.07288174036920181, "value": -0.0769692873770369}, "roi": {"ci": [-0.24271287041847844, 0.014366141496028564], "holm": 0.14576348073840362, "p": 0.08142168013537485, "value": -0.11417336446122493}}, "sensitivity": {"both": {"away": 54, "hit": 39, "loss1": 8, "ml": 0.17966490299823623, "n": 54, "profit": 5.26289064921311, "roi": 0.09746093794839092, "win": 31}, "changed": 12, "n": 418, "repeat": {"away": 138, "hit": 124, "loss1": 29, "ml": 0.0046678845903786615, "n": 191, "profit": -1.9282322222120474, "roi": -0.01009545666079606, "win": 95}}}}, "n": 100000, "repeat": 1000000, "version": "2.3.0"}, live=[];
+ const el=id=>document.getElementById(id),val=id=>el(id).value,put=(id,s)=>el(id).textContent=s;
+ const ok=Number.isFinite, num=(v,d=2)=>ok(v)?v.toFixed(d):'—',sign=(v,d=2)=>ok(v)?(v>0?'+':'')+num(v,d):'—';
+ const pct=v=>ok(v)?num(v*100)+'%':'—',roi=v=>ok(v)?sign(v*100)+'%':'—',pp=v=>ok(v)?sign(v*100)+' 個百分點':'—',score=x=>num(x,6);
+ const years=['pooled','2024','2025','2026'],leagues={MLB:'美職',NPB:'日職',CPBL:'中職',KBO:'韓職'},codes=Object.keys(leagues);
+ const groups={a:'A 組',c:'原 C 組',old:'C ＋ v2.0',new:'C ＋ v2.3',both:'C ＋ 兩版',oldLow:'v2.0 低分',newLow:'v2.3 低分',bothLow:'兩版低分'};
+ const labels={one:'一分差',loss1:'弱方一分敗',cover:'弱方 +1.5',low:'總分 ≤ 8'};
+ const nav=[...document.querySelectorAll('#v23 .nav23 button')];
+ nav.forEach(b=>b.onclick=()=>nav.forEach(k=>{
+   el(k.getAttribute('aria-controls')).hidden=k!==b;k.setAttribute('aria-pressed',String(k===b));
+ }));
+ function linkedPanel23(){
+   const choice=nav.find(b=>b.getAttribute('aria-controls')===location.hash.slice(1));
+   if(choice)choice.click();
+ }
+ linkedPanel23();
+ window.addEventListener('hashchange',linkedPanel23);
+ function add(parent,tag,s,cls){
+   const n=document.createElement(tag);if(cls)n.className=cls;
+   if(s!=null)n.textContent=s;parent.append(n);return n;
+ }
+ function table(id,header,rows){
+   const t=el(id);t.tHead.replaceChildren();t.tBodies[0].replaceChildren();
+   const h=add(t.tHead,'tr');header.forEach(v=>add(h,'th',v));
+   rows.forEach(row=>{const tr=add(t.tBodies[0],'tr');row.forEach(v=>add(tr,'td',v??'—'));});
+ }
+ function card(id,name,big,detail,sub){
+   const n=add(el(id),'div');add(n,'span',name);add(n,'b',big);add(n,'small',detail);if(sub)add(n,'small',sub);
+ }
+ function save(file,rows){
+   const field=v=>{
+     let s=String(v??'').trim();
+     if(/^[=+@-]/.test(s)&&!/^[-+]?\d+(\.\d+)?%?$/.test(s))s="'"+s;
+     return '"'+s.replace(/"/g,'""')+'"';
+   };
+   const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}));
+   const a=add(document.body,'a');a.href=url;a.download='T10_v23_'+file+'.csv';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }
+ const period=y=>y==='pooled'?'2024–26':y;
+ function hero(){
+   let win=0,prev=0,n=0;
+   for(const code of codes){
+     const p=data.leagues[code].pooled,values=[p.half.correct/p.decisive,p.full.correct/p.decisive];
+     win+=p.half.correct;prev+=p.full.correct;n+=p.decisive;
+     const line=add(el('bars23'),'div',null,'bar23');add(line,'b',leagues[code]);
+     const g=add(line,'div');for(const v of values)add(add(g,'div',null,'rail'),'i').style.width=(v*100)+'%';
+     add(line,'b',pct(values[0]),'newColor');add(line,'b',pct(values[1]),'oldColor');
+   }
+   card('hero23','逐半局命中率',pct(win/n),win.toLocaleString('en-US')+' / '+n.toLocaleString('en-US')+' 場');
+   card('hero23','整場模型命中率',pct(prev/n),prev.toLocaleString('en-US')+' / '+n.toLocaleString('en-US')+' 場');
+   el('try23').onclick=()=>{nav[2].click();nav[2].focus();el('sim23').scrollIntoView({block:'start'});};
+   el('seeMarket23').onclick=()=>{nav[1].click();nav[1].focus();el('market23').scrollIntoView({block:'start'});};
+   table('fits23',['聯盟','預測年','訓練截止','完整場數','延長上半局','再見勝','客隊基準','主隊基準'],data.fits.map(f=>[f.league,f.year,f.last,f.n,f.extras_n,f.walk_n,...f.base.map(v=>num(v))]));
+ }
+ function cross(){
+   const y=val('period23'),key=val('metric23'),season=codes.map(c=>[leagues[c],data.leagues[c][y]]);
+   const interval=(z,rate)=>z?.ci?z.ci.map(v=>sign(rate?v*100:v,rate?2:6)).join(' 至 '):'—';
+   const ml=key==='ml',winner=key==='winner';
+   let explanation,foot,header,rows;
+   if(ml||winner){
+     explanation=ml?'以各模型預測勝率較高的一隊試算，每場 1 單位。和局假設退還本金，投入仍計入分母。':'預測勝率較高的一方，和局不計入勝方命中率。「改判」為兩個模型選擇不同隊伍的場數。';
+     header=ml?['聯盟','有價場數','逐半局 ROI','整場 ROI','和局','ROI 差 95% 區間']:['聯盟','分勝負','逐半局','整場','改判','命中率差 95% 區間'];
+     rows=season.map(([name,p])=>ml?[name,p.priced||'—',roi(p.half.roi),roi(p.full.roi),p.priced?p.refund:'—',interval(p.roiGap,true)]:
+       [name,p.decisive,pct(p.half.correct/p.decisive),pct(p.full.correct/p.decisive),p.changed,interval(p.hitGap,true)]);
+     foot=(ml?'亞洲報價無法確認同一業者或取得時點，僅供歷史情境試算。沒有配套 ±1.5 價格，未推算受讓 ROI。美職有價樣本請看「美職盤口」。':'兩個模型使用同一批比賽。')+'區間為逐半局減整場，單位為百分點，只列三季合計。';
+   }else{
+     explanation='Brier 分數越低，預測機率越貼近結果。表內另列實際比例及逐半局的平均預估。';
+     const one=key==='one';
+     header=['聯盟','場數','逐半局','整場',...(one?['歷年比例模型']:[]),'實際比例','平均預估','誤差差值 95% 區間',...(one?['校正 p 值']:[])];
+     rows=season.map(([name,p])=>{
+       const z=p[key],adj=z.delta?.holm;
+       return [name,z.n,score(z.half?.score),score(z.full?.score),...(one?[score(p.prior.historical.score)]:[]),pct(z.actual),pct(z.half?.mean),interval(z.delta,false),...(one?[ok(adj)?(adj<.001?'<0.001':num(adj,4)):'—']:[])];
+     });
+     foot=(one?'一分差包含任一隊贏一分。歷年比例模型對同一球季每場給相同機率，僅使用該聯盟先前球季資料。':key==='low'?'終場總分含延長賽。':'以兩隊近 20 場淨勝分較低者為弱方，相同不計。受讓涵蓋包含和局。')+'區間為逐半局減整場的 Brier 差，只列三季合計。';
+   }
+   put('explain23',explanation);put('limits23',foot);table('league23',header,rows);
+ }
+ const rowM=g=>[g.n,g.hit,pct(g.hit/g.n),roi(g.roi),sign(g.profit),g.win,g.loss1,roi(g.ml)];
+ const titlesM=['場次','命中','命中率','受讓 ROI','淨單位','贏球','一分敗','獨贏 ROI'];
+ function market(){
+   const y=val('season23'),which=val('change23'),m=data.mlb[y],g=m.groups,k=which==='bothLow'?'oldLow':'old';
+   put('pair23','');
+   for(const j of [which,k])card('pair23',groups[j],pct(g[j].hit/g[j].n),g[j].hit+' / '+g[j].n+' 受讓命中','ROI '+roi(g[j].roi));
+   const delta=m[which],ci=delta.roi.ci;
+   put('diff23','');add(el('diff23'),'p','相較 '+groups[k]+'，命中率差 '+pp(delta.hit.value)+'，ROI 差 '+pp(delta.roi.value)+'。','lede');
+   add(el('diff23'),'p',ci?'ROI 差的單項 95% 區間為 '+ci.map(v=>sign(v*100)).join(' 至 ')+' 個百分點。'+(ci[0]<=0&&ci[1]>=0?'區間包含零。':''):'任一組少於 30 場或 20 個比賽日，不報區間。','hint16');
+   table('group23',['條件',...titlesM],Object.keys(groups).map(j=>[groups[j],...rowM(g[j])]));
+   const s=m.sensitivity,r=s.repeat;
+   put('sense23','原 C 組 '+s.n+' 場換亂數起點重跑，每場 100 萬次。有 '+s.changed+' 場改變 v2.3 判定。新版通過 '+r.n+' 場，命中 '+r.hit+' 場，ROI '+roi(r.roi)+'。兩版都通過的 '+s.both.n+' 場，ROI '+roi(s.both.roi)+'。');
+   table('quality23',['目標','逐半局','舊版','實際比例','逐半局預估'],Object.keys(labels).map(j=>{
+     const p=m.accuracy[j];return [labels[j],score(p.half.score),score((p.v20||p.v22).score),pct(p.actual),pct(p.half.mean)];
+   }));
+ }
+ if(data?.mlb?.pooled&&data?.leagues?.MLB){
+   hero();cross();market();
+   for(const id of ['season23','change23'])el(id).onchange=market;
+   for(const id of ['period23','metric23'])el(id).onchange=cross;
+   el('saveM23').onclick=()=>save('MLB',[['期間','組別',...titlesM],...years.flatMap(y=>Object.keys(groups).map(k=>[period(y),groups[k],...rowM(data.mlb[y].groups[k])]))]);
+   el('saveCross23').onclick=()=>save('leagues',[['期間','聯盟','全體','分勝負','逐半局勝方命中率','整場命中率','有價場數','價格和局','逐半局獨贏 ROI','整場獨贏 ROI','歷年一分差 Brier',...Object.values(labels).flatMap(s=>[s+'場數',s+'實際',s+'半局 Brier',s+'整場 Brier'])],
+     ...years.flatMap(y=>codes.map(c=>{const p=data.leagues[c][y];return [period(y),c,p.n,p.decisive,pct(p.half.correct/p.decisive),pct(p.full.correct/p.decisive),p.priced,p.refund,roi(p.half.roi),roi(p.full.roi),score(p.prior.historical.score),...Object.keys(labels).flatMap(k=>[p[k].n,pct(p[k].actual),score(p[k].half?.score),score(p[k].full?.score)])];}))]);
+ }
+ const yes=v=>v===true?'通過':v===false?'未過':'—';
+ const done=r=>r.forecast23&&r.actual20&&ok(r.intl_price)&&r.intl_price>1;
+ const pnl=r=>done(r)?(r.hit?r.intl_price:0)-1:null;
+ const ready=live.filter(r=>r.forecast23),settled=ready.filter(done);
+ if(!live.length)put('watch23','等待 2027 年第一場兩輪同向的 MLB 弱隊受讓紀錄。');
+ else{
+   add(el('watch23'),'p','共 '+live.length+' 場，已模擬 '+ready.length+' 場，有價且已結算 '+settled.length+' 場。','lede');
+   const pair=add(el('watch23'),'div',null,'duo23');pair.id='livePair23';
+   for(const k of ['c23','c20']){
+     const a=settled.filter(r=>r[k]),n=a.filter(r=>r.hit).length;
+     card('livePair23',k==='c23'?'C ＋ v2.3':'C ＋ v2.0',pct(n/a.length),n+' / '+a.length+' 受讓命中','ROI '+roi(a.reduce((s,r)=>s+pnl(r),0)/a.length));
+   }
+   for(const r of live){
+     const n=add(el('log23'),'details',null,'detail16'),p=r.forecast23;
+     add(n,'summary',[r.local||r.kickoff_utc,r.away+' @ '+r.home,r.team+' +1.5',p?yes(r.c23):'缺資料',r.actual20?r.score:'待核對'].join('　'));
+     if(!p){add(n,'p',r.why23||'未完成資料核對','hint16');continue;}
+     add(n,'p','恰輸一分 '+pct(p.loss1)+'　·　+1.5 涵蓋 '+pct(p.cover)+'　·　低分 '+pct(p.low)+'　·　進延長 '+pct(p.extras),'lede');
+     add(n,'p','C ＋ v2.0 '+yes(r.c20)+'　·　受讓賠率 '+num(r.intl_price,3)+'　·　淨單位 '+sign(pnl(r)),'n15');
+   }
+ }
+ el('saveLive23').disabled=!live.length;
+ el('saveLive23').onclick=()=>save('2027',[['開賽 UTC','客隊','主隊','弱方','C20','C23','恰輸一分','受讓涵蓋','總分不超過8','延長','報價','比分','淨單位','缺漏'],
+   ...live.map(r=>[r.kickoff_utc,r.away,r.home,r.team,yes(r.c20),yes(r.c23),r.forecast23?.loss1,r.forecast23?.cover,r.forecast23?.low,r.forecast23?.extras,r.intl_price,r.actual20?r.score:'',pnl(r),r.why23])]);
+})();
+</script><style>
 #v22 .nav22{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
 #v22 .nav22 button{font-size:.95rem;font-weight:650;padding:7px 2px}
 #v22 .big22{font-size:clamp(1.33rem,3vw,1.8rem);margin:8px 0;line-height:1.42}
@@ -515,7 +946,7 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
  #v22 .chart22{gap:4px}
 }
 </style>
-<section id="v22" class="f15 lab16 tabpanel active" role="tabpanel">
+<section id="v22" class="f15 lab16 tabpanel" role="tabpanel">
  <div class="nav22">
   <button type="button" aria-controls="back22" aria-pressed="true">美職回測</button>
   <button type="button" aria-controls="cross22" aria-pressed="false">四聯盟</button>
@@ -2671,7 +3102,7 @@ market();
    const target=$(location.hash.slice(1));
    const panel=target?.closest('.tabpanel');
    if(panel)show(panel.id,target===panel?null:target);
-   else if(!location.hash)show('v22');
+   else if(!location.hash)show('v23');
  });
  all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});
  function save(name,rows){
