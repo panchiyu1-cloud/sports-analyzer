@@ -106,6 +106,11 @@ def _audit(base: Row, feed: Row) -> tuple[Row, list[str]]:
         late_against=sum(opp[6:]),
         runs_9=sum(own[:9]),
     )
+    start = instant(base.get("kickoff_utc"))
+    if not start:
+        raise ValueError("Invalid start time")
+    if start.year == 2027 and side == "away":
+        facts["margins26"] = [sum(own[:i]) - sum(opp[:i]) for i in range(6, 10)]
     missing = []
     try:
         facts["errors"] = _count(line["teams"][side]["errors"])

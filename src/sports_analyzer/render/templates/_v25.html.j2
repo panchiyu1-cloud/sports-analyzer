@@ -65,7 +65,7 @@
 </style>
 {% macro table25(name) %}<div class="scroll15"><table id="{{name}}25" class="pin15"><thead></thead><tbody></tbody></table></div>{% endmacro %}
 {% macro pair25(name) %}<label>樣本<select id="{{name}}25"><option value="C">C 組 · 先發與牛棚有利</option><option value="A">A 組 · 有效盤口</option></select></label>{% endmacro %}
-<section id="v25" class="f15 lab16 tabpanel active" role="tabpanel">
+<section id="v25" class="f15 lab16 tabpanel" role="tabpanel">
  <div class="nav25">
   {% for k,label in [('history','六季回測'),('cube','條件交叉'),('pitch','先發牛棚'),('cross','四聯盟'),('live','新季追蹤')] %}
   <button type="button" aria-controls="{{k}}25" aria-pressed="{{'true' if loop.first else 'false'}}">{{label}}</button>

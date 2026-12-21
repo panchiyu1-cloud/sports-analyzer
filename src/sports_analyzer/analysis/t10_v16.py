@@ -145,6 +145,26 @@ def capture(folder: Path, batch: list[tuple[Row, Row, Row]]) -> None:
         pool.shutdown(wait=False, cancel_futures=True)
 
 
+def _worked_both(record):
+    """Number of road core relievers with pitches on both prior calendar days."""
+    try:
+        core = record["inputs"]["evidence"]["away_pen"]["core"]
+        if len(core) != 4 or len({p["id"] for p in core}) != 4:
+            return None
+        for p in core:
+            if (
+                type(p["id"]) is not int
+                or p["id"] <= 0
+                or not isinstance(p["pitches"], list)
+                or len(p["pitches"]) != 3
+                or not all(type(n) is int and n >= 0 for n in p["pitches"])
+            ):
+                return None
+        return sum(min(p["pitches"][:2]) > 0 for p in core)
+    except (KeyError, TypeError, IndexError):
+        return None
+
+
 def _paired(base, player, records):
     keys = [(players._key(base), p, base[k]) for p, k in (("A", "first_at"), ("B", "intl_at"))]
     a, b = (records.get(k) for k in keys)
@@ -183,6 +203,10 @@ def _paired(base, player, records):
             out[name] = None
     if out["E"] is not None:
         out["prob"] = b["flags"]["prob"]
+    if start.year == 2027 and base["fav"] == "home" and base["zone"] == "DOG":
+        if type(a.get("c")) in (int, float) and 0 < a["c"] < 1:
+            out["q_first26"] = 1 - a["c"]
+        out["core26"] = _worked_both(b)
     out.update(observed_a=a["seen"], observed_b=b["seen"])
     return out, why
 
