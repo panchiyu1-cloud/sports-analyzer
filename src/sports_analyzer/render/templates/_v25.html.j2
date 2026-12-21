@@ -1,0 +1,356 @@
+<style>
+#v25>div[id]{scroll-margin-top:222px}
+#v25 .nav25{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#v25 .nav25 button{font-weight:650;padding:8px 2px;font-size:.95rem}
+#v25 .display{font-size:clamp(1.32rem,3vw,1.85rem);line-height:1.4;margin:7px 0 10px}
+#v25 .lede{max-width:none}
+#v25 .hero25{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+#v25 .hero25>div,#v25 .band{min-width:0}
+#v25 .line h2{flex:1 0 min(160px,100%)}
+#v25 .controls label{display:flex;align-items:center;gap:8px;color:var(--dim);flex:auto;min-width:0;white-space:nowrap}
+#v25 .controls select{min-width:0;flex:auto;font-size:1rem}
+#v25 .duo25{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#v25 .duo25>div{padding:11px 13px;border:1px solid #325675;border-radius:12px;background:#0a2036}
+#v25 .duo25>div:first-child{border-color:#328777;background:#0b2c3c}
+#v25 .duo25 span{font-size:.9rem;font-weight:600}
+#v25 .duo25 b{display:block;line-height:1.5;font-size:clamp(1.38rem,3vw,1.9rem)}
+#v25 .duo25 small{margin:0;line-height:1.55}
+#v25 .duo25>div:first-child b,#v25 .newColor{color:var(--aqua)}
+#v25 .duo25>div+div b,#v25 .oldColor{color:#b1c9fc}
+#v25 .cap25{margin-top:10px;padding-top:9px;border-top:1px solid var(--edge);color:#c2d5ec;font-size:.93rem}
+#v25 details{overflow-wrap:anywhere;margin:10px 0}
+#v25 .credit15{overflow-wrap:anywhere}
+#v25 .stats b{font-size:1.3rem}
+#v25 button:focus-visible,#v25 select:focus-visible,#v25 input:focus-visible,#v25 summary:focus-visible{outline:2px solid var(--aqua)}
+@media(max-width:850px){
+ #v25 .hero25{grid-template-columns:minmax(0,1fr);gap:14px}
+ #v25 .nav25{gap:4px}
+ #v25 .nav25 button{font-size:.88rem}
+ #v25 .controls label{flex-basis:100%;font-size:.92rem}
+ #v25 .band{padding:12px}
+ #v25 .duo25>div{padding:9px}
+ #v25 .duo25 span{font-size:.87rem}
+ }
+#v25 .nav25{grid-template-columns:repeat(5,minmax(0,1fr))}
+#v25 .nav25 button{padding:8px 0}
+#v25 .plot25{display:grid;grid-template-columns:43px 1fr 58px 78px;gap:7px 10px;align-items:center;font-variant-numeric:tabular-nums}
+#v25 .plot25>*{text-align:right;font-size:.92rem}
+#v25 .plot25 small{font-size:.82rem;margin:2px 0 6px;color:var(--dim)}
+#v25 .plot25>*:nth-child(4n+1){text-align:left}
+#v25 .plot25>*:nth-child(4n+2){text-align:center}
+#v25 .axis25{height:24px;position:relative;background:linear-gradient(90deg,transparent 49.5%,#47667d 49.5%,#47667d 50.5%,transparent 50.5%);border-radius:5px}
+#v25 .axis25 i{position:absolute;border-radius:3px;top:6px;height:12px}
+#v25 .pos25{color:var(--aqua)}
+#v25 .neg25{color:#ffb893}
+#v25 .insight25{margin:10px 0 3px;border-left:3px solid var(--aqua);padding:11px 13px;background:#0d2a3d;color:#d5e8fc;border-radius:0 8px 8px 0}
+#v25 .filters25{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}
+#v25 .filters25 label{display:flex;align-items:center;gap:9px;background:#10283f;border-radius:9px;padding:12px;border:1px solid var(--edge);cursor:pointer}
+#v25 .filters25 label:has(:checked){background:#113739;border-color:#38867d;color:var(--aqua)}
+#v25 .filters25 input{width:19px;height:19px;margin:0;accent-color:var(--aqua);padding:0;min-width:0}
+#v25 .pin15 tr.active25 td{background:#0b4044;color:#abf9e9}
+#v25 .pin15 td{font-variant-numeric:tabular-nums}
+#v25 .line h2{flex:1 0 min(160px,100%)}
+#v25 .modes{flex-wrap:wrap}
+#v25 .plate p{margin:9px 0}
+#v25 .credit15{overflow-wrap:anywhere}
+@media(max-width:700px){
+ #v25 .nav25 button{font-size:.83rem}
+ #v25 .filters25{grid-template-columns:1fr 1fr}
+ #v25 .filters25 label{padding:9px 4px;justify-content:center;font-size:.91rem}
+ #v25 .plot25{grid-template-columns:37px minmax(18px,1fr) 48px 60px;gap:6px}
+ #v25 .plot25>*{font-size:.85rem}
+ #v25 .plot25 small{font-size:.78rem}
+}
+@media(max-width:380px){ #v25 .nav25 button{font-size:.78rem}#v25 .nav25{gap:3px}#v25 .filters25 label{font-size:.84rem}#v25 .duo25 span{font-size:.8rem}}
+</style>
+{% macro table25(name) %}<div class="scroll15"><table id="{{name}}25" class="pin15"><thead></thead><tbody></tbody></table></div>{% endmacro %}
+{% macro pair25(name) %}<label>樣本<select id="{{name}}25"><option value="C">C 組 · 先發與牛棚有利</option><option value="A">A 組 · 有效盤口</option></select></label>{% endmacro %}
+<section id="v25" class="f15 lab16 tabpanel active" role="tabpanel">
+ <div class="nav25">
+  {% for k,label in [('history','六季回測'),('cube','條件交叉'),('pitch','先發牛棚'),('cross','四聯盟'),('live','新季追蹤')] %}
+  <button type="button" aria-controls="{{k}}25" aria-pressed="{{'true' if loop.first else 'false'}}">{{label}}</button>
+  {% endfor %}
+ </div>
+ <div id="history25">
+ {% if t25_study %}
+  <div class="plate board hero25">
+   <div>
+    <div class="line"><span class="eyebrow">2021–26　/　MLB　·　客場 C 組</span><span class="chip15 n">歷史回測</span></div>
+    <h2 class="display">低分時，客隊更能守住 +1.5 嗎？</h2>
+    <div class="duo25" id="cards25"></div>
+    <p class="lede">六季中有五季，低分組的模擬 ROI 為正。這組有 126 場直接贏球，另有 53 場恰輸一分，合計 179 場受讓命中。</p>
+    <small>只用賽前雙方預期得分分組。低分與其他場次的 ROI 差為 13.45 個百分點，校正多項比較後未達顯著。原選場與通知維持不變。</small>
+   </div>
+   <div class="band">
+    <div class="line"><h3>客場低分逐季損益</h3><span class="chip15">每場 1 單位</span></div>
+    <div class="plot25" id="years25"></div>
+    <small>中線代表損益兩平，左右各 20%。依每場歷史收盤價計算，未確認開賽前十分鐘能否取得。</small>
+    <div class="modes"><button type="button" id="seeCube25">加上一分敗條件</button><button type="button" id="seePitch25">比較投手模型</button></div>
+   </div>
+  </div>
+  <div class="plate">
+   <div class="line"><h2>把直接贏球和恰輸一分拆開</h2><button type="button" id="historySave25">匯出六季 CSV</button></div>
+   <div class="controls">
+    <label>期間<select id="period25"><option value="all">2021–26 六季</option><option value="early">2021–23 前三季</option><option value="recent">2024–26 後三季</option><option value="joint">2025–26 共同期</option>{% for y in range(2026,2020,-1) %}<option>{{y}}</option>{% endfor %}</select></label>
+    {{pair25('group')}}
+   </div>
+   <p class="lede" id="split25" aria-live="polite"></p>
+   {{table25('main')}}
+   <p class="insight25" id="gap25"></p>
+   <p class="n15">A 組須有完整資料，且熱門方獨贏去水機率減弱方 +1.5 去水機率不高於 −6 個百分點。C 組再要求弱方先發修正 FIP 較低、關鍵牛棚負荷較輕。低分指賽前預期總分低於 8.5，其他包含剛好 8.5。各列有重疊。</p>
+   <details class="detail16"><summary>逐項對照與 95% 區間</summary>
+    <p class="lede">只看 C 組。每列比較符合條件與同一範圍內未符合的場次。主客比較限 C 組，其餘限客場 C 組。日期相同的比賽合併估算誤差。</p>
+    {{table25('contrasts')}}
+    <p class="n15">12 組對照各檢查命中率與 ROI，合計 24 項做 Holm 校正。區間為未校正的單項估計。任一側未滿 30 場或 20 個比賽日，不列區間及 p 值。原始賽果已檢視過，仍需新球季驗證。</p>
+   </details>
+   <details class="detail16"><summary>資料範圍與限制</summary><p class="lede">從 3,627 場 MLB 歷史盤口紀錄中，排除缺少球員資料、重疊檢視期等場次後保留 3,554 場。2026 年 7 月 28 日至 8 月 5 日沿用前版的排除設定。早期賠率來自歷史收盤檔，之後改用 ESPN 所列 ESPN BET 及 DraftKings。實際先發、打線及收盤價未必能提前十分鐘取得。回測與正式雙輪鎖價有差別。</p></details>
+  </div>
+ {% else %}<div class="plate">尚無 v2.5 研究資料，歷代回測仍可使用。</div>{% endif %}
+ </div>
+ <div id="cube25" hidden>
+ {% if t25_study %}
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">MLB　/　原 C 組　·　16 種組合</span><button id="cubeSave25" type="button">匯出交叉 CSV</button></div>
+   <h2 class="display">多加一個條件，留下哪些比賽？</h2>
+   <div class="controls"><label>球季<select id="cubeYear25"><option value="joint">2025–26 合計</option><option>2026</option><option>2025</option></select></label></div>
+   <div class="filters25">
+    {% for label in ['弱方在客場','預期低分','v2.0 一分敗','v2.4 一分敗'] %}
+    <label><input type="checkbox" value="{{2 ** loop.index0}}" {% if loop.index0<2 %}checked{% endif %}>{{label}}</label>
+    {% endfor %}
+   </div>
+   <div class="duo25" id="choice25" aria-live="polite"></div>
+   <p class="lede" id="choiceInfo25"></p>
+   <p class="n15">勾選的條件必須同時成立，未勾選則不限。兩版訊號都要求預測的弱方一分敗機率高於雙盤去水推算值。v2.4 從 2025 年開始有跨季校準結果。</p>
+   <h3>每次只改一項條件</h3>{{table25('matrix')}}
+   <p class="insight25">2025–26 年四項全過只剩 24 場。不限制主客場也只有 25 場，兩組相差 1 場。這裡的比例不能直接當作新球季勝率。</p>
+   <details class="detail16"><summary>查看全部 16 種組合</summary>{{table25('allMasks')}}</details>
+  </div>
+ {% else %}<p class="plate">尚無交叉資料。</p>{% endif %}
+ </div>
+ <div id="pitch25" hidden>
+ {% if t25_study %}
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">MLB　/　弱方客場　·　逐年重估</span><button id="pitchSave25" type="button">匯出模型 CSV</button></div>
+   <h2 class="display">先發與牛棚能改善受讓預測嗎？</h2>
+   <div class="controls"><label>球季<select id="pitchYear25"><option value="recent">2024–26 合計</option><option>2026</option><option>2025</option><option>2024</option></select></label>{{pair25('pitchGroup')}}</div>
+   <p class="lede" id="fitInfo25"></p>{{table25('fit')}}
+   <p id="fitNote25" class="hint16"></p>
+   <p class="n15">Brier 比較同一批全部場次，數字越小，機率預測越準。表格可左右滑動。右側命中率與 ROI 只取模型機率乘十進位賠率減一至少 3% 的比賽。市場使用去水機率。若某方法沒有篩出場次，命中率及 ROI 留空。</p>
+   <details class="detail16"><summary>模型怎麼訓練？</summary>
+    <p class="lede">每季只用前幾季重估一次。以去水受讓機率為起點，用熱門方勝率、輸球時一分敗占比、預期得分總和與差、先發修正 FIP、牛棚負荷、打線 OPS 差、C 組及低分交互項修正。主客合併版加場地標記，其他版只用弱方客場資料訓練。</p>
+    <p class="lede">個別先發版加入近 365 天未滿五局、進入打線第三輪的比例及第三輪三振率減保送率。牛棚版加入前 28 天推定的終結者與布局投手負荷、疲勞人數及連投。使用成對的賽前差異，缺少必要的投手資料時，受讓模型排除整場比賽。三種投手調度預測另行評分。</p>
+   </details>
+  </div>
+  <div class="plate">
+   <h2>投手合併版和低分條件重疊多少？</h2><p class="lede" id="overlap25"></p>{{table25('common')}}
+   <p id="within25" class="hint16"></p>
+   <p class="n15">本表固定比較同季資料完整的客場 C 組。投手合併版沿用 3% 門檻。這是看到模型結果後補做的對照，兩項 ROI 差的區間未做多重比較校正。</p>
+  </div>
+  <div class="plate">
+   <h2>預測教練何時換投</h2><p class="lede" id="usage25"></p>{{table25('roles')}}
+   <p class="insight25" id="closer25"></p>
+   <p class="n15">每隊每場記一次。近 28 天的救援成功和關鍵局數登板紀錄用來推定終結者。第九局開始時的比分只用於賽後核對。出勤差異無法證明受傷、失分變化或獲利。</p>
+  </div>
+ {% else %}<p class="plate">尚無投手模型資料。</p>{% endif %}
+ </div>
+ <div id="cross25" hidden>
+ {% if t25_study %}
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">四聯盟　/　7,534 場　·　近況弱方</span><button type="button" id="crossSave25">匯出四聯盟 CSV</button></div>
+   <h2 class="display">弱隊在客場，更容易只輸一分嗎？</h2>
+   <p class="lede">兩季合計，四個聯盟的客場弱隊都更常恰輸一分，也更少直接贏球。兩者抵銷後，沒有任何聯盟的 +1.5 涵蓋率主客差達到顯著。</p>
+   <div class="controls">
+    <label>球季<select id="crossYear25"><option value="all">2025–26 合計</option><option>2026</option><option>2025</option></select></label>
+    <label>預期總分<select id="band25"><option value="all">不限</option><option value="low">低於 8.5</option><option value="high">至少 8.5</option></select></label>
+   </div>
+   {{table25('league')}}
+   <p class="hint16" id="crossNote25"></p>
+   <h3>按賽果拆開</h3>{{table25('decomp')}}
+   <p class="n15">沿用 v2.4，依同季前一日為止近 20 場淨勝分較低方認定弱隊。使用賽前預期得分和，與 MLB 收盤盤口組的認定和資料範圍不同。+1.5 涵蓋贏球、和局和恰輸一分。跨聯盟沒有同口徑的雙邊受讓報價，不估算 ROI。當地得分分布各異，8.5 分切割僅供比較。</p>
+  </div>
+ {% else %}<p class="plate">尚無四聯盟資料。</p>{% endif %}
+ </div>
+ <div id="live25" hidden>
+  <div class="plate board">
+   <div class="line"><span class="eyebrow">2027　/　MLB 客場弱隊</span><span class="chip15 n">平行追蹤</span></div>
+   <h2 class="display">新球季能重現嗎？</h2>
+   <p class="lede">沿用雙輪鎖價和球員資料，追蹤原 C 組、低分、一分敗交集與客場基礎模型。只採用已核對終場及有效受讓價格的比賽。個別先發和牛棚加強版目前只做歷史回測。</p>
+   <div id="watch25"></div>
+  </div>
+  <div class="plate"><div class="line"><h2>賽前紀錄與結果</h2><button type="button" id="liveSave25">匯出逐場 CSV</button></div><div id="log25"></div></div>
+ </div>
+ <div class="credit15">逐局資料經重新彙整。中職含<a href="https://github.com/rebas-tw/rebas.tw-open-data">野球革命 rebas.tw Open Data</a> 資料，原資料庫依 <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a> 授權。韓職由 slothman3878 的 <a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">KBO Play-by-Play v0</a> 逐球資料轉為每半局得分，依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權。亞洲獨贏價來自 <a href="https://www.betexplorer.com/baseball/">BetExplorer</a>。<br><span lang="en">This uses data sourced from the Nippon Baseball Data Repository, which can be accessed here: <a href="https://github.com/armstjc/Nippon-Baseball-Data-Repository">https://github.com/armstjc/Nippon-Baseball-Data-Repository</a></span></div>
+ {{credit()}}
+</section>
+<script>
+(()=>{
+ 'use strict';
+ const data={{ t25_study|tojson }}, live={{ t25_games|tojson }};
+ const el=id=>document.getElementById(id),val=id=>el(id).value,put=(id,s)=>el(id).textContent=s;
+ const ok=Number.isFinite, num=(v,d=2)=>ok(v)?v.toFixed(d):'—',sign=(v,d=2)=>ok(v)?(v>0?'+':'')+num(v,d):'—';
+ const pct=v=>ok(v)?num(v*100)+'%':'—',roi=v=>ok(v)?sign(v*100)+'%':'—',pp=v=>ok(v)?sign(v*100)+' 個百分點':'—',score=x=>num(x,6);
+ const nav=[...document.querySelectorAll('#v25 .nav25 button')];
+ nav.forEach(b=>b.onclick=()=>{
+  nav.forEach(k=>{
+   el(k.getAttribute('aria-controls')).hidden=k!==b;k.setAttribute('aria-pressed',String(k===b));
+  });
+  const id=b.getAttribute('aria-controls');
+  if(history.replaceState && location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ });
+ function linkedPanel25(){
+   const choice=nav.find(b=>b.getAttribute('aria-controls')===location.hash.slice(1));
+   if(choice)choice.click();
+   else if(location.hash==='#v25'||!location.hash) nav.forEach((k,j)=>{
+     el(k.getAttribute('aria-controls')).hidden=j!==0;k.setAttribute('aria-pressed',String(j===0));
+   });
+ }
+ linkedPanel25();
+ window.addEventListener('hashchange',linkedPanel25);
+ function add(parent,tag,s,cls){
+   const n=document.createElement(tag);if(cls)n.className=cls;
+   if(s!=null)n.textContent=s;parent.append(n);return n;
+ }
+ function table(id,header,rows){
+   const t=el(id);t.tHead.replaceChildren();t.tBodies[0].replaceChildren();
+   const h=add(t.tHead,'tr');header.forEach(v=>add(h,'th',v));
+   rows.forEach(row=>{const tr=add(t.tBodies[0],'tr');row.forEach(v=>add(tr,'td',v??'—'));});
+ }
+ function card(id,name,big,detail,sub){
+   const n=add(el(id),'div');add(n,'span',name);add(n,'b',big);add(n,'small',detail);if(sub)add(n,'small',sub);
+ }
+ function save(file,rows){
+   const field=v=>{
+     let s=String(v??'').trim();
+     if(/^[=+@-]/.test(s)&&!/^[-+]?\d+(\.\d+)?%?$/.test(s))s="'"+s;
+     return '"'+s.replace(/"/g,'""')+'"';
+   };
+   const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}));
+   const a=add(document.body,'a');a.href=url;a.download='T10_v25_'+file+'.csv';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }
+ const years=['2021','2022','2023','2024','2025','2026'],ylabels={all:'2021–26',early:'2021–23',recent:'2024–26',joint:'2025–26'};
+ const period=y=>ylabels[y]||y;
+ const names={all:'全組',away:'客場',home:'主場',awayLow:'客場低分',awayHigh:'客場其他',homeLow:'主場低分',homeHigh:'主場其他'};
+ const title=['場次','受讓命中','命中率','ROI','贏球','恰輸一分','淨單位','平均賠率','市場機率'];
+ const row=r=>[r.n,r.hit,pct(r.hit/r.n),roi(r.roi),r.win,r.loss1,sign(r.net),num(r.price,3),pct(r.fair)];
+ const record=g=>g.n?g.hit+'/'+g.n+' 命中，ROI '+roi(g.roi):'無符合場次';
+ const ci=x=>x.ci?x.ci.map(t=>sign(t*100)).join(' 至 ')+' 個百分點':'樣本不足';
+ const rates=(target,arr)=>{
+    put(target,'');for(const [name,g] of arr)card(target,name,pct(g.hit/g.n),g.hit+' / '+g.n+' 命中','ROI '+roi(g.roi));
+ };
+ function hero(){
+   const h=data.history,raw=h.all.C;
+   rates('cards25',[['低於 8.5 分',raw.awayLow],['至少 8.5 分',raw.awayHigh]]);
+   const graph=el('years25');
+   for(const s of ['球季','模擬 ROI','命中','報酬率'])add(graph,'small',s);
+   for(const year of years){
+     const g=h[year].C.awayLow,t=g.roi<0?'neg25':'pos25',w=Math.min(50,Math.abs(g.roi)*250);
+     add(graph,'span',year);
+     const bar=add(add(graph,'div',null,'axis25'),'i',null,t);
+     bar.style.width=w+'%';bar.style.left=(g.roi<0?50-w:50)+'%';bar.style.background='currentColor';
+     add(graph,'span',g.hit+'/'+g.n);add(graph,'b',roi(g.roi),t);
+   }
+   for(const [id,k] of [['seeCube25',1],['seePitch25',2]])el(id).onclick=()=>{
+     nav[k].click();nav[k].focus({preventScroll:true});nav[k].scrollIntoView({block:'center'});
+   };
+   const contrast={venue:'客場減主場',low:'低分減其他',one:'v2.0 通過減未過',extra:'v2.0 內加 v2.4',last:'兩版交集內加低分'};
+   table('contrasts25',['期間','C 組對照','符合／其他','命中率差','ROI 差','ROI 差 95% 區間','校正 p'],data.contrasts.map(c=>[period(c.period),contrast[c.rule],c.yes.n+' / '+c.no.n,pp(c.hit.value),pp(c.roi.value),ci(c.roi),num(c.roi.holm,4)]));
+ }
+ function split(){
+   const y=val('period25'),k=val('group25'),h=data.history[y][k],g=h.awayLow;
+   put('split25',period(y)+' 年 '+k+' 組共 '+h.all.n+' 場。客場低分 '+g.n+' 場中，贏球 '+g.win+' 場，恰輸一分 '+g.loss1+' 場，'+record(g)+'。');
+   table('main25',['條件',...title],Object.keys(names).map(j=>[names[j],...row(h[j])]));
+   const gap=data.contrasts.find(c=>c.period===y&&c.rule==='low');
+   put('gap25','客場低分減客場其他，ROI 差 '+pp(g.roi-h.awayHigh.roi)+'。'+(k==='C'&&gap?'單項 95% 區間為 '+ci(gap.roi)+'，校正後 p 值 '+num(gap.roi.holm,3)+'。':'此處顯示分組結果，合併期間的 C 組檢定見下方。'));
+ }
+ const bits=['客場','低分','v2.0','v2.4'],count=Array.from({length:16},(_,i)=>i),maskName=m=>bits.filter((_,j)=>m&(1<<j)).join(' ＋ ')||'全 C 組';
+ const checks=[...document.querySelectorAll('#cube25 input[type=checkbox]')];
+ function cube(){
+   const y=val('cubeYear25'),items=data.cube[y],m=checks.reduce((s,x)=>s+(x.checked?Number(x.value):0),0),g=items[m];
+   rates('choice25',[['符合條件',g],['原 C 組',items[0]]]);
+   put('choiceInfo25',period(y)+' 年，'+maskName(m)+'。保留 '+g.n+' / '+items[0].n+' 場，贏球 '+g.win+' 場，恰輸一分 '+g.loss1+' 場。'+(g.n<30?'樣本少於 30 場。':''));
+   const rows=bits.map((k,i)=>{const x=1<<i,u=items[m^x];return [(m&x?'移除 ':'加上 ')+k,...row(u)];});
+   table('matrix25',['變動',...title],[['目前',...row(g)],...rows]);
+   table('allMasks25',['條件',...title],count.map(i=>[maskName(i),...row(items[i])]));
+   el('allMasks25').tBodies[0].rows[m].classList.add('active25');
+ }
+ const methods={fair:'市場',pool:'主客合併',away:'客場基礎',sp:'客場＋先發',pen25:'客場＋牛棚',full:'客場＋兩者'};
+ const fitTitle=['方法','Brier','預估涵蓋','篩出','命中','命中率','ROI','淨單位'];
+ const fitRows=s=>Object.keys(methods).map(k=>{const m=s.models[k],g=m.selected;return [methods[k],score(m.brier),pct(m.mean),g.n,g.hit,pct(g.hit/g.n),roi(g.roi),sign(g.net)];});
+ function pitch(){
+   const y=val('pitchYear25'),k=val('pitchGroup25'),p=data.pitching[y],s=p[k],o=p.overlap,r=p.arms;
+   put('fitInfo25',period(y)+' 年，'+p.available+' 場客場弱隊中，可配對雙方投手資料的有 '+p.A.base.n+' 場。下表比較其中 '+s.base.n+' 場 '+k+' 組，未加門檻時 '+record(s.base)+'。');
+   table('fit25',fitTitle,fitRows(s));
+   const d=s.tests.full_away;
+   put('fitNote25','投手合併版相較客場基礎，Brier 差 '+sign(d.value,6)+'。'+(d.ci?'單項 95% 區間 '+d.ci.map(v=>sign(v,6)).join(' 至 ')+'。':'')+(ok(d.holm)?'五項比較校正後 p 值 '+num(d.holm,3)+'。':'此分組供探索。'));
+   const labels={total:'同場 C 組',low:'低分全部',full:'投手門檻全部',both:'兩者同時',lowOnly:'只有低分',fullOnly:'只有投手門檻',neither:'皆未通過'};
+   put('overlap25','投手合併版選出的 '+o.full.n+' 場中，有 '+o.both.n+' 場同時符合低分條件，只有 '+o.fullOnly.n+' 場在低分組之外。');
+   table('common25',['篩選',...title],Object.keys(labels).map(k=>[labels[k],...row(o[k])]));
+   put('within25','投手門檻全部減低分全部，ROI 差 '+pp(o.gap.value)+'，95% 區間為 '+ci(o.gap)+'。只看低分組時，投手門檻通過與未過的 ROI 差為 '+pp(o.within.value)+'，95% 區間為 '+ci(o.within)+'。');
+   put('usage25',period(y)+' 年全部可用的美職例行賽，按隊計算。以下將個人模型與過去球季的聯盟平均比較，誤差越低越好。');
+   const labelsR={early:'先發未滿五局退場',third:'先發面對第 19 人',closer_used:'推定終結者登板'};
+   table('roles25',['事件','隊次','實際比例','預測均值','聯盟 Brier','個人 Brier'],Object.keys(labelsR).map(k=>{const a=r[k];return [labelsR[k],a.n,pct(a.actual),pct(a.mean),score(a.old),score(a.new)];}));
+   const usage=a=>pct(a.used/a.n)+'（'+a.used+'/'+a.n+'）';
+   put('closer25','第九局守備開始時領先 1–3 分，若推定終結者前兩天都用過，該局登板率為 '+usage(r.ninth[1])+'。其餘情況為 '+usage(r.ninth[0])+'。');
+ }
+ const codes=['MLB','NPB','CPBL','KBO'],bands={all:'不限',low:'低於 8.5',high:'至少 8.5'};
+ const decompTitle=['聯盟','場地','場次','贏球','和局','恰輸一分','涵蓋率','預測均值'];
+ function breakdown(code,a){
+   return ['away','home'].map(k=>{const r=a[k];return [code,k==='away'?'客場':'主場',r.n,pct(r.win/r.n),pct(r.draw/r.n),pct(r.loss1/r.n),pct(r.hit/r.n),pct(r.pred)];});
+ }
+ function cross(){
+   const y=val('crossYear25'),b=val('band25'),part=c=>data.leagues[c][y][b];
+   table('league25',['聯盟','客場','主場','客場涵蓋','主場涵蓋','客減主','95% 區間'],codes.map(c=>{
+     const {away:a,home:h,delta:d}=part(c);
+     return [c,a.n,h.n,pct(a.hit/a.n),pct(h.hit/h.n),pp(d.value),ci(d)];
+   }));
+   table('decomp25',decompTitle,codes.flatMap(c=>breakdown(c,part(c))));
+   const sparse=codes.filter(c=>Math.min(part(c).away.n,part(c).home.n)<30);
+   put('crossNote25',(y==='all'?'2025–26':y)+' 年，預期總分'+bands[b]+'。'+(sparse.length?sparse.join('、')+' 至少一側未滿 30 場，請留意樣本限制。':'各組顯示單項 95% 區間。')+'沒有樣本時以破折號表示。');
+ }
+ if(data?.history?.all&&data?.pitching?.recent&&data?.leagues?.MLB){
+   hero();split();cube();pitch();cross();
+   for(const [fn,ids] of [[split,['period','group']],[cube,['cubeYear']],[pitch,['pitchYear','pitchGroup']],[cross,['crossYear','band']]])for(const id of ids)el(id+'25').onchange=fn;
+   for(const x of checks)x.onchange=cube;
+   el('historySave25').onclick=()=>{
+     const lines=[['期間','樣本','條件',...title]];
+     for(const [y,h] of Object.entries(data.history))for(const k of ['A','C'])for(const j of Object.keys(names))lines.push([period(y),k,names[j],...row(h[k][j])]);
+     save('history',lines);
+   };
+   el('cubeSave25').onclick=()=>save('sets',[['期間','條件',...title],...Object.entries(data.cube).flatMap(([y,r])=>count.map(j=>[period(y),maskName(j),...row(r[j])]))]);
+   el('pitchSave25').onclick=()=>{
+     const lines=[['期間','客場樣本','評分場次',...fitTitle]];
+     for(const [y,p] of Object.entries(data.pitching))for(const k of ['A','C'])for(const line of fitRows(p[k]))lines.push([period(y),k,p[k].base.n,...line]);
+     save('pitch',lines);
+   };
+   el('crossSave25').onclick=()=>{
+     const lines=[['期間','總分',...decompTitle]];
+     for(const c of codes)for(const [y,p] of Object.entries(data.leagues[c]))for(const b of Object.keys(bands))for(const line of breakdown(c,p[b]))lines.push([y==='all'?'2025–26':y,bands[b],...line]);
+     save('cross',lines);
+   };
+ }
+ const yes=x=>x===true?'通過':x===false?'未過':'—';
+ const valid=r=>r.forecast25&&r.actual20&&ok(r.intl_price)&&r.intl_price>1&&typeof r.hit==='boolean';
+ const net=r=>valid(r)?(r.hit?r.intl_price:0)-1:null;
+ const done=live.filter(valid);
+ if(!live.length){
+   put('watch25','等待 2027 年第一場完成兩輪觀察的美職客場弱隊。');
+   put('log25','目前沒有逐場紀錄。');
+ }else{
+   add(el('watch25'),'p','已收到 '+live.length+' 場。報價有效且已完成核對 '+done.length+' 場。','lede');
+   add(el('watch25'),'div',null,'duo25').id='livePair25';
+   for(const [name,test] of [['客場 C 組',r=>r.C],['再加低分',r=>r.forecast25.cLow],['低分與兩版交集',r=>r.forecast25.intersection],['C 組與基礎門檻',r=>r.forecast25.priced]]){
+     const a=done.filter(test),n=a.filter(r=>r.hit).length;
+     card('livePair25',name,pct(n/a.length),n+' / '+a.length+' 命中','ROI '+roi(a.reduce((s,r)=>s+net(r),0)/a.length));
+   }
+   for(const r of live){
+      const n=add(el('log25'),'details',null,'detail16'),p=r.forecast25;
+      add(n,'summary',[r.local||r.kickoff_utc,r.away+' +1.5 @ '+r.home,p?'C 組低分 '+yes(p.cLow):'待核對',r.actual20?r.score:'未結算'].join('　'));
+      if(!p){add(n,'p',r.why25||'缺資料');continue;}
+      add(n,'p','預期總分 '+num(p.total,4)+'　客場基礎 +1.5 '+pct(p.cover)+'　賠率 '+num(r.intl_price,3)+'　淨單位 '+sign(net(r)),'lede');
+      add(n,'p','C 組 '+yes(r.C)+'　低分加兩版交集 '+yes(p.intersection)+'　C 組與預估報酬 3% 門檻 '+yes(p.priced),'n15');
+   }
+ }
+ el('liveSave25').disabled=!live.length;
+ el('liveSave25').onclick=()=>save('2027',[['開賽 UTC','客隊','主隊','C','預期總分','C 低分','低分與兩版交集','客場基礎預測','C 與基礎門檻','賠率','比分','淨單位','缺漏'],...live.map(r=>[r.kickoff_utc,r.away,r.home,yes(r.C),r.forecast25?.total,yes(r.forecast25?.cLow),yes(r.forecast25?.intersection),r.forecast25?.cover,yes(r.forecast25?.priced),r.intl_price,r.actual20?r.score:'',net(r),r.why25])]);
+})();
+</script>
