@@ -347,7 +347,7 @@
 <div class="masthead">
   <div class="bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#2A93D8" stroke-width="2.4"/><path d="M9.5 6.6c3 2.6 4.7 5.9 4.7 9.4s-1.7 6.8-4.7 9.4M22.5 6.6c-3 2.6-4.7 5.9-4.7 9.4s1.7 6.8 4.7 9.4" fill="none" stroke="#CC7F1A" stroke-width="2"/></svg><span>比賽分析</span></a>
-    <span class="stamp">更新 <b>12/21 15:27</b> 台灣時間</span>
+    <span class="stamp">更新 <b>12/21 15:31</b> 台灣時間</span>
   </div>
   <nav class="nav" aria-label="分析方法">
     <a href="live/" class="nav-live">即時精選</a><a href="index.html">總覽</a><a href="value.html">運彩價值</a><a href="t10.html" aria-current="page">T-10</a><a href="nba.html">NBA</a><a href="radar.html">延遲雷達</a><a href="moves.html">盤口移動</a><a href="model.html">模型分歧</a><a href="fade.html">反者道之動</a><a href="reviews.html">全部檢討</a>  </nav>
@@ -555,6 +555,10 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
    <div class="line"><h3>各條件的實際場數</h3><button id="saveM23" type="button">匯出美職 CSV</button></div>
    <div class="scroll15"><table class="pin15" id="group23"><thead></thead><tbody></tbody></table></div>
    <p class="n15">A 組為收盤 G ≤ −6 個百分點且資料完整的比賽。C 組另要求弱隊先發修正 FIP 較低、關鍵牛棚負荷較輕。低分沿用 v2.2 賽前預估總分低於 8.5。各列可能重疊。每場依收盤十進位價格模擬 1 單位，這些報價和實際先發未必能在開賽前 10 分鐘取得。</p>
+   <details class="detail16"><summary>三季合計，弱隊主場與客場差多少？</summary>
+    <p class="lede">v2.3 通過的 193 場中，弱隊作客有 101/140 場命中，受讓 ROI +8.79%。弱隊主場命中 24/53 場，ROI −27.94%。主場的模擬虧損超過客場的獲利。</p>
+    <p class="n15">只看原 C 組的 287 場弱隊作客，未經新版篩選時命中 72.13%，ROI +8.53%。通過 v2.3 的 140 場命中 72.14%。這是看完結果後的拆分，尚無證據支持新增客場門檻。</p>
+   </details>
    <h3>改跑 100 萬次會如何？</h3><p id="sense23" class="hint16"></p>
    <details class="detail16"><summary>比較模型機率的 Brier 分數</summary>
     <div class="scroll15"><table id="quality23" class="pin15"><thead></thead><tbody></tbody></table></div>
@@ -772,9 +776,13 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
  const groups={a:'A 組',c:'原 C 組',old:'C ＋ v2.0',new:'C ＋ v2.3',both:'C ＋ 兩版',oldLow:'v2.0 低分',newLow:'v2.3 低分',bothLow:'兩版低分'};
  const labels={one:'一分差',loss1:'弱方一分敗',cover:'弱方 +1.5',low:'總分 ≤ 8'};
  const nav=[...document.querySelectorAll('#v23 .nav23 button')];
- nav.forEach(b=>b.onclick=()=>nav.forEach(k=>{
+ nav.forEach(b=>b.onclick=()=>{
+  nav.forEach(k=>{
    el(k.getAttribute('aria-controls')).hidden=k!==b;k.setAttribute('aria-pressed',String(k===b));
- }));
+  });
+  const id=b.getAttribute('aria-controls');
+  if(history.replaceState && location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ });
  function linkedPanel23(){
    const choice=nav.find(b=>b.getAttribute('aria-controls')===location.hash.slice(1));
    if(choice)choice.click();
@@ -3101,7 +3109,12 @@ market();
  window.addEventListener('hashchange',()=>{
    const target=$(location.hash.slice(1));
    const panel=target?.closest('.tabpanel');
-   if(panel)show(panel.id,target===panel?null:target);
+   if(panel){
+     const original=location.href;
+     show(panel.id,target===panel?null:target);
+     // The top-level tab rewrites the URL. Keep links to specific subpanels reloadable.
+     if(target!==panel && history.replaceState)history.replaceState(null,'',original);
+   }
    else if(!location.hash)show('v23');
  });
  all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});

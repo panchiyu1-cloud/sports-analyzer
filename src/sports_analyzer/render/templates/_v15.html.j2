@@ -360,7 +360,12 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
  window.addEventListener('hashchange',()=>{
    const target=$(location.hash.slice(1));
    const panel=target?.closest('.tabpanel');
-   if(panel)show(panel.id,target===panel?null:target);
+   if(panel){
+     const original=location.href;
+     show(panel.id,target===panel?null:target);
+     // The top-level tab rewrites the URL. Keep links to specific subpanels reloadable.
+     if(target!==panel && history.replaceState)history.replaceState(null,'',original);
+   }
    else if(!location.hash)show('v23');
  });
  all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});
