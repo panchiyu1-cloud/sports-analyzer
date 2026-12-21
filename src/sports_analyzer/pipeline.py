@@ -53,6 +53,7 @@ from .analysis import (
     t10_v24,
     t10_v25,
     t10_v26,
+    t10_v27,
 )
 from .analysis.football import build_cards
 from .analysis.mlb import build_cards as build_mlb_cards
@@ -1573,7 +1574,31 @@ def render_latest() -> Path:
         live26 = t10_v26.dashboard(v14, t15, t16, t17, now)
     except Exception:
         log.exception("T-10 v2.6 tracking unavailable. Retaining earlier versions.")
+    history27, live27 = {}, {}
+    try:
+        archive = DATA_DIR / "t27_study.json"
+        if archive.is_file():
+            history27 = json.loads(archive.read_text(encoding="utf8"))
+            if history27.get("version") != t10_v27.VERSION or not all(
+                history27.get(k) for k in ("champ", "risk", "arms", "paths")
+            ):
+                raise ValueError("Unexpected v2.7 archive")
+    except (OSError, ValueError, AttributeError):
+        log.exception("T-10 v2.7 historical replay unavailable")
+        history27 = {}
+    try:
+        params = DATA_DIR / "t27_model.json"
+        model27 = json.loads(params.read_text(encoding="utf8")) if params.is_file() else {}
+    except (OSError, ValueError):
+        log.exception("T-10 v2.7 model unavailable")
+        model27 = {}
+    try:
+        live27 = t10_v27.dashboard(live26, live24, t16, t15, model27)
+    except Exception:
+        log.exception("T-10 v2.7 tracking unavailable. Retaining earlier versions.")
     site = Site(
+        t27_study=history27,
+        t27_live=live27,
         t26_study=history26,
         t26_live=live26,
         t25_study=history25,
