@@ -1,0 +1,216 @@
+{% if t24_models and t23_models %}
+<style>
+#sim24 .spLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin-top:12px}
+#sim24 .spFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#sim24 .spFields label{font-size:.9rem;color:#c8dcf3;font-weight:600}
+#sim24 .spFields :is(input,select){display:block;font-size:1rem;width:100%;margin-top:4px;padding:8px;min-width:0}
+#sim24 .spActions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0 9px}
+#sim24 .spActions button{padding:8px}
+#sim24 #runSim24{font-weight:750;background:var(--aqua);color:#092239;border-color:var(--aqua)}
+#sim24 #runSim24:not(:disabled):hover{background:#a4f6e7}
+#sim24 :is(button,select,input):focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#sim24 .bigprob24{font-size:clamp(1.58rem,4vw,2rem);color:var(--aqua);line-height:1.32}
+#sim24 .spStack{display:flex;height:12px;border-radius:5px;overflow:hidden;margin:11px 0}
+#sim24 .spDist{display:grid;grid-template-columns:auto 1fr auto auto;gap:5px 12px;align-items:center;font-size:.94rem}
+#sim24 .spDist span{width:10px;height:10px;border-radius:3px}
+#sim24 .spDist :is(small,b){text-align:right;white-space:nowrap}
+#sim24 .spDist small:nth-child(2){text-align:left}
+#sim24 .spDist .total{padding-top:6px;border-top:1px solid var(--edge)}
+#sim24 .spTitle{margin:13px 0 6px;padding-top:10px;border-top:1px solid var(--edge);font-size:.95rem;font-weight:650}
+#sim24 .spFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:5px 0}
+#sim24 .spFacts b{display:block;font-size:1.11rem}
+#sim24 .spNote{margin-top:10px}
+@media(min-width:860px){ #sim24 .spLayout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:26px;align-items:start}}
+@media(max-width:380px){ #sim24 .spFields{gap:7px}#sim24 .spDist{gap:5px 7px;font-size:.87rem}#sim24 .spActions button{font-size:.84rem;padding:6px}#sim24 .spFields :is(input,select){padding:7px 5px}}
+</style>
+<div class="plate board">
+ <div class="line"><span class="eyebrow">Monte Carlo　/　5 萬場</span><span class="chip15 n">假設情境</span></div>
+ <h2 class="display">提早換投，分差機率怎麼變？</h2>
+ <p class="lede">改變兩隊先發退場傾向，觀察牛棚接手時間、打線進入第三輪的機會，以及受讓機率的變化。</p>
+ <div class="spLayout">
+  <form id="simForm24" autocomplete="off">
+   <div class="spFields">
+    <label>聯盟<select id="simLeague24">{% for code,label in [('MLB','美職 MLB'),('NPB','日職 NPB'),('CPBL','中職 CPBL'),('KBO','韓職 KBO')] %}{% if code in t24_models and code in t23_models %}<option value="{{ code }}">{{ label }}</option>{% endif %}{% endfor %}</select></label>
+    <label>指定弱方<select id="simSide24"><option value="away">客隊 +1.5</option><option value="home">主隊 +1.5</option></select></label>
+    {% for suffix,name in [('Away','客隊'),('Home','主隊')] %}
+    <label>{{ name }}預期得分<input id="sim{{ suffix }}24" type="number" required min="1" max="10" step="any" inputmode="decimal"></label>
+    {% endfor %}
+    {% for suffix,name in [('Away','客隊'),('Home','主隊')] %}
+    <label>{{ name }}先發退場<select id="exit{{ suffix }}24"><option value="0.7">較晚換投</option><option value="1" selected>聯盟基準</option><option value="1.3">較早換投</option></select></label>
+    {% endfor %}
+   </div>
+   <small class="spNote">每隊輸入打滿九局預期得分 1 至 10 分。較早換投將每半局的退場機率乘以 1.3，較晚換投乘以 0.7，最高為 100%。</small>
+   <div class="spActions"><button type="submit" id="runSim24">執行 5 萬次模擬</button><button type="button" id="resetSim24">還原基準</button></div>
+   <p class="n15" id="simRule24"></p>
+  </form>
+  <div class="band" aria-live="polite" aria-atomic="true" id="simResult24"></div>
+ </div>
+ <small class="spNote">+1.5 涵蓋贏球、和局與恰輸一分。這裡用四聯盟近況法的主客場校準參數，美職盤口研究另行校準。自訂換投情境未經獨立驗證，無法用來判定特定投手的表現。</small>
+ <details class="detail16 spNote"><summary>怎麼判斷退場與打線輪次？</summary>
+  <p class="lede">每半局依局數、先發已面對的打席及失分，模擬先發續投、局中換投或局初交給後援。局中換投近似先發再投兩個打席。後援接替後，依前六局或第七局起的牛棚表現調整得分機率。</p>
+  <p class="lede">第 1 至 9、10 至 18、19 打席起分為三段。進入第三輪指同一先發面對至少 19 名打者。各半局以開始時的累積打席估計輪次，沒有逐球重建換投或代打。投手事件只統計模擬次數，不另做機率校準。</p>
+  <p class="lede">每次使用固定亂數起點。5 萬場在機率接近 50% 時，原始模擬的抽樣標準誤約 0.22 個百分點，尚未計入模型、輸入與校準的不確定性。</p>
+ </details>
+</div>
+<script>
+(()=>{
+ 'use strict';
+ const games={{ t23_models|tojson }}, models={{ t24_models|tojson }}, trials=50000;
+ const get=id=>document.getElementById(id), put=(id,text)=>get(id).textContent=text;
+ const league=get('simLeague24'), side=get('simSide24'), result=get('simResult24');
+ const inputs=[get('simAway24'),get('simHome24')], exits=[get('exitAway24'),get('exitHome24')];
+ const pct=p=>(p*100).toFixed(2)+'%';
+ function node(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+ }
+ function array(a,n,test){
+  return Array.isArray(a)&&a.length===n&&n>0&&a.every(test);
+ }
+ function probability(a,n){
+  return array(a,n,x=>Number.isFinite(x)&&x>=0)&&Math.abs(a.reduce((v,x)=>v+x,0)-1)<1e-7;
+ }
+ function valid(f,s){
+  const positive=x=>Number.isFinite(x)&&x>0;
+  return f?.league===league.value&&f.year===2027&&[0,11,12].includes(f.cap)&&
+   array(f.base,2,positive)&&array(f.weights,2,w=>probability(w,9))&&probability(f.walk,4)&&
+   probability(f.positive,f.positive?.length)&&probability(f.extra,f.extra?.length)&&f.extra[0]<1&&
+   s?.version==='2.4.0'&&s.league===f.league&&s.year===f.year&&s.through===f.year-1&&array(s.exit,9,a=>array(a,4,b=>array(b,3,c=>probability(c,3))))&&
+   array(s.tto,3,positive)&&array(s.pen,2,positive)&&array(s.norm,9,positive)&&
+   array(s.lob,4,x=>probability(x,4));
+ }
+ function sampler(mass){
+  let s=0;
+  const cdf=mass.map(x=>s+=x);
+  return u=>{
+   let i=0;
+   while(i<cdf.length-1&&u*s>=cdf[i])i++;
+   return i;
+  };
+ }
+ function simulate(f,s,mu,shift){
+  let state=20270204;
+  function random(){
+   state=(state+0x6D2B79F5)|0;
+   let t=Math.imul(state^(state>>>15),1|state);
+   t^=t+Math.imul(t^(t>>>7),61|t);
+   return ((t^(t>>>14))>>>0)/4294967296;
+  }
+  const pos=sampler(f.positive),extra=sampler(f.extra.slice(1)),walk=sampler(f.walk),lob=s.lob.map(sampler);
+  const mean=f.positive.reduce((sum,p,i)=>sum+(i+1)*p,0);
+  const reg=mu.map((v,k)=>f.weights[k].map((w,i)=>v*w/mean/s.norm[i]));
+  const ex=mu.map((v,k)=>Math.min(.98,(1-f.extra[0])*v/f.base[k]));
+  const counts=[0,0,0,0,0],early=[0,0],third=[0,0];
+  // Index k is the batting side. Its opponent, 1-k, supplies the starter.
+  const bf=[0,0],active=[true,true];
+  function half(k,i,allowed){
+   if(i>=9)return random()<ex[k]?1+extra(random()):0;
+   let w=0;
+   if(active[k]){
+    const probs=s.exit[i][Math.min(3,Math.floor(bf[k]/9))][Math.min(2,Math.floor(allowed/2))];
+    const leave=probs[0]+probs[1];
+    if(random()<Math.min(1,leave*shift[1-k])){
+     if(i<5)early[k]++;
+     active[k]=false;
+     w=random()*leave<probs[0]?0:.5;
+    }else w=1;
+   }
+   const factor=w*s.tto[Math.min(2,Math.floor(bf[k]/9))]+(1-w)*s.pen[i<6?0:1];
+   const runs=random()<Math.min(.98,reg[k][i]*factor)?1+pos(random()):0;
+   if(w>0)bf[k]+=w===1?3+runs+lob[Math.min(3,runs)](random()):2;
+   return runs;
+  }
+  for(let g=0;g<trials;g++){
+   let a=0,h=0;
+   bf[0]=bf[1]=0;active[0]=active[1]=true;
+   for(let i=0;;i++){
+    if(i>=100)throw Error('overflow');
+    a+=half(0,i,a);
+    if(i===8&&h>a)break;
+    h+=half(1,i,h);
+    if(i<8)continue;
+    if(h>a){h=a+1+walk(random());break;}
+    if(h<a||i+1===f.cap)break;
+   }
+   if(bf[0]>=19)third[0]++;
+   if(bf[1]>=19)third[1]++;
+   counts[Math.max(0,Math.min(4,2+h-a))]++;
+  }
+  return {counts,early,third};
+ }
+ function tune(p,par){
+  if(!array(par,2,Number.isFinite))throw Error('calibration');
+  const v=Math.max(1e-6,Math.min(1-1e-6,p));
+  return 1/(1+Math.exp(-(par[0]+par[1]*Math.log(v/(1-v)))));
+ }
+ function calibrate(v,smallWin,cal){
+  const [win,draw,loss,rest]=v;
+  const tie=draw===0?0:tune(draw,cal.draw),won=(1-tie)*tune(win/Math.max(1e-6,1-draw),cal.win);
+  const lost=Math.max(0,1-tie-won),byOne=lost*tune(loss+rest?loss/(loss+rest):.5,cal.loss);
+  return {bins:[won,tie,byOne,lost-byOne],one:byOne+won*tune(win?smallWin/win:.5,cal.win1)};
+ }
+ let stats=null;
+ function render(){
+  if(!stats)return;
+  try{
+   const k=side.value==='home'?1:0, name=k?'主隊':'客隊', other=k?'客隊':'主隊';
+   const [big,small,draw,loss,rest]=k?stats.counts.slice().reverse():stats.counts;
+   const raw=[big+small,draw,loss,rest].map(n=>n/trials);
+   const {bins:cal,one}=calibrate(raw,small/trials,models[league.value].cal[side.value]);
+   if(!cal.every(x=>Number.isFinite(x)&&x>=-1e-10&&x<=1))throw Error('result');
+   result.replaceChildren();
+   const line=node(result,'div','','line');
+   node(line,'h3',name+' +1.5 校準後');
+   node(line,'b',pct(1-cal[3]),'bigprob24');
+   const stack=node(result,'div','','spStack');
+   stack.setAttribute('aria-hidden','true');
+   const dist=node(result,'div','','spDist');
+   for(const s of ['','賽果','校準前','校準後'])node(dist,'small',s);
+   const labels=['贏球','和局','恰輸一分','輸兩分以上'];
+   ['#58dbc0','#bfa8f9','#8cbfff','#e9a66c'].forEach((color,i)=>{
+    const seg=node(stack,'span','');seg.style.width=(cal[i]*100)+'%';seg.style.background=color;
+    node(dist,'span','').style.background=color;
+    node(dist,'div',labels[i]);node(dist,'small',pct(raw[i]));node(dist,'b',pct(cal[i]));
+   });
+   node(dist,'div','+1.5 涵蓋','total').style.gridColumn='span 2';
+   node(dist,'small',pct(1-raw[3]),'total');node(dist,'b',pct(1-cal[3]),'total up');
+   node(dist,'div','任一方贏一分').style.gridColumn='span 2';
+   node(dist,'small',pct((small+loss)/trials));node(dist,'b',pct(one));
+   node(result,'div',other+'投手面對'+name+'打線','spTitle');
+   const facts=node(result,'div','','spFacts');
+   for(const [label,count] of [['前五局後援登板',stats.early[k]],['先發面對第 19 人',stats.third[k]]]){
+    const cell=node(facts,'div','');node(cell,'small',label);node(cell,'b',pct(count/trials));
+   }
+  }catch{result.textContent='這組校準資料不完整，暫無法顯示結果。';}
+ }
+ function run(){
+  const f=games[league.value],s=models[league.value]?.sim;
+  stats=null;
+  if(!valid(f,s)){put('simRule24','');result.textContent='這個聯盟缺少完整模型資料。';return;}
+  const runner=['MLB','CPBL'].includes(f.league)?'二壘有人':'壘上無人';
+  put('simRule24','2027 年例行賽暫沿用上季規則。延長賽'+runner+'，'+(f.cap?'最多打 '+f.cap+' 局。':'打到分出勝負。'));
+  if(inputs.some(el=>!el.validity.valid)){result.textContent='請填入每隊 1 至 10 分的預期得分。';return;}
+  try{
+   stats=simulate(f,s,inputs.map(el=>el.valueAsNumber),exits.map(el=>Number(el.value)));
+   render();
+  }catch{result.textContent='無法完成模擬，請檢查聯盟資料。';}
+ }
+ function reset(){
+  const f=games[league.value];
+  inputs.forEach((el,i)=>{el.value=Number(f?.base?.[i]).toFixed(2);});
+  exits.forEach(el=>{el.value='1';});
+  run();
+ }
+ inputs.forEach(el=>el.addEventListener('input',()=>{stats=null;result.textContent='已調整得分，請重新執行模擬。';}));
+ get('simForm24').addEventListener('submit',e=>{e.preventDefault();run();});
+ get('resetSim24').addEventListener('click',reset);
+ league.addEventListener('change',reset);
+ side.addEventListener('change',render);
+ exits.forEach(el=>el.addEventListener('change',run));
+ reset();
+})();
+</script>
+{% else %}<p class="plate">四聯盟的投手模型尚未載入。</p>{% endif %}

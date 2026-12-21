@@ -105,13 +105,14 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
    <g fill="#fff"><path d="m38 25 4 4-4 4-4-4ZM21 42l4 4-4 4-4-4ZM55 42l4 4-4 4-4-4ZM34 59h8v4l-4 3-4-3Z"/></g>
    <circle cx="38" cy="48" r="4" fill="#72e3c2"/><path d="M10 28Q38 -6 66 28" fill="none" stroke="#5ea1c8" stroke-dasharray="3 3"/>
   </svg>
-  <div><h1>T-10 <span>v2.3</span>　職棒</h1><p>MLB 賽前追蹤　·　四聯盟回測　·　賽後診斷</p></div>
+  <div><h1>T-10 <span>v2.4</span>　職棒</h1><p>MLB 賽前追蹤　·　四聯盟回測　·　賽後診斷</p></div>
  </div>
 </header>
-{{ ui.tabs([("v23","逐半局模擬",none),("v22","低分與主客",none),("v21","弱隊獨贏",none),("v20","一分差",none),("v19","跨季驗證",none),("v18","受讓研究",none),("v16","五組追蹤",none),("v16study","延伸回測",none),("v17","賽後診斷",none),("v15","v1.5 模型",none),("v15study","模型回測",none),("journal","逐場追蹤",none),("study","條件交集",none),("upcoming","原站比價",cards|length),("history","原站檢討",history.n)]) }}
+{{ ui.tabs([("v24","校準與換投",none),("v23","逐半局模擬",none),("v22","低分與主客",none),("v21","弱隊獨贏",none),("v20","一分差",none),("v19","跨季驗證",none),("v18","受讓研究",none),("v16","五組追蹤",none),("v16study","延伸回測",none),("v17","賽後診斷",none),("v15","v1.5 模型",none),("v15study","模型回測",none),("journal","逐場追蹤",none),("study","條件交集",none),("upcoming","原站比價",cards|length),("history","原站檢討",history.n)]) }}
 {% macro credit() %}
 <p class="credit15">歷史球員資料來自 <a href="https://www.retrosheet.org/downloads/csvdownloads.html" rel="noopener">Retrosheet</a>。<span lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</span></p>
 {% endmacro %}
+{% include "_v24.html.j2" %}
 {% include "_v23.html.j2" %}
 {% include "_v22.html.j2" %}
 {% include "_v21.html.j2" %}
@@ -366,7 +367,7 @@ body[data-page=t10] .tabpanel {scroll-margin-top:205px}
      // The top-level tab rewrites the URL. Keep links to specific subpanels reloadable.
      if(target!==panel && history.replaceState)history.replaceState(null,'',original);
    }
-   else if(!location.hash)show('v23');
+   else if(!location.hash)show('v24');
  });
  all('[data-open15]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.open15)});
  function save(name,rows){
