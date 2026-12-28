@@ -1,93 +1,93 @@
 {
- "generated": "2026-12-21T10:13+00:00",
+ "generated": "2026-12-28T10:58+00:00",
  "config": {
   "xi": 0.0065,
   "min_model_prob": 0.25,
   "devig": "power"
  },
  "passed": false,
- "verdict": "未通過：所有門檻的 CLV 都是負的——收盤市場認為這些注是負期望值；看到的正 ROI 在誤差範圍內，是運氣不是能力。 混合模型給純模型的權重 a=-0.174（≤ 0 表示模型相對市場沒有額外資訊）。",
+ "verdict": "未通過：所有門檻的 CLV 都是負的——收盤市場認為這些注是負期望值；看到的正 ROI 在誤差範圍內，是運氣不是能力。 混合模型給純模型的權重 a=-0.161（≤ 0 表示模型相對市場沒有額外資訊）。",
  "logloss": {
-  "n": 3156,
-  "model": 1.0037,
-  "market": 0.973,
-  "closing": 0.9709,
-  "blend": 0.9733,
-  "market_only": 0.9736
+  "n": 3195,
+  "model": 1.0021,
+  "market": 0.9712,
+  "closing": 0.9691,
+  "blend": 0.9714,
+  "market_only": 0.9717
  },
  "logloss_ou": {
-  "n": 3156,
-  "model": 0.6963,
-  "market": 0.6726,
-  "blend": 0.674
+  "n": 3195,
+  "model": 0.6962,
+  "market": 0.6718,
+  "blend": 0.6731
  },
  "strategies": {
   "raw_model": {
    "0.04": {
-    "n": 1948,
-    "units": -102.57,
-    "roi": -0.0527,
-    "roi_se": 0.0316,
-    "clv": -0.0291,
+    "n": 1976,
+    "units": -107.14,
+    "roi": -0.0542,
+    "roi_se": 0.0313,
+    "clv": -0.029,
     "clv_se": 0.0019,
     "sel": {
-     "away": 923,
-     "draw": 264,
-     "home": 761
+     "away": 934,
+     "draw": 267,
+     "home": 775
     }
    },
    "0.10": {
-    "n": 724,
-    "units": -81.78,
-    "roi": -0.113,
-    "roi_se": 0.0513,
-    "clv": -0.0344,
+    "n": 732,
+    "units": -80.8,
+    "roi": -0.1104,
+    "roi_se": 0.0511,
+    "clv": -0.0347,
     "clv_se": 0.0034,
     "sel": {
-     "home": 263,
+     "home": 266,
      "draw": 36,
-     "away": 425
+     "away": 430
     }
    }
   },
   "blend_pinnacle": {
    "0.00": {
-    "n": 2782,
-    "units": 32.9,
-    "roi": 0.0118,
-    "roi_se": 0.0262,
-    "clv": -0.0207,
+    "n": 2815,
+    "units": 31.05,
+    "roi": 0.011,
+    "roi_se": 0.0261,
+    "clv": -0.0205,
     "clv_se": 0.0013,
     "sel": {
-     "draw": 760,
-     "away": 1678,
-     "home": 344
+     "draw": 772,
+     "away": 1694,
+     "home": 349
     }
    },
    "0.02": {
-    "n": 1712,
-    "units": 24.35,
-    "roi": 0.0142,
-    "roi_se": 0.0331,
-    "clv": -0.0215,
+    "n": 1723,
+    "units": 26.97,
+    "roi": 0.0157,
+    "roi_se": 0.033,
+    "clv": -0.0213,
     "clv_se": 0.0018,
     "sel": {
-     "away": 1327,
-     "draw": 295,
-     "home": 90
+     "away": 1335,
+     "draw": 297,
+     "home": 91
     }
    },
    "0.03": {
-    "n": 1071,
-    "units": 46.47,
-    "roi": 0.0434,
+    "n": 1075,
+    "units": 50.64,
+    "roi": 0.0471,
     "roi_se": 0.0408,
-    "clv": -0.0211,
+    "clv": -0.0209,
     "clv_se": 0.0023,
     "sel": {
-     "away": 952,
+     "away": 955,
      "draw": 87,
-     "home": 32
+     "home": 33
     }
    },
    "0.04": {
@@ -118,42 +118,42 @@
   },
   "blend_best": {
    "0.00": {
-    "n": 2782,
-    "units": 50.31,
-    "roi": 0.0181,
-    "roi_se": 0.0265,
-    "clv": -0.0161,
+    "n": 2815,
+    "units": 48.09,
+    "roi": 0.0171,
+    "roi_se": 0.0263,
+    "clv": -0.0163,
     "clv_se": 0.0015,
     "sel": {
-     "draw": 760,
-     "away": 1678,
-     "home": 344
+     "draw": 772,
+     "away": 1694,
+     "home": 349
     }
    },
    "0.02": {
-    "n": 1712,
-    "units": 38.82,
-    "roi": 0.0227,
-    "roi_se": 0.0335,
-    "clv": -0.0151,
+    "n": 1723,
+    "units": 41.3,
+    "roi": 0.024,
+    "roi_se": 0.0334,
+    "clv": -0.015,
     "clv_se": 0.0021,
     "sel": {
-     "away": 1327,
-     "draw": 295,
-     "home": 90
+     "away": 1335,
+     "draw": 297,
+     "home": 91
     }
    },
    "0.03": {
-    "n": 1071,
-    "units": 54.33,
-    "roi": 0.0507,
-    "roi_se": 0.0414,
-    "clv": -0.0156,
+    "n": 1075,
+    "units": 58.46,
+    "roi": 0.0544,
+    "roi_se": 0.0413,
+    "clv": -0.0155,
     "clv_se": 0.0024,
     "sel": {
-     "away": 952,
+     "away": 955,
      "draw": 87,
-     "home": 32
+     "home": 33
     }
    },
    "0.04": {
@@ -184,28 +184,28 @@
   },
   "market_only": {
    "0.00": {
-    "n": 2781,
-    "units": -67.89,
-    "roi": -0.0244,
-    "roi_se": 0.0263,
-    "clv": -0.0224,
+    "n": 2815,
+    "units": -69.54,
+    "roi": -0.0247,
+    "roi_se": 0.0261,
+    "clv": -0.0221,
     "clv_se": 0.0014,
     "sel": {
-     "draw": 553,
-     "away": 2081,
-     "home": 147
+     "draw": 561,
+     "away": 2104,
+     "home": 150
     }
    },
    "0.02": {
-    "n": 1436,
-    "units": -2.37,
-    "roi": -0.0017,
+    "n": 1439,
+    "units": -0.08,
+    "roi": -0.0001,
     "roi_se": 0.0329,
     "clv": -0.0264,
     "clv_se": 0.002,
     "sel": {
      "draw": 62,
-     "away": 1374
+     "away": 1377
     }
    },
    "0.03": {
@@ -242,15 +242,15 @@
   },
   "ou_blend": {
    "0.00": {
-    "n": 3156,
-    "units": -176.5,
-    "roi": -0.0559,
-    "roi_se": 0.0188,
-    "clv": -0.0292,
+    "n": 3195,
+    "units": -183.85,
+    "roi": -0.0575,
+    "roi_se": 0.0187,
+    "clv": -0.0294,
     "clv_se": 0.0012,
     "sel": {
-     "over": 1540,
-     "under": 1616
+     "over": 1555,
+     "under": 1640
     }
    },
    "0.02": {
@@ -293,29 +293,29 @@
  },
  "baselines": {
   "always_favourite": {
-   "n": 3156,
-   "units": -37.86,
-   "roi": -0.012,
-   "roi_se": 0.0174,
-   "clv": -0.0185,
+   "n": 3195,
+   "units": -30.49,
+   "roi": -0.0095,
+   "roi_se": 0.0172,
+   "clv": -0.0183,
    "clv_se": 0.0011,
    "sel": {
-    "fav": 3156
+    "fav": 3195
    }
   }
  },
  "line_move_corr": {
-  "home": -0.04,
-  "draw": 0.041,
-  "away": -0.048
+  "home": -0.041,
+  "draw": 0.04,
+  "away": -0.049
  },
  "blend_weights_final": {
-  "week": "2026-12-12",
-  "n_train": 3425,
-  "a_model": -0.174,
-  "b_market": 1.223,
-  "c_draw": 0.089,
-  "c_away": 0.107
+  "week": "2026-12-19",
+  "n_train": 3472,
+  "a_model": -0.161,
+  "b_market": 1.203,
+  "c_draw": 0.083,
+  "c_away": 0.099
  },
  "blend_weights_log": [
   {
@@ -418,19 +418,19 @@
  "by_league": {
   "D1": {
    "name": "德甲",
-   "n": 546,
-   "logloss_model": 1.0268,
-   "logloss_market": 0.9836,
-   "logloss_blend": 0.9724,
+   "n": 555,
+   "logloss_model": 1.024,
+   "logloss_market": 0.9801,
+   "logloss_blend": 0.9691,
    "blend_0.03": {
-    "n": 164,
-    "units": 48.87,
-    "roi": 0.298,
-    "roi_se": 0.116,
-    "clv": -0.0322,
-    "clv_se": 0.0065,
+    "n": 165,
+    "units": 49.71,
+    "roi": 0.3013,
+    "roi_se": 0.1153,
+    "clv": -0.0317,
+    "clv_se": 0.0064,
     "sel": {
-     "away": 156,
+     "away": 157,
      "home": 3,
      "draw": 5
     }
@@ -438,20 +438,20 @@
   },
   "E0": {
    "name": "英超",
-   "n": 673,
-   "logloss_model": 1.0187,
-   "logloss_market": 1.0061,
-   "logloss_blend": 1.0124,
+   "n": 683,
+   "logloss_model": 1.0181,
+   "logloss_market": 1.0039,
+   "logloss_blend": 1.0099,
    "blend_0.03": {
-    "n": 242,
-    "units": -22.64,
-    "roi": -0.0936,
-    "roi_se": 0.0785,
-    "clv": -0.0185,
-    "clv_se": 0.0045,
+    "n": 244,
+    "units": -19.56,
+    "roi": -0.0802,
+    "roi_se": 0.0788,
+    "clv": -0.0183,
+    "clv_se": 0.0044,
     "sel": {
-     "away": 228,
-     "home": 14
+     "away": 229,
+     "home": 15
     }
    }
   },
@@ -476,10 +476,10 @@
   },
   "I1": {
    "name": "義甲",
-   "n": 687,
-   "logloss_model": 0.9812,
-   "logloss_market": 0.9526,
-   "logloss_blend": 0.9519,
+   "n": 697,
+   "logloss_model": 0.9809,
+   "logloss_market": 0.9537,
+   "logloss_blend": 0.953,
    "blend_0.03": {
     "n": 197,
     "units": 4.84,
@@ -496,20 +496,20 @@
   },
   "SP1": {
    "name": "西甲",
-   "n": 698,
-   "logloss_model": 0.9866,
-   "logloss_market": 0.9512,
-   "logloss_blend": 0.951,
+   "n": 708,
+   "logloss_model": 0.9825,
+   "logloss_market": 0.9468,
+   "logloss_blend": 0.9464,
    "blend_0.03": {
-    "n": 252,
-    "units": 2.67,
-    "roi": 0.0106,
-    "roi_se": 0.0855,
-    "clv": -0.0264,
+    "n": 253,
+    "units": 2.92,
+    "roi": 0.0115,
+    "roi_se": 0.0851,
+    "clv": -0.0261,
     "clv_se": 0.0047,
     "sel": {
      "draw": 41,
-     "away": 209,
+     "away": 210,
      "home": 2
     }
    }
