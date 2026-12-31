@@ -347,7 +347,7 @@
 <div class="masthead">
   <div class="bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#2A93D8" stroke-width="2.4"/><path d="M9.5 6.6c3 2.6 4.7 5.9 4.7 9.4s-1.7 6.8-4.7 9.4M22.5 6.6c-3 2.6-4.7 5.9-4.7 9.4s1.7 6.8 4.7 9.4" fill="none" stroke="#CC7F1A" stroke-width="2"/></svg><span>比賽分析</span></a>
-    <span class="stamp">更新 <b>12/31 08:01</b> 台灣時間</span>
+    <span class="stamp">更新 <b>12/31 14:10</b> 台灣時間</span>
   </div>
   <nav class="nav" aria-label="分析方法">
     <a href="live/" class="nav-live">即時精選</a><a href="index.html">總覽</a><a href="value.html">運彩價值</a><a href="t10.html">T-10</a><a href="nba.html">NBA</a><a href="radar.html">延遲雷達</a><a href="moves.html">盤口移動</a><a href="model.html">模型分歧</a><a href="fade.html" aria-current="page">反者道之動</a><a href="reviews.html">全部檢討</a>  </nav>
@@ -357,17 +357,487 @@
   <h1>反者道之動</h1>
   <p class="lede">你的想法：找出最常失敗的押法，反過來做。這裡的「差」不是輸得多（冷門本來就常輸），而是押中的比例比市場自己算的機率還低。下面是回測找出來最差的幾種、反著做在運彩值不值得，以及每天符合條件的比賽。</p>
   <dl class="bug">
-<div><dt>測試的押法</dt><dd class="">65</dd></div><div><dt>兩段時間都差</dt><dd class="">10</dd></div><div><dt>反著做在運彩賺錢</dt><dd class="bad">0</dd></div><div><dt>今日反指標</dt><dd class="">0</dd></div>  </dl>
+<div><dt>測試的押法</dt><dd class="">65</dd></div><div><dt>兩段時間都差</dt><dd class="">10</dd></div><div><dt>反著做在運彩賺錢</dt><dd class="bad">0</dd></div><div><dt>今日反指標</dt><dd class="">16</dd></div>  </dl>
 </section>
 
 <blockquote class="quote">反者道之動，弱者道之用。<span>《道德經》第四十章</span></blockquote>
 <div class="tabs" role="tablist">
-<a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="true">今日反指標<span class="num">0</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">反向紀錄<span class="num">562</span></a><a role="tab" href="#backtest" aria-controls="backtest" aria-selected="false">回測</a></div>
+<a role="tab" href="#upcoming" aria-controls="upcoming" aria-selected="true">今日反指標<span class="num">16</span></a><a role="tab" href="#history" aria-controls="history" aria-selected="false">反向紀錄<span class="num">562</span></a><a role="tab" href="#backtest" aria-controls="backtest" aria-selected="false">回測</a></div>
 
 
 <section id="upcoming" class="tabpanel active" role="tabpanel">
   <p class="howto">還沒開賽的比賽裡，最差的幾種押法會押哪一邊；這裡列的是<b>反過來那一邊</b>在運彩的價格。EV = 公允機率 × 運彩賠率 − 1；要到門檻（足球 2%、MLB 3%）才值得下，那時它也會出現在運彩價值頁。多數會是負的：反指標也要看價格。卡片下的線圖是這一邊每次抓價時的機率：藍線是國際公允機率，橘線是運彩賠率換算成的機率（含水錢）；藍線高過橘線，EV 才是正的。足球反押一個結果要同時押另外兩個（按比例分注），合起來的賠率可能低於 1，那就是怎麼樣都賠。</p>
-  <p class="none">目前沒有符合的比賽。</p>
+  <div class="cards">
+    <article class="match" id="m-football-558473" data-status="stale">
+      <div class="mt"><span class="comp">義甲</span><span class="kick">01/02 19:30</span><span>週六</span><span class="eta">還有 53 小時 19 分</span></div>
+      <h3 class="teams">卡利亞里 vs 熱那亞</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>大 2.5</b> @ 2.15</span><span class="neg">EV -20.3%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 37%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "47%\uff082.15\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "37%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="61.0" y2="61.0"/><text x="28.0" y="64.0" text-anchor="end">40</text><line x1="34.0" x2="274.0" y1="27.6" y2="27.6"/><text x="28.0" y="30.6" text-anchor="end">45</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">47%</text><text class="end" x="280.0" y="84.5">37%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 大</th><th class="th">運彩 大</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">37</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">2.15</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-560730" data-status="stale">
+      <div class="mt"><span class="comp">英超</span><span class="kick">01/02 20:30</span><span>週六</span><span class="eta">還有 54 小時 19 分</span></div>
+      <h3 class="teams">布萊頓 vs 曼聯</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 曼聯</b> @ 1.71</span><span class="neg">EV -20.1%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 47%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "58%\uff081.71\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "47%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="62.5" y2="62.5"/><text x="28.0" y="65.5" text-anchor="end">50</text><line x1="34.0" x2="274.0" y1="35.7" y2="35.7"/><text x="28.0" y="38.7" text-anchor="end">55</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">58%</text><text class="end" x="280.0" y="84.5">47%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">23 / 24</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">3.45 / 3.40</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-564807" data-status="none">
+      <div class="mt"><span class="comp">西甲</span><span class="kick">01/02 21:00</span><span>週六</span><span class="eta">還有 54 小時 49 分</span></div>
+      <h3 class="teams">Rayo Vallecano de Madrid vs Club Atlético de Madrid</h3>
+      <div class="verdict"><span class="chip ghost">還沒有運彩價</span>
+<span>反著押 <b>和局＋客勝 Club Atlético de Madrid</b></span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>押主場冷門</dd>
+        <dt>這一邊</dt><dd>公允機率 81%</dd>
+      </dl>
+      <p class="nochart"><span class="cap">這一邊的機率：藍線高過橘線才有 EV</span>目前只有 1 次報價（12/31 14:10），下一次更新後就會畫出變化。</p>
+
+<details class="times">
+  <summary>各時段賠率（1 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">24 / 57</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-558478" data-status="stale">
+      <div class="mt"><span class="comp">義甲</span><span class="kick">01/02 22:00</span><span>週六</span><span class="eta">還有 55 小時 49 分</span></div>
+      <h3 class="teams">佛倫提那 vs 拉齊歐</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 拉齊歐</b> @ 1.17</span><span class="neg">EV -15.2%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>押主場冷門</dd>
+        <dt>這一邊</dt><dd>公允機率 73%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "86%\uff081.16\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "73%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="69.9" y2="69.9"/><text x="28.0" y="72.9" text-anchor="end">75</text><line x1="34.0" x2="274.0" y1="45.8" y2="45.8"/><text x="28.0" y="48.8" text-anchor="end">80</text><line x1="34.0" x2="274.0" y1="21.7" y2="21.7"/><text x="28.0" y="24.7" text-anchor="end">85</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">86%</text><text class="end" x="280.0" y="84.5">73%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">25 / 48</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">3.30 / 1.80</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" data-status="stale">
+      <div class="mt"><span class="comp">義甲</span><span class="kick">01/02 22:00</span><span>週六</span><span class="eta">還有 55 小時 49 分</span></div>
+      <h3 class="teams">佛倫提那 vs 拉齊歐</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>主勝 佛倫提那＋和局</b> @ 1.56</span><span class="neg">EV -19.4%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 52%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "64%\uff081.56\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "52%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="64.1" y2="64.1"/><text x="28.0" y="67.1" text-anchor="end">55</text><line x1="34.0" x2="274.0" y1="38.8" y2="38.8"/><text x="28.0" y="41.8" text-anchor="end">60</text><line x1="34.0" x2="274.0" y1="13.5" y2="13.5"/><text x="28.0" y="16.5" text-anchor="end">65</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">64%</text><text class="end" x="280.0" y="84.5">52%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 主／和</th><th class="th">運彩 主／和</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">27 / 25</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">2.95 / 3.30</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-558474" data-status="none">
+      <div class="mt"><span class="comp">義甲</span><span class="kick">01/02 22:00</span><span>週六</span><span class="eta">還有 55 小時 49 分</span></div>
+      <h3 class="teams">Torino FC vs Venezia FC</h3>
+      <div class="verdict"><span class="chip ghost">還沒有運彩價</span>
+<span>反著押 <b>和局＋客勝 Venezia FC</b></span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 58%</dd>
+      </dl>
+      <p class="nochart"><span class="cap">這一邊的機率：藍線高過橘線才有 EV</span>目前只有 1 次報價（12/31 14:10），下一次更新後就會畫出變化。</p>
+
+<details class="times">
+  <summary>各時段賠率（1 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">29 / 29</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-560725" data-status="stale">
+      <div class="mt"><span class="comp">英超</span><span class="kick">01/02 23:00</span><span>週六</span><span class="eta">還有 56 小時 49 分</span></div>
+      <h3 class="teams">兵工廠 vs 伊普斯維奇</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>主勝 兵工廠＋和局</b> @ 0.91</span><span class="neg">EV -13.3%</span></div>
+<p class="sub neg">合起來的賠率低於 1：不管結果都賠</p>      <dl class="facts">
+        <dt>反指標</dt><dd>押大冷門（賠率≥8）</dd>
+        <dt>這一邊</dt><dd>公允機率 95%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "110%\uff080.91\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "95%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="80.1" y2="80.1"/><text x="28.0" y="83.1" text-anchor="end">95</text><line x1="34.0" x2="274.0" y1="58.6" y2="58.6"/><text x="28.0" y="61.6" text-anchor="end">100</text><line x1="34.0" x2="274.0" y1="37.0" y2="37.0"/><text x="28.0" y="40.0" text-anchor="end">105</text><line x1="34.0" x2="274.0" y1="15.4" y2="15.4"/><text x="28.0" y="18.4" text-anchor="end">110</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">110%</text><text class="end" x="280.0" y="84.5">95%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 主／和</th><th class="th">運彩 主／和</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">84 / 11</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">1.11 / 5.15</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-560723" data-status="stale">
+      <div class="mt"><span class="comp">英超</span><span class="kick">01/02 23:00</span><span>週六</span><span class="eta">還有 56 小時 49 分</span></div>
+      <h3 class="teams">布倫特福德 vs 水晶宮</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 水晶宮</b> @ 1.95</span><span class="neg">EV -22.6%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 40%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "51%\uff081.95\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "40%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="78.9" y2="78.9"/><text x="28.0" y="81.9" text-anchor="end">40</text><line x1="34.0" x2="274.0" y1="51.8" y2="51.8"/><text x="28.0" y="54.8" text-anchor="end">45</text><line x1="34.0" x2="274.0" y1="24.6" y2="24.6"/><text x="28.0" y="27.6" text-anchor="end">50</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">51%</text><text class="end" x="280.0" y="84.5">40%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">22 / 18</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">3.60 / 4.25</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-560727" data-status="none">
+      <div class="mt"><span class="comp">英超</span><span class="kick">01/02 23:00</span><span>週六</span><span class="eta">還有 56 小時 49 分</span></div>
+      <h3 class="teams">Liverpool FC vs Coventry City FC</h3>
+      <div class="verdict"><span class="chip ghost">還沒有運彩價</span>
+<span>反著押 <b>主勝 Liverpool FC＋和局</b></span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>押大冷門（賠率≥8）</dd>
+        <dt>這一邊</dt><dd>公允機率 92%</dd>
+      </dl>
+      <p class="nochart"><span class="cap">這一邊的機率：藍線高過橘線才有 EV</span>目前只有 1 次報價（12/31 14:10），下一次更新後就會畫出變化。</p>
+
+<details class="times">
+  <summary>各時段賠率（1 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 主／和</th><th class="th">運彩 主／和</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">79 / 13</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-559587" data-status="stale">
+      <div class="mt"><span class="comp">法甲</span><span class="kick">01/03 00:00</span><span>週日</span><span class="eta">還有 57 小時 49 分</span></div>
+      <h3 class="teams">布雷斯特 vs 馬賽</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 馬賽</b> @ 1.30</span><span class="neg">EV -16.6%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>押主場冷門</dd>
+        <dt>這一邊</dt><dd>公允機率 64%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "77%\uff081.30\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "64%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="75.5" y2="75.5"/><text x="28.0" y="78.5" text-anchor="end">65</text><line x1="34.0" x2="274.0" y1="50.7" y2="50.7"/><text x="28.0" y="53.7" text-anchor="end">70</text><line x1="34.0" x2="274.0" y1="26.0" y2="26.0"/><text x="28.0" y="29.0" text-anchor="end">75</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">77%</text><text class="end" x="280.0" y="84.5">64%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">26 / 38</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">3.10 / 2.25</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-558475" data-status="stale">
+      <div class="mt"><span class="comp">義甲</span><span class="kick">01/03 03:45</span><span>週日</span><span class="eta">還有 61 小時 34 分</span></div>
+      <h3 class="teams">蒙扎 vs AC米蘭</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 AC米蘭</b> @ 1.05</span><span class="neg">EV -15.9%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>押主場冷門</dd>
+        <dt>這一邊</dt><dd>公允機率 80%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "95%\uff081.05\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "80%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="81.0" y2="81.0"/><text x="28.0" y="84.0" text-anchor="end">80</text><line x1="34.0" x2="274.0" y1="60.2" y2="60.2"/><text x="28.0" y="63.2" text-anchor="end">85</text><line x1="34.0" x2="274.0" y1="39.5" y2="39.5"/><text x="28.0" y="42.5" text-anchor="end">90</text><line x1="34.0" x2="274.0" y1="18.7" y2="18.7"/><text x="28.0" y="21.7" text-anchor="end">95</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">95%</text><text class="end" x="280.0" y="84.5">80%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">24 / 56</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">3.25 / 1.55</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" data-status="stale">
+      <div class="mt"><span class="comp">義甲</span><span class="kick">01/03 03:45</span><span>週日</span><span class="eta">還有 61 小時 34 分</span></div>
+      <h3 class="teams">蒙扎 vs AC米蘭</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>小 2.5</b> @ 1.86</span><span class="neg">EV -16.1%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 45%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "54%\uff081.86\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "45%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="81.1" y2="81.1"/><text x="28.0" y="84.1" text-anchor="end">45</text><line x1="34.0" x2="274.0" y1="44.8" y2="44.8"/><text x="28.0" y="47.8" text-anchor="end">50</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">54%</text><text class="end" x="280.0" y="84.5">45%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 小</th><th class="th">運彩 小</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">45</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">1.86</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-564805" data-status="stale">
+      <div class="mt"><span class="comp">西甲</span><span class="kick">01/03 04:00</span><span>週日</span><span class="eta">還有 61 小時 49 分</span></div>
+      <h3 class="teams">西班牙人 vs 巴塞隆納</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>大 3.5</b> @ 1.58</span><span class="neg">EV -11.3%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 56%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "63%\uff081.58\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "56%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="86.2" y2="86.2"/><text x="28.0" y="89.2" text-anchor="end">55</text><line x1="34.0" x2="274.0" y1="46.8" y2="46.8"/><text x="28.0" y="49.8" text-anchor="end">60</text></g>
+<path class="ln intl" d="M274.0,77.0"/><path class="ln tw" d="M34.0,21.0"/><circle class="dot intl" cx="274.0" cy="77.0" r="4"/><circle class="dot tw" cx="34.0" cy="21.0" r="4"/><text class="end" x="40.0" y="25.0">63%</text><text class="end" x="280.0" y="81.0">56%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 大</th><th class="th">運彩 大</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">56</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">1.58</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" data-status="stale">
+      <div class="mt"><span class="comp">西甲</span><span class="kick">01/03 04:00</span><span>週日</span><span class="eta">還有 61 小時 49 分</span></div>
+      <h3 class="teams">西班牙人 vs 巴塞隆納</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 巴塞隆納</b> @ 0.92</span><span class="neg">EV -12.6%</span></div>
+<p class="sub neg">合起來的賠率低於 1：不管結果都賠</p>      <dl class="facts">
+        <dt>反指標</dt><dd>押大冷門（賠率≥8）、押主場冷門</dd>
+        <dt>這一邊</dt><dd>公允機率 95%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "108%\uff080.92\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "95%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="78.7" y2="78.7"/><text x="28.0" y="81.7" text-anchor="end">95</text><line x1="34.0" x2="274.0" y1="55.7" y2="55.7"/><text x="28.0" y="58.7" text-anchor="end">100</text><line x1="34.0" x2="274.0" y1="32.6" y2="32.6"/><text x="28.0" y="35.6" text-anchor="end">105</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">108%</text><text class="end" x="280.0" y="84.5">95%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">10 / 85</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">5.50 / 1.11</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-559588" data-status="stale">
+      <div class="mt"><span class="comp">法甲</span><span class="kick">01/03 04:00</span><span>週日</span><span class="eta">還有 61 小時 49 分</span></div>
+      <h3 class="teams">特魯瓦 vs 雷恩</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>和局＋客勝 雷恩</b> @ 1.16</span><span class="neg">EV -14.9%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>押主場冷門</dd>
+        <dt>這一邊</dt><dd>公允機率 73%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "86%\uff081.16\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "73%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="73.0" y2="73.0"/><text x="28.0" y="76.0" text-anchor="end">75</text><line x1="34.0" x2="274.0" y1="48.5" y2="48.5"/><text x="28.0" y="51.5" text-anchor="end">80</text><line x1="34.0" x2="274.0" y1="24.0" y2="24.0"/><text x="28.0" y="27.0" text-anchor="end">85</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">86%</text><text class="end" x="280.0" y="84.5">73%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 和／客</th><th class="th">運彩 和／客</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">25 / 49</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">3.25 / 1.80</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+    <article class="match" id="m-football-559592" data-status="stale">
+      <div class="mt"><span class="comp">法甲</span><span class="kick">01/03 04:00</span><span>週日</span><span class="eta">還有 61 小時 49 分</span></div>
+      <h3 class="teams">洛里昂 vs 歐塞爾</h3>
+      <div class="verdict"><span class="chip warn">不判斷</span>
+<span>反著押 <b>大 2.5</b> @ 1.82</span><span class="neg">EV -15.1%</span></div>
+      <dl class="facts">
+        <dt>反指標</dt><dd>系統的模型分歧</dd>
+        <dt>這一邊</dt><dd>公允機率 47%</dd>
+      </dl>
+      <figure class="spark" tabindex="0" data-tip='[{"t": "12/31 08:00", "v": [["tw", "\u904b\u5f69\u50f9\u63db\u7b97\uff08\u542b\u6c34\uff09", "55%\uff081.82\uff09"]], "x": 34.0}, {"t": "12/31 14:10", "v": [["intl", "\u570b\u969b\u516c\u5141", "47%"]], "x": 274.0}]'>
+  <figcaption><span>這一邊的機率：藍線高過橘線才有 EV</span><span class="keys"><span class="key intl">國際公允</span><span class="key tw">運彩價換算（含水）</span></span></figcaption>
+  <svg viewBox="0 0 320.0 110.0" role="img" aria-label="這一邊的機率：藍線高過橘線才有 EV，12/31 08:00 到 12/31 14:10">
+    <g class="grid"><line x1="34.0" x2="274.0" y1="55.1" y2="55.1"/><text x="28.0" y="58.1" text-anchor="end">50</text><line x1="34.0" x2="274.0" y1="17.1" y2="17.1"/><text x="28.0" y="20.1" text-anchor="end">55</text></g>
+<path class="ln intl" d="M274.0,80.5"/><path class="ln tw" d="M34.0,17.5"/><circle class="dot intl" cx="274.0" cy="80.5" r="4"/><circle class="dot tw" cx="34.0" cy="17.5" r="4"/><text class="end" x="40.0" y="21.5">55%</text><text class="end" x="280.0" y="84.5">47%</text>    <text x="34.0" y="105.0">12/31 08:00</text>
+    <text x="274.0" y="105.0" text-anchor="end">12/31 14:10</text>
+    <line class="cross" x1="0" x2="0" y1="10.0" y2="88.0" style="display:none"/>
+  </svg>
+</figure>
+
+<details class="times">
+  <summary>各時段賠率（2 次，新到舊）</summary>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>時間</th><th class="ih">國際 % 大</th><th class="th">運彩 大</th><th>這個方法怎麼看</th></tr></thead>
+    <tbody>
+    <tr><td class="num">12/31 14:10</td><td class="num">47</td><td class="num"></td><td class="neutral">國際更新</td></tr>
+    <tr><td class="num">12/31 08:00</td><td class="num"></td><td class="num">1.82</td><td class="warn">國際價隔太久，不判斷</td></tr>
+    </tbody>
+  </table></div>
+</details>
+
+    </article>
+  </div>
 </section>
 
 <section id="history" class="tabpanel" role="tabpanel">
